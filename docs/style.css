@@ -229,3 +229,79 @@ footer svg { margin-left: 4px }
 @media(prefers-reduced-motion:reduce) {
  .bar b { transition: none }
 }
+.site-names { display: flex; justify-content: space-between; position: absolute; inset: 3.5% 0 auto; color: #60646a; font-size: 14px; font-weight: 500 }
+.site-names span { width: 48% }
+.site-names span:last-child { width: 41% }
+.board { padding: 70px 0 86px; border-top: 1px solid var(--line); scroll-margin-top: -22px }
+.board .explain { max-width: 785px }
+#metricNote { color: #555b63; margin: 19px 0 21px; font-size: 16px; text-wrap: pretty }
+.ranking { width: 100%; table-layout: fixed; margin: 0 0 18px }
+.ranking tr>* { vertical-align: middle; padding: 12px 0 }
+.ranking thead th { color: #666b72; font-weight: 400; font-size: 14px }
+.ranking tr>:first-child { width: 7%; text-align: left; color: var(--muted) }
+.ranking tr>:nth-child(2) { width: 28%; text-align: left }
+.ranking tr>:nth-child(4) { width: 13% }
+.ranking tr>:last-child { width: 17%; font-size: 14px; color: var(--muted) }
+.ranking tbody th,.ranking tbody td:nth-child(4) { font-size: 17px; font-weight: 550; line-height: 1.38 }
+.ranking small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px }
+.ranking tbody tr:hover { background: #f8f9fb }
+.ranking .axis { padding-inline: 14px }
+.ranking thead .axis div { display: flex; justify-content: space-between; color: #757980; font-size: 12px }
+.ranking thead .axis span { width: 0; display: flex; justify-content: center }
+.interval { height: 29px; background: repeating-linear-gradient(to right,#e4e7ec 0 1px,transparent 1px 25%); border-right: 1px solid #e4e7ec; position: relative; color: var(--blue) }
+.interval:before,.interval:after { position: absolute; top: 50%; content: ''; background: currentColor }
+.interval:before { left: var(--lo); right: calc(100% - var(--hi)); height: 2px; transform: translateY(-50%); opacity: .7 }
+.interval:after { width: 10px; height: 10px; border-radius: 50%; left: var(--score); transform: translate(-50%,-50%) }
+#reference tr>* { color: #585e66; background: #f7f8fa }
+#reference .interval { color: #656a72 }
+.boardFoot { align-items: flex-start }
+.boardFoot p { max-width: 685px }
+.board details { padding-top: 13px }
+#boardError { color: #923109 }
+@media(max-width:900px){
+ .ranking tbody th,.ranking tbody td:nth-child(4) { font-size: 16px }
+ .ranking tr>:nth-child(2) { width: 31% }
+}
+@media(max-width:760px){
+ nav a:first-child { display: none }
+ .ranking tr>:nth-child(2) { width: 36% }
+ .ranking tr>:last-child { width: 20% }
+ .ranking thead .axis span:nth-child(even) { display: none }
+ .board { padding: 52px 0 65px }
+}
+@media(max-width:630px){
+ nav a:last-child { display: none }
+ .ranking tr>:first-child { width: 11% }
+ .ranking tr>:nth-child(2) { width: 44%; padding-right: 3px }
+ .ranking tr>:nth-child(4) { width: 18% }
+ .ranking tr>:last-child { width: 27%; font-size: 12px }
+ .ranking .axis { display: none }
+ .ranking thead th { font-size: 12px }
+ .ranking tbody th,.ranking tbody td:nth-child(4) { font-size: 14px }
+ .ranking small { font-size: 12px }
+ .ranking tr>* { padding-block: 11px }
+ .site-names { font-size: 12px; inset-block-start: -4% }
+ #metricNote { font-size: 15px; margin: 16px 0 }
+}
+@media(max-width:420px){
+ #rankMode { gap: 3px }
+ #rankMode button { font-size: 12px }
+ .ranking tr>:last-child { font-size: 11px }
+ .ranking tbody th { font-size: 13px }
+}
+@media(max-width:365px){
+ .ranking tr>:last-child { font-size: 10px }
+ .ranking tr>:first-child { font-size: 11px }
+ nav { font-size: 12px; gap: 9px }
+ .site-names { font-size: 11px }
+}
+
+:lang(zh) .lead span,#summary span { display: inline-block }
+@media(max-width:620px) {
+ :lang(zh) .lead span,:lang(zh) #summary span { display: block }
+ :lang(zh) #summary { font-size: clamp(13px,3.74vw,15px) }
+ .board .tabs { margin-top: 21px }
+}
+@media(max-width:359px) {
+ :lang(zh) #summary { font-size: 12px }
+}

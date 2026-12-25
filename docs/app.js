@@ -14,11 +14,13 @@ const comparison = () => grid.runs.filter(r=>measures.slice(1).every(k=>r[k]===c
 function updateFleet(){
   const img=$('machine'), src='./site-'+cfg.hosts+'.webp';
   if (img.getAttribute('src')!==src) img.src=src;
-  img.alt=t('左侧 A 站有 '+cfg.hosts/8+' 柜，右侧 B 站有 3 柜。两站共享中央的网络与存储。',
-    'Site A has '+cfg.hosts/8+' racks at left and site B has three at right. The network and storage in the center serve both.');
+  $('leftSite').textContent=t('主集群 · '+cfg.hosts+' 台','Main · '+cfg.hosts+' hosts');
+  $('rightSite').textContent=t('相邻集群 · 24 台','Neighbor · 24 hosts');
+  img.alt=t('左侧主集群有 '+cfg.hosts/8+' 个机柜，右侧相邻集群有 3 个机柜。两个集群共享网络和存储。',
+    'The main cluster on the left has '+cfg.hosts/8+' racks. The neighboring cluster on the right has three. Both share networking and storage.');
   const n=num(current.success.A), power=current.kwh.toFixed(2);
-  $('summary').innerHTML=t('A 站按期交付 <strong>'+n+'</strong> 份，双站用电 <strong>'+power+' kWh</strong>。',
-    'Site A delivers <strong>'+n+'</strong> units on&nbsp;time. Both sites use <strong>'+power+' kWh</strong>.');
+  $('summary').innerHTML=t('主集群在 10 分钟内按时完成 <strong>'+n+'</strong> 个请求，<span>两个集群共用电 <strong>'+power+' kWh</strong>。</span>',
+    'In ten minutes the main cluster completes <strong>'+n+'</strong> requests on&nbsp;time. Both clusters use <strong>'+power+' kWh</strong> in total.');
   for (const btn of $('hosts').children){
     const active=+btn.value===cfg.hosts;
     btn.setAttribute('aria-pressed',active);
@@ -43,7 +45,7 @@ function parameters(){
     target.replaceChildren();
     for(const n of grid[k]){
       const sample=grid.runs.find(x=>x[k]===n);
-      const title=k==='peak'?n*8+t(' 份/秒',' units/s'):
+      const title=k==='peak'?n*8+t(' 个/秒',' requests/s'):
         (k==='network'?sample.net_gbs:sample.store_gbs)+' GB/s';
       target.add(new Option(title,n,false,cfg[k]===n));
     }
@@ -66,7 +68,7 @@ function compare(){
     b.classList.toggle('on',r===current);
     b.setAttribute('aria-pressed',r===current);
     const energy=r.kwh.toFixed(2);
-    b.setAttribute('aria-label',r.hosts+t(' 台，',' hosts, ')+num(r.success.A)+t(' 份，',' on time, ')+energy+' kWh');
+    b.setAttribute('aria-label',r.hosts+t(' 台，',' hosts, ')+num(r.success.A)+t(' 个，',' on time, ')+energy+' kWh');
     if(!b.childElementCount)b.innerHTML='<span></span><b></b><span></span><span></span>';
     const [hosts,bar,count,power]=b.children;
     hosts.textContent=r.hosts;
@@ -79,8 +81,8 @@ function compare(){
   const gain=last.success.A-a.success.A, delta=last.kwh-a.kwh;
   const consumption=Math.abs(delta).toFixed(2)+' kWh';
   $('insight').textContent=t(
-    '从 '+a.hosts+' 台加到 64 台，A 站'+(gain===0?'按期交付量不变':(gain>0?'多':'少')+'交付 '+num(Math.abs(gain))+' 份')+'，双站用电'+(delta>0?'增加':'减少')+' '+consumption+'。',
-    'Going from '+a.hosts+' to 64 hosts '+(gain===0?'leaves on-time delivery unchanged':(gain>0?'adds ':'loses ')+num(Math.abs(gain))+' on-time units')+' and '+(delta>0?'increases':'reduces')+' total energy use by '+consumption+'.');
+    '主集群从 '+a.hosts+' 台扩到 64 台，按时完成的请求数'+(gain===0?'没有变化':(gain>0?'增加':'减少')+' '+num(Math.abs(gain))+' 个')+'，总用电量'+(delta>0?'增加':'减少')+' '+consumption+'。',
+    'Going from '+a.hosts+' to 64 hosts '+(gain===0?'leaves on-time completions unchanged':(gain>0?'adds ':'loses ')+num(Math.abs(gain))+' on-time completions')+' and '+(delta>0?'increases':'reduces')+' total energy use by '+consumption+'.');
 }
 function chart(){
   if(!current)return;
@@ -112,17 +114,17 @@ function chart(){
 function renderTime(){
   const w=current.windows[index];
   $('seek').value=index;
-  $('runname').textContent=t('A 站 '+cfg.hosts+' 台主机的 10 分钟回放','Ten minutes at site A with '+cfg.hosts+' hosts');
+  $('runname').textContent=t('主集群回放 · '+cfg.hosts+' 台主机','Main cluster replay · '+cfg.hosts+' hosts');
   $('clock').textContent=time(w.end-30)+' – '+time(w.end);
   $('seek').setAttribute('aria-valuetext',$('clock').textContent);
   $('offered').textContent=(w.A[0]/30).toFixed(1);
   $('delivered').textContent=(w.A[1]/30).toFixed(1);
   $('play').setAttribute('aria-label',timer?t('暂停','Pause'):t('播放','Play'));
   $('window').textContent=t('网络占用 ','Network ')+w.network.toFixed(1)+'%   ·   '+
-    t('存储带宽占用 ','Storage ')+w.storage.toFixed(1)+'%   ·   '+t('A 站待结算 ','A pending ')+num(w.A[2])+t(' 份','');
+    t('存储带宽占用 ','Storage ')+w.storage.toFixed(1)+'%   ·   '+t('主集群未完成 ','Main cluster pending ')+num(w.A[2])+t(' 个','');
   $('pools').innerHTML=['A','B'].map(side=>{
     const wv=w[side];
-    return '<tr><td>'+side+'</td>'+[3,4,5,2].map(k=>'<td>'+num(wv[k])+'</td>').join('')+'</tr>';
+    return '<tr><td>'+(side==='A'?t('主集群','Main'):t('相邻集群','Neighbor'))+'</td>'+[3,4,5,2].map(k=>'<td>'+num(wv[k])+'</td>').join('')+'</tr>';
   }).join('');
   chart();
 }
@@ -143,10 +145,10 @@ $('seek').oninput=e=>{if(!grid)return;stop();index=+e.target.value;renderTime();
 new ResizeObserver(chart).observe($('curve'));
 function metrics(){
   const metrics=[
-    [t('A 站按期交付','Site A on time'),num(current.success.A),t('份','units')],
-    [t('B 站按期交付','Site B on time'),num(current.success.B),t('份','units')],
+    [t('主集群按时完成','Main · on time'),num(current.success.A),t('个请求','requests')],
+    [t('相邻集群按时完成','Neighbor · on time'),num(current.success.B),t('个请求','requests')],
     [t('按期完成训练作业','On-time training jobs'),current.on_time,t('项','jobs')],
-    [t('两站总用电','Total energy'),current.kwh.toFixed(2),'kWh']];
+    [t('两个集群总用电','Total energy'),current.kwh.toFixed(2),'kWh']];
   $('metrics').innerHTML=metrics.map(([label,n,unit])=>'<div class="metric"><span>'+label+'</span><strong>'+n+' <small>'+unit+'</small></strong></div>').join('');
   if(downloadURL)URL.revokeObjectURL(downloadURL);
   downloadURL=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
@@ -167,13 +169,14 @@ function lab(){
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
   }
   const prompts={
-    sizing:t('最少需要多少台主机，才能达到安全方案最高交付量的 98%？','What is the smallest fleet that reaches 98% of the best safe delivery count?'),
-    audit:t('前 120 秒内，A 站有多少份请求按期交付？','How many units were delivered on time at site A in the first 120 seconds?'),
-    control:t('推理至少保留多少台主机，才能多交付 5% 且不耽误训练？','What inference floor improves delivery by 5% without delaying training?')};
+    sizing:t('在满足供电和业务要求的配置里，主集群最少需要多少台主机，才能达到最高按时完成量的 98%？','What is the smallest main cluster that completes at least 98% as many requests on time as the best safe configuration?'),
+    audit:t('前 120 秒内，主集群按时完成了多少个推理请求？','How many inference requests did the main cluster complete on time in the first 120 seconds?'),
+    control:t('至少要给推理服务保留多少台主机，才能多按时完成 5% 的请求，又不耽误训练？','How many hosts must be kept available for inference to complete 5% more requests on time without delaying training?')};
   $('brief').textContent=prompts[selected];
-  const setting='A '+cfg.hosts+' / B 24 · '+cfg.peak*8+t(' 份/秒',' units/s')+' · '+current.net_gbs+' / '+current.store_gbs+' GB/s';
-  $('scope').textContent=selected==='control'?t('A 站 32 台，B 站 24 台。第 150 秒调整保底，持续 270 秒。B 站交付和每项原本按期完成的训练作业都要保住，供电不能越限。','A32 / B24. Apply at 150 s for 270 s. Preserve B delivery and every on-time training job. Stay within power limits.'):
-    setting+' · '+(selected==='sizing'?t('供电不越限，B 站至少保留 99% 交付，按期训练作业数不下降。','Stay within power limits. Keep 99% of B deliveries and at least the current number of on-time jobs.'):t('按结算事件计。','Count by settlement time.'));
+  const setting=t('主集群 '+cfg.hosts+' 台，相邻集群 24 台。峰值每秒 '+cfg.peak*8+' 个请求。网络带宽 '+current.net_gbs+' GB/s，存储带宽 '+current.store_gbs+' GB/s。',
+    'The main cluster has '+cfg.hosts+' hosts and its neighbor has 24. Peak demand is '+cfg.peak*8+' requests/s. Network and storage capacity are '+current.net_gbs+' and '+current.store_gbs+' GB/s.');
+  $('scope').textContent=selected==='control'?t('主集群 32 台，相邻集群 24 台。第 150 秒设置推理主机数下限，持续 270 秒。相邻集群按时完成的请求不能减少，原本按期完成的训练作业不能延误，供电不能越限。','The main cluster has 32 hosts and its neighbor has 24. Set the minimum at 150 seconds for 270 seconds. Preserve the neighboring cluster’s on-time completions and all on-time training jobs. Stay within power limits.'):
+    setting+(selected==='sizing'?t('供电不能越限，相邻集群按时完成的请求数要保持在原来的 99% 以上，按期完成的训练作业不能减少。',' Keep at least 99% of the neighboring cluster’s on-time completions and at least as many on-time training jobs. Stay within power limits.'):t('以请求完成时间为准。',' Count requests by completion time.'));
   $('command').textContent=(local?'':clone)+'python3 factory.py '+(online?'--serve --api ':'')+'--case '+selected+flags();
   $('copyLabel').textContent=t('复制','Copy');
   $('hint').textContent=online?(local&&local.api?
@@ -194,13 +197,13 @@ function preview(){
     const rows=comparison().filter(r=>!r.over_s && r.on_time>=current.on_time && r.success.B*100>=current.success.B*99);
     const peak=Math.max(...rows.map(r=>r.success.A));
     const best=rows.find(r=>r.success.A*100>=peak*98);
-    $('result').textContent=t('参考解为 ','Reference • ')+best.hosts+t(' 台。安全方案中最高交付 ',' hosts. Best safe A count ')+num(peak)+t(' 份，所选配置交付 ',' units. Chosen run ')+num(best.success.A)+t(' 份。',' units.');
+    $('result').textContent=t('参考解为 ','Reference • ')+best.hosts+t(' 台。合规方案最多按时完成 ',' hosts. Best safe count ')+num(peak)+t(' 个请求，这个配置按时完成 ',' requests. Chosen run ')+num(best.success.A)+t(' 个。',' requests.');
   } else if(selected==='audit'){
     const rows=current.windows.slice(0,4).map(w=>w.A[1]);
     $('result').textContent=t('参考解 · 四个 30 秒窗口\n','Reference • Four 30 s windows\n')+rows.join(' + ')+' = '+num(rows.reduce((a,b)=>a+b,0));
   } else {
     const data=grid.control;
-    $('result').textContent=t('参考回放 · 保底 / A 站交付 / 按期作业','Reference • floor / A deliveries / on-time jobs')+'\n'+
+    $('result').textContent=t('参考回放 · 推理主机下限 / 主集群按时完成的请求 / 按期作业','Reference • host floor / main completions / on-time jobs')+'\n'+
     data.map(r=>(r.floor||t('原状','Base'))+'  /  '+num(r.A)+'  /  '+r.jobs.length+(r.safe?'   ✓':'')).join('\n');
   }
 }
@@ -243,6 +246,7 @@ function language(){
     if(!node.dataset.zh)node.dataset.zh=node.textContent;
     node.textContent=en?node.dataset.en:node.dataset.zh;
   }
+  if(board)drawBoard();
   $('guide').href=repo+(en?'#readme':'/blob/main/README.zh.md');
   $('language').textContent=en?'中文':'EN';
   if(grid){parameters();render();}
@@ -272,4 +276,67 @@ async function start(){
     }
   }catch{$('error').textContent=t('无法加载回放数据。请刷新或运行 python3 factory.py --serve。','Replay data unavailable. Reload or run python3 factory.py --serve.');}
 }
-start();
+let board, metric='paired';
+function drawBoard(){
+  const notes={
+    paired:t('共 96 个工况。每份工单对应两个或四个不同现场，模型必须全部通过才算成功。','For each of 96 tests, the model must pass every scenario associated with the same ticket and workload.'),
+    single:t('每个现场单独评分。先计算每组工单的平均通过率，再对 32 个题组取平均。','Score each scenario separately, then average within each task and across the 32 tasks.'),
+    allThree:t('同一组工单在三种负载下都要通过全部现场。共 32 组工单。','A task passes only if all its scenarios pass under all three workload seeds. There are 32 tasks.')
+  };
+  $('metricNote').textContent=notes[metric];
+  for(const b of $('rankMode').children){
+    b.classList.toggle('on',b.dataset.key===metric);
+    b.setAttribute('aria-pressed',b.dataset.key===metric);
+  }
+  $('leaders').replaceChildren();
+  $('reference').replaceChildren();
+  const rows=board.rows.slice().sort((a,b)=>Number(!!b.client)-Number(!!a.client)||b[metric][0]-a[metric][0]);
+  let rank=0;
+  rows.forEach((r,i)=>{
+    const [score,lo,hi]=r[metric];
+    if(!i||rows[i-1][metric][0]!==score)rank=i+1;
+    const row=$(r.client?'leaders':'reference').insertRow();
+    row.insertCell().textContent=r.client?rank:'—';
+    const label=document.createElement('th');
+    label.scope='row';
+    label.textContent=r.client?r.name:t('公开表查表规则','Public lookup rule');
+    const client=document.createElement('small');
+    client.textContent=r.client||t('固定规则对照','Fixed baseline');
+    label.append(client);
+    row.append(label);
+    const plot=row.insertCell();
+    plot.className='axis';
+    plot.setAttribute('aria-hidden','true');
+    const line=document.createElement('div');
+    line.className='interval';
+    for(const [key,value] of Object.entries({score,lo,hi}))line.style.setProperty('--'+key,value+'%');
+    plot.append(line);
+    const cell=row.insertCell();
+    cell.textContent=score.toFixed(1)+'%';
+    if(metric!=='single'){
+      const count=document.createElement('small');
+      count.textContent=r[metric+'Count']+' / '+(metric==='paired'?board.draws:board.groups);
+      cell.append(count);
+    }
+    row.insertCell().textContent=lo.toFixed(1)+'–'+hi.toFixed(1)+'%';
+  });
+}
+for(const button of $('rankMode').children)button.onclick=()=>{
+  metric=button.dataset.key;
+  if(board)drawBoard();
+};
+async function loadBoard(){
+  try{
+    const result=await fetch('./leaderboard.json');
+    if(!result.ok)throw Error();
+    board=await result.json();
+    drawBoard();
+  }catch{
+    board=null;
+    $('boardError').textContent=t('榜单暂时无法加载。','The leaderboard could not be loaded.');
+  }
+}
+Promise.all([start(),loadBoard()]).then(()=>{
+  const section=location.hash.slice(1);
+  if(['sim','leaderboard','evaluate','overview'].includes(section))$(section).scrollIntoView({behavior:'instant'});
+});

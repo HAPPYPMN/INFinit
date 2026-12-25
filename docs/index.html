@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AIFactoryEnv is a simulation environment for evaluating AI agents on infrastructure decisions. Explore shared resources, replay workloads, and run three synthetic exercises.">
+<meta name="description" content="Can LLM agents operate and provision AI infrastructure? Explore INFinit results for six model and client combinations, scale a simulated cluster, and try three public exercises.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
-<title>AIFactoryEnv</title>
-<link rel="icon" href="./icon.svg?v=1.1.0" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=1.1.0">
+<title>INFinit · AIFactoryEnv</title>
+<link rel="icon" href="./icon.svg?v=1.2.0" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=1.2.0">
 <link rel="preload" href="./site-32.webp" as="image">
-<script src="./app.js?v=1.1.0" defer></script>
+<script src="./app.js?v=1.2.0" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,23 +26,23 @@
 </svg>
 <header>
 <div class="wrap nav">
-<a href="#top" class="brand"><img src="./icon.svg?v=1.1.0" width="26" height="26" alt="">AIFactoryEnv</a>
-<nav><a href="#overview" data-en="Overview">研究概述</a><a href="#sim" data-en="Simulator">交互仿真</a><a href="#evaluate" data-en="Evaluation">模型评测</a></nav>
+<a href="#top" class="brand"><img src="./icon.svg?v=1.2.0" width="26" height="26" alt="">INFinit</a>
+<nav><a href="#overview" data-en="Overview">研究概述</a><a href="#leaderboard" data-en="Leaderboard">模型榜单</a><a href="#sim" data-en="Simulator">交互仿真</a><a href="#evaluate" data-en="Samples">公开样题</a></nav>
 <button id="lang"><svg><use href="#globe"/></svg><span id="language">EN</span></button>
 </div>
 </header>
 <main>
 <section class="hero wrap">
-<h1>AIFactoryEnv</h1>
-<p class="lead" data-en="A simulator for studying how agents manage shared AI infrastructure.">在模拟集群中评测智能体如何调度算力、保障交付</p>
+<h1>INFinit</h1>
+<p class="lead"><span data-en="Can LLM Agents Operate ">大语言模型智能体能否</span><span data-en="and Provision AI Infrastructure?">运营与调配 AI 基础设施？</span></p>
 <div class="resources">
 <a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open" rel="noreferrer"><svg><use href="#code"/></svg><span data-en="Code">项目源码</span></a>
 <a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/METHODS.md" rel="noreferrer"><svg><use href="#book"/></svg><span data-en="Methods">研究方法</span></a>
 <a href="#evaluate"><svg><use href="#start"/></svg><span data-en="Run a sample">运行样题</span></a>
 </div>
 <figure aria-label="Cluster scaling">
-<div class="hardware"><img id="machine" fetchpriority="high" src="./site-32.webp" width="2100" height="941" alt="Two sites with four and three racks connected to shared network and storage"></div>
-<div class="resize"><span data-en="Site A hosts">A 站主机数</span><div class="switch" id="hosts" role="group" aria-label="Site A hosts"></div></div>
+<div class="hardware"><img id="machine" fetchpriority="high" src="./site-32.webp" width="2100" height="941" alt="The main cluster and the neighboring cluster share networking and storage"><div class="site-names" aria-hidden="true"><span id="leftSite"></span><span id="rightSite"></span></div></div>
+<div class="resize"><span data-en="Main cluster size">主集群主机数</span><div class="switch" id="hosts" role="group" aria-label="Hosts in the main cluster"></div></div>
 <figcaption id="summary" aria-live="polite"></figcaption>
 </figure>
 <noscript>Enable JavaScript to change the fleet and replay a simulation.</noscript>
@@ -50,43 +50,64 @@
 </section>
 <section class="prose" id="overview">
 <h2 data-en="Overview">研究概述</h2>
-<p data-en="When an inference service falls behind, adding hosts can help. It can also leave a training job short of resources, or move the bottleneck to a shared link. Can an agent tell these situations apart using only the evidence available to an operator?">推理服务出现积压时，增加主机可能提高交付量，也可能挤占训练资源，或让共享链路成为新的瓶颈。智能体能否仅凭值班工程师看得到的信息，判断哪种情况正在发生？</p>
-<p data-en="AIFactoryEnv simulates two sites running inference and training. Both draw on the same network and storage. Controllers keep scheduling work as measurements arrive with a delay. We replay each decision against the same initial state to measure delivery, missed deadlines and resource use.">AIFactoryEnv 在两个站点同时模拟推理和训练。两站共享网络与存储，调度器自主运行，监控数据延迟发布。把不同方案放回同一初始状态重放，就能比较哪些请求按期交付、哪些训练作业逾期，以及每种选择消耗了多少资源。</p>
+<p data-en="An inference service is falling behind. Should the operator add GPU hosts, reroute requests or reserve bandwidth? The same alert can have different causes. A change that clears one queue can also delay a training job on the neighboring cluster.">推理请求开始积压，值班工程师该增加 GPU 主机、调整流量分配，还是为两边争用的链路预留带宽？同一条告警背后可能有不同原因。清空一边的队列，也可能让另一边的训练作业错过截止时间。</p>
+<p data-en="INFinit evaluates these decisions in AIFactoryEnv. An agent reads delayed monitoring data, investigates the bottleneck and acts while the scheduler keeps running. We replay the same starting state with and without its actions to measure the effect on service, training deadlines and resource costs.">INFinit 用 AIFactoryEnv 仿真环境研究这类决策。智能体要从延迟发布的监控数据中找出瓶颈，在调度器持续运行时采取行动。我们从同一初始状态分别重放智能体方案和系统自主运行的过程，比较按时完成的请求、训练进度和资源开销。</p>
 <a class="textlink" href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/METHODS.md"><span data-en="Read the simulation methods">了解仿真机制</span><svg><use href="#arrow"/></svg></a>
+</section>
+<section class="paper board" id="leaderboard">
+<h2 data-en="Model leaderboard">模型排行榜</h2>
+<p class="explain" data-en="Six models tackled the same 32 tasks across eight areas of AI infrastructure. Each task ran with three workload seeds, for 216 scenarios per model and 1,296 sessions in total.">六款模型接受同一套 32 组工单的测试，覆盖八类业务。每组工单在三种负载下分别评测。每款模型经历 216 个现场，合计 1,296 场会话。</p>
+<div class="tabs" id="rankMode" role="group" aria-label="Leaderboard metric">
+<button data-key="paired" data-en="Paired pass">成对通过率</button>
+<button data-key="single" data-en="Single scenario">单场通过率</button>
+<button data-key="allThree" data-en="All three seeds">三次全过率</button>
+</div>
+<p id="metricNote" aria-live="polite"></p>
+<table class="ranking" aria-labelledby="leaderboardTitle">
+<thead><tr><th data-en="Rank">排名</th><th id="leaderboardTitle" data-en="Model and client">模型与客户端</th><th class="axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th><th data-en="Pass rate">通过率</th><th data-en="95% CI">95% 置信区间</th></tr></thead>
+<tbody id="leaders"></tbody><tbody id="reference"></tbody></table>
+<p id="boardError" role="alert"></p>
+<div class="source boardFoot"><p data-en="Each task has equal weight. Ties share a rank. The gray row shows a fixed rule that consults public tables. It uses no model.">各题组等权，得分相同的模型并列。灰色一行是对照策略，只按公开表格查找对应操作，不调用模型。</p>
+<a class="textlink" href="./leaderboard.json" download="infinit-leaderboard.json"><span data-en="Download results">下载榜单</span><svg><use href="#down"/></svg></a></div>
+<details><summary data-en="How to read the leaderboard">榜单如何计算？</summary>
+<p data-en="Operators see the same ticket across two or four scenarios with different bottlenecks. Each run must meet the service target, protect other workloads and stay within resource limits. A redundant purchase can fail a run even within budget.">一份工单对应两个或四个平行现场，各自的瓶颈不同。智能体需要完成业务目标，保障其他业务和供电安全，并满足成本要求。即使没有超预算，买了可删且无收益的带宽也会失分。</p>
+<p data-en="Dots mark the mean. Lines show 95% intervals from 4,000 bootstrap samples of whole tasks within each domain. Ranking uses point estimates. Astra ran in Codex as a follow-up on the same cases. The other five models ran in Claude Code. Differences reflect both model and client.">圆点表示平均通过率，横线表示 95% 置信区间。我们在每个业务领域内以题组为单位有放回抽样 4,000 次，按点估计排名。Astra 在相同现场上通过 Codex 追加评测，其他五款模型使用 Claude Code。名次同时受模型和客户端影响。</p>
+<p data-en="The benchmark tasks are held out. The three public examples below are separate and never affect the rankings.">正式题库暂不公开。下方三道公开样题独立于正式评测，运行样题不会改变排名。</p>
+</details>
 </section>
 <section class="study" id="sim">
 <div class="paper">
-<h2 data-en="Scaling experiment">扩容实验</h2>
-<p class="explain" data-en="Change the number of hosts at site A. Site B keeps 24 hosts. Compare five fleet sizes under the same demand, network and storage limits.">只改变 A 站的主机数，B 站固定为 24 台。比较同一负载和带宽下，五种配置各能按期交付多少份请求、消耗多少电。</p>
+<h2 data-en="Cluster scaling">集群扩容实验</h2>
+<p class="explain" data-en="The main cluster on the left sees a burst of inference requests. The neighboring cluster on the right keeps 24 hosts and shares network and storage capacity with it. How many more requests finish on time when you add hosts?">左侧主集群迎来一波推理请求高峰，右侧相邻集群保持 24 台主机。两个集群共用网络和存储。给主集群加机器，十分钟内能多按时完成多少个请求？</p>
 <div class="params">
-<label><span data-en="Peak load at A">A 站峰值负载</span><select id="peak"></select></label>
-<label><span data-en="Shared network">共享网络</span><select id="network"></select></label>
+<label><span data-en="Peak request rate">主集群峰值请求量</span><select id="peak"></select></label>
+<label><span data-en="Network bandwidth">共享网络带宽</span><select id="network"></select></label>
 <label><span data-en="Storage bandwidth">存储带宽</span><select id="storage"></select></label>
 <button class="textlink" id="reset" data-en="Reset">恢复默认</button>
 </div>
 <figure class="plot">
-<div class="tablehead"><span data-en="A hosts">A 站主机</span><span data-en="On-time units at A">A 站按期交付量</span><span data-en="Both sites · kWh">双站用电 · kWh</span></div>
+<div class="tablehead"><span data-en="Hosts">主机数</span><span data-en="Main cluster · on time">主集群按时完成的请求数</span><span data-en="Total kWh">总用电量 · kWh</span></div>
 <div id="bars" role="group" aria-label="Compare five configurations"></div>
 <figcaption id="insight"></figcaption>
 </figure>
 <div class="trace">
 <div class="tracehead"><h3 id="runname"></h3><button id="play" aria-label="Play"><svg><use href="#start"/></svg></button></div>
-<div class="key"><span data-en="Arrivals / s">每秒到达</span><strong id="offered"></strong><span data-en="On time / s">每秒按期交付</span><strong id="delivered"></strong><output id="clock"></output></div>
+<div class="key"><span data-en="Requests in / s">每秒收到</span><strong id="offered"></strong><span data-en="On time / s">每秒按时完成</span><strong id="delivered"></strong><output id="clock"></output></div>
 <div class="chart"><svg id="curve" width="900" height="184" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="19" value="4" aria-label="Replay time"></div>
 <div class="window" id="window"></div>
 <details><summary data-en="Host allocation and backlog">主机分配与在途请求</summary>
-<table><thead><tr><th data-en="Site">站点</th><th data-en="Prefill">预填充</th><th data-en="Decode">解码</th><th data-en="Training">训练</th><th data-en="Pending units">待结算份数</th></tr></thead><tbody id="pools"></tbody></table>
-<p data-en="Counts show live hosts and pending units at the end of the 30-second window. Network and storage show the fraction of shared capacity allocated in that window.">表中为当前 30 秒窗口末的在服主机数与待结算份数。网络和存储占用按窗口内已分配字节数占共享容量的比例计算。</p>
+<table><thead><tr><th data-en="Cluster">集群</th><th data-en="Prefill">预填充</th><th data-en="Decode">解码</th><th data-en="Training">训练</th><th data-en="Pending">待处理请求</th></tr></thead><tbody id="pools"></tbody></table>
+<p data-en="Each point shows an average over 30 seconds. The table lists active hosts and unfinished requests at the end of that interval. Network and storage utilization measure the share of available bandwidth allocated during the interval.">图中每个点表示 30 秒内的平均速率。表中列出这段时间结束时，分别用于预填充、解码和训练的主机数，以及还未完成的请求数。网络和存储利用率表示这段时间内分配出去的带宽占比。</p>
 </details>
 </div>
 <div id="metrics" aria-live="polite"></div>
-<div class="source"><p data-en="Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.">页面展示 Python 仿真器实际跑出的 180 组结果。每组使用合成负载，运行 600 模拟秒。</p><a class="textlink" id="download" download="simulation.json"><span data-en="Download run">下载回放</span><svg><use href="#down"/></svg></a></div>
+<div class="source"><p data-en="Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.">这里可查看 Python 仿真器预先计算的 180 组结果。每组模拟 10 分钟的合成负载。</p><a class="textlink" id="download" download="simulation.json"><span data-en="Download run">下载回放</span><svg><use href="#down"/></svg></a></div>
 </div>
 </section>
 <section class="paper" id="evaluate">
-<h2 data-en="Evaluate a model">模型评测</h2>
-<p class="explain" data-en="Explore three public exercises. Check a reference decision here, or run a tool-calling model on your own machine.">这里提供三道公开样题。你可以在页面上查看参考方案，也可以在本机接入支持工具调用的模型。</p>
-<div class="tabs" id="tabs" role="group" aria-label="Exercises"><button data-id="sizing" class="on" data-en="Capacity planning">容量规划</button><button data-id="audit" data-en="Delivery audit">交付核对</button><button data-id="control" data-en="Resource control">资源调整</button></div>
+<h2 data-en="Public samples">公开样题</h2>
+<p class="explain" data-en="Try a reference solution here or connect a tool-calling model from your own computer. These examples use synthetic workloads and are separate from the leaderboard.">选择一道样题查看参考方案，或在本机接入支持工具调用的模型。样题使用合成负载，成绩不计入排行榜。</p>
+<div class="tabs" id="tabs" role="group" aria-label="Exercises"><button data-id="sizing" class="on" data-en="Capacity planning">容量规划</button><button data-id="audit" data-en="Request audit">请求核对</button><button data-id="control" data-en="Resource control">资源调整</button></div>
 <div class="task">
 <div><h3 id="brief"></h3><p id="scope"></p><button id="run" class="action"></button></div>
 <div id="result" role="status"></div>
@@ -101,17 +122,17 @@
 <a class="textlink" href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/releases"><span data-en="Download the release">下载发布版</span><svg><use href="#arrow"/></svg></a>
 </details>
 <details id="citation"><summary data-en="Cite this release">引用这个版本</summary>
-<pre><code>@software{aifactoryenv_open_110,
+<pre><code>@software{aifactoryenv_open_120,
   author  = {{AIFactoryEnv contributors}},
   title   = {{AIFactoryEnv Open}},
   year    = {2026},
-  version = {1.1.0},
-  url     = {https://github.com/HAPPYPMN/AIFactoryEnv-Open/releases/tag/open-v1.1.0}
+  version = {1.2.0},
+  url     = {https://github.com/HAPPYPMN/AIFactoryEnv-Open/releases/tag/open-v1.2.0}
 }</code></pre>
 </details>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.1.0" width="23" height="23" alt="">AIFactoryEnv</a>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.2.0" width="23" height="23" alt="">INFinit</a>
 <a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open">GitHub <svg><use href="#arrow"/></svg></a>
 <a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/README.zh.md" id="guide" data-en="Documentation">使用指南</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
 </div></footer>

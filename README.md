@@ -1,10 +1,14 @@
-# AIFactoryEnv · Open edition
+# INFinit
 
-[Interactive simulator](https://happypmn.github.io/AIFactoryEnv-Open/) · [中文指南](README.zh.md) · [Methods](METHODS.md)
+**Can LLM Agents Operate and Provision AI Infrastructure?**
 
-Explore a two-site AI infrastructure simulator. One site serves a burst of requests while both sites run deadline-bound training jobs and share a network and a storage backend. Change the fleet, replay the same demand, and see where delivery stops improving.
+[Interactive simulator](https://happypmn.github.io/AIFactoryEnv-Open/#sim) · [Leaderboard](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [Public samples](https://happypmn.github.io/AIFactoryEnv-Open/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
 
-The public edition ships the simulation engine, observation and intervention interfaces, a synthetic workload generator, and **three teaching exercises**. The complete question bank, protected traces, private evaluation records and credentials are excluded. These exercises do not reproduce leaderboard scores.
+[![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/AIFactoryEnv-Open/)
+
+When inference requests start to queue, should an operator add GPU hosts, change the routing policy or reserve more bandwidth? INFinit tests whether agents can tell these causes apart and act without delaying training or wasting capacity.
+
+This repository contains **AIFactoryEnv**, the simulation environment used in INFinit, with a synthetic workload generator, observation and intervention interfaces, and three public exercises. The full evaluation suite and trajectories remain private.
 
 ## Run in a fresh checkout
 
@@ -28,6 +32,26 @@ The default command simulates five fleet sizes, selects the reference configurat
 | `python3 factory.py --verify` | Check release files against SHA256SUMS |
 | `python3 -m unittest discover -s tests -v` | Run offline tests, including a loopback mock provider |
 
+## Model leaderboard
+
+The six models tackled the same 32 tasks across eight domains. Each task has three workload seeds and two or four scenarios per seed. That gives 96 tests and 216 individual scenarios per model, or 1,296 verified sessions overall.
+
+| Rank | Model | Client | Paired pass · 95% CI | Single scenario | All three seeds |
+|---:|:---|:---|---:|---:|---:|
+| 1 | GPT-6.3-Astra | Codex | 41.7% [30.2, 53.1] | 65.1% | 21.9% |
+| 2 | DeepSeek V4.1 Flash | Claude Code | 11.5% [4.2, 18.8] | 28.1% | 6.2% |
+| 3 | GLM 5.4 | Claude Code | 8.3% [2.1, 15.6] | 25.5% | 6.2% |
+| 4 | DeepSeek Flash Economy | Claude Code | 7.3% [1.0, 13.5] | 21.1% | 6.2% |
+| 4 | Seed 2.1 Turbo | Claude Code | 7.3% [1.0, 13.5] | 14.3% | 6.2% |
+| 6 | Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
+| Ref. | Public lookup rule | — | 38.5% [25.0, 52.1] | 66.1% | 31.2% |
+
+A **paired pass** requires every scenario of the same task and seed to pass. **Single scenario** averages scenario scores within each task before averaging the 32 tasks. **All three seeds** requires a paired pass on all three workloads. Rank uses the paired point estimate. Ties share a rank.
+
+Astra was evaluated in Codex as a follow-up on the same cases. The five other models used Claude Code. Results reflect the model and its client together. The public lookup rule is a fixed reference policy, excluded from ranking. The three exercises in this repository do not contribute to the scores.
+
+[Compare metrics](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [Scoring and uncertainty](METHODS.md#leaderboard) · [Aggregate data](docs/leaderboard.json)
+
 ## Evaluate an API model
 
 Use a trusted Chat Completions endpoint that supports native function calls. From a terminal run
@@ -48,6 +72,6 @@ Provider fees may apply. The sample client defaults to at most ten provider requ
 
 ## Scope and notices
 
-The interactive site uses exported Python runs. Change the rack count at site A, then compare on-time delivery and energy at five fleet sizes. Site B stays at 24 hosts. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
+The interactive site uses exported Python runs. Change the main cluster size and compare on-time request completions and energy use across five configurations. The neighboring cluster keeps 24 hosts. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
 
 The optional thermal backend retains its [third-party license](aifactory_env/backends/LICENSE) and requires NumPy when enabled. It is off in the samples. This publication does not grant additional rights to other code or data.

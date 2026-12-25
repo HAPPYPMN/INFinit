@@ -1,0 +1,164 @@
+{
+  "groups": 32,
+  "domains": 8,
+  "seeds": 3,
+  "draws": 96,
+  "scenarios": 216,
+  "modelSessions": 1296,
+  "bootstrap": 4000,
+  "units": "percent",
+  "statistics": [
+    "mean",
+    "lower95",
+    "upper95"
+  ],
+  "rows": [
+    {
+      "name": "GPT-6.3-Astra",
+      "client": "Codex",
+      "paired": [
+        41.7,
+        30.2,
+        53.1
+      ],
+      "pairedCount": 40,
+      "single": [
+        65.1,
+        57.3,
+        72.9
+      ],
+      "allThree": [
+        21.9,
+        9.4,
+        34.4
+      ],
+      "allThreeCount": 7
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "client": "Claude Code",
+      "paired": [
+        11.5,
+        4.2,
+        18.8
+      ],
+      "pairedCount": 11,
+      "single": [
+        28.1,
+        20.3,
+        36.7
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2
+    },
+    {
+      "name": "GLM 5.4",
+      "client": "Claude Code",
+      "paired": [
+        8.3,
+        2.1,
+        15.6
+      ],
+      "pairedCount": 8,
+      "single": [
+        25.5,
+        18.5,
+        32.8
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2
+    },
+    {
+      "name": "DeepSeek Flash Economy",
+      "client": "Claude Code",
+      "paired": [
+        7.3,
+        1.0,
+        13.5
+      ],
+      "pairedCount": 7,
+      "single": [
+        21.1,
+        14.6,
+        27.9
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2
+    },
+    {
+      "name": "Seed 2.1 Turbo",
+      "client": "Claude Code",
+      "paired": [
+        7.3,
+        1.0,
+        13.5
+      ],
+      "pairedCount": 7,
+      "single": [
+        14.3,
+        7.6,
+        21.4
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2
+    },
+    {
+      "name": "Seed 2.1 Pro",
+      "client": "Claude Code",
+      "paired": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "pairedCount": 6,
+      "single": [
+        15.9,
+        8.6,
+        23.4
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2
+    },
+    {
+      "name": "Public lookup rule",
+      "client": null,
+      "paired": [
+        38.5,
+        25.0,
+        52.1
+      ],
+      "pairedCount": 37,
+      "single": [
+        66.1,
+        57.8,
+        74.2
+      ],
+      "allThree": [
+        31.2,
+        18.8,
+        46.9
+      ],
+      "allThreeCount": 10
+    }
+  ]
+}
