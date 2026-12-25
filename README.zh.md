@@ -1,10 +1,12 @@
 # INFinit
 
+[English](https://happypmn.github.io/INFinit/) · [简体中文](https://happypmn.github.io/INFinit/?lang=zh) · [日本語](https://happypmn.github.io/INFinit/?lang=ja) · [Español](https://happypmn.github.io/INFinit/?lang=es) · [Français](https://happypmn.github.io/INFinit/?lang=fr)
+
 **大语言模型智能体能否运营与调配 AI 基础设施？**
 
-[交互仿真](https://happypmn.github.io/AIFactoryEnv-Open/#sim) · [模型排行榜](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [公开样题](https://happypmn.github.io/AIFactoryEnv-Open/#evaluate) · [复现方法](METHODS.md) · [English](README.md)
+[交互仿真](https://happypmn.github.io/INFinit/?lang=zh#sim) · [模型排行榜](https://happypmn.github.io/INFinit/?lang=zh#leaderboard) · [公开样题](https://happypmn.github.io/INFinit/?lang=zh#evaluate) · [复现方法](METHODS.md) · [English](README.md)
 
-[![左侧主集群和右侧相邻集群共享网络与存储](docs/site-32.webp)](https://happypmn.github.io/AIFactoryEnv-Open/)
+[![左侧主集群和右侧相邻集群共享网络与存储](docs/site-32.webp)](https://happypmn.github.io/INFinit/?lang=zh)
 
 推理请求开始积压，应该增加 GPU 主机、调整流量分配，还是预留更多带宽？INFinit 研究智能体能否找出瓶颈，在保障训练作业按时完成的同时，避免不必要的资源开销。
 
@@ -15,8 +17,8 @@
 离线样题使用 Python 3.9 及以上版本的标准库，无需密钥或 GPU。使用扩展 SQL 接口时请用 Python 3.11。
 
 ```sh
-git clone https://github.com/HAPPYPMN/AIFactoryEnv-Open.git
-cd AIFactoryEnv-Open
+git clone https://github.com/HAPPYPMN/INFinit.git
+cd INFinit
 python3 factory.py --case all
 ```
 
@@ -44,7 +46,7 @@ python3 factory.py --case all
 
 Astra 在同一套现场上使用 Codex 追加评测，其余五款模型使用 Claude Code。成绩同时反映模型与客户端的能力。查表规则作为固定策略单列，不参与排名。公开样题与正式评测相互独立。
 
-[切换指标](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [评分及区间说明](METHODS.md#leaderboard) · [汇总数据](docs/leaderboard.json)
+[切换指标](https://happypmn.github.io/INFinit/?lang=zh#leaderboard) · [评分及区间说明](METHODS.md#leaderboard) · [汇总数据](docs/leaderboard.json)
 
 ## 接入模型
 

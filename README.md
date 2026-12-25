@@ -1,10 +1,12 @@
 # INFinit
 
+[English](https://happypmn.github.io/INFinit/) · [简体中文](https://happypmn.github.io/INFinit/?lang=zh) · [日本語](https://happypmn.github.io/INFinit/?lang=ja) · [Español](https://happypmn.github.io/INFinit/?lang=es) · [Français](https://happypmn.github.io/INFinit/?lang=fr)
+
 **Can LLM Agents Operate and Provision AI Infrastructure?**
 
-[Interactive simulator](https://happypmn.github.io/AIFactoryEnv-Open/#sim) · [Leaderboard](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [Public samples](https://happypmn.github.io/AIFactoryEnv-Open/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
+[Interactive simulator](https://happypmn.github.io/INFinit/#sim) · [Leaderboard](https://happypmn.github.io/INFinit/#leaderboard) · [Public samples](https://happypmn.github.io/INFinit/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
 
-[![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/AIFactoryEnv-Open/)
+[![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/INFinit/)
 
 When inference requests start to queue, should an operator add GPU hosts, change the routing policy or reserve more bandwidth? INFinit tests whether agents can tell these causes apart and act without delaying training or wasting capacity.
 
@@ -15,8 +17,8 @@ This repository contains **AIFactoryEnv**, the simulation environment used in IN
 Python 3.9+ with the standard library is sufficient for the samples. Python 3.11 is recommended for the broader SQL workbench. No package installation, data download, GPU or account is needed for offline runs.
 
 ```sh
-git clone https://github.com/HAPPYPMN/AIFactoryEnv-Open.git
-cd AIFactoryEnv-Open
+git clone https://github.com/HAPPYPMN/INFinit.git
+cd INFinit
 python3 factory.py
 ```
 
@@ -50,7 +52,7 @@ A **paired pass** requires every scenario of the same task and seed to pass. **S
 
 Astra was evaluated in Codex as a follow-up on the same cases. The five other models used Claude Code. Results reflect the model and its client together. The public lookup rule is a fixed reference policy, excluded from ranking. The three exercises in this repository do not contribute to the scores.
 
-[Compare metrics](https://happypmn.github.io/AIFactoryEnv-Open/#leaderboard) · [Scoring and uncertainty](METHODS.md#leaderboard) · [Aggregate data](docs/leaderboard.json)
+[Compare metrics](https://happypmn.github.io/INFinit/#leaderboard) · [Scoring and uncertainty](METHODS.md#leaderboard) · [Aggregate data](docs/leaderboard.json)
 
 ## Evaluate an API model
 

@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Can LLM agents operate and provision AI infrastructure? Explore INFinit results for six model and client combinations, scale a simulated cluster, and try three public exercises.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
-<title>INFinit · AIFactoryEnv</title>
-<link rel="icon" href="./icon.svg?v=1.2.0" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=1.2.0">
+<link rel="canonical" href="https://happypmn.github.io/INFinit/">
+<title>INFinit · AI Infrastructure Benchmark</title>
+<link rel="icon" href="./icon.svg?v=1.3.0" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=1.3.0">
 <link rel="preload" href="./site-32.webp" as="image">
-<script src="./app.js?v=1.2.0" defer></script>
+<script src="./i18n.js?v=1.3.0" defer></script>
+<script src="./app.js?v=1.3.0" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,114 +28,122 @@
 </svg>
 <header>
 <div class="wrap nav">
-<a href="#top" class="brand"><img src="./icon.svg?v=1.2.0" width="26" height="26" alt="">INFinit</a>
-<nav><a href="#overview" data-en="Overview">研究概述</a><a href="#leaderboard" data-en="Leaderboard">模型榜单</a><a href="#sim" data-en="Simulator">交互仿真</a><a href="#evaluate" data-en="Samples">公开样题</a></nav>
-<button id="lang"><svg><use href="#globe"/></svg><span id="language">EN</span></button>
+<a href="#top" class="brand"><img src="./icon.svg?v=1.3.0" width="26" height="26" alt="">INFinit</a>
+<nav><a href="#overview" data-i18n="overview">Overview</a><a href="#leaderboard" data-i18n="board">Leaderboard</a><a href="#sim" data-i18n="sim">Simulator</a><a href="#evaluate" data-i18n="samples">Samples</a></nav>
+<div class="locale">
+<button id="lang" aria-controls="languages" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span id="language">English</span></button>
+<div id="languages" role="group" hidden>
+<button type="button" lang="en" data-locale="en">English</button>
+<button type="button" lang="zh" data-locale="zh">简体中文</button>
+<button type="button" lang="ja" data-locale="ja">日本語</button>
+<button type="button" lang="es" data-locale="es">Español</button>
+<button type="button" lang="fr" data-locale="fr">Français</button>
+</div></div>
 </div>
 </header>
 <main>
 <section class="hero wrap">
 <h1>INFinit</h1>
-<p class="lead"><span data-en="Can LLM Agents Operate ">大语言模型智能体能否</span><span data-en="and Provision AI Infrastructure?">运营与调配 AI 基础设施？</span></p>
+<p class="lead"><span data-i18n="headline">Can LLM Agents Operate </span><span data-i18n="question">and Provision AI Infrastructure?</span></p>
 <div class="resources">
-<a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open" rel="noreferrer"><svg><use href="#code"/></svg><span data-en="Code">项目源码</span></a>
-<a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/METHODS.md" rel="noreferrer"><svg><use href="#book"/></svg><span data-en="Methods">研究方法</span></a>
-<a href="#evaluate"><svg><use href="#start"/></svg><span data-en="Run a sample">运行样题</span></a>
+<a href="https://github.com/HAPPYPMN/INFinit" rel="noreferrer"><svg><use href="#code"/></svg><span data-i18n="code">Code</span></a>
+<a href="https://github.com/HAPPYPMN/INFinit/blob/main/METHODS.md" rel="noreferrer"><svg><use href="#book"/></svg><span data-i18n="methods">Methods</span></a>
+<a href="#evaluate"><svg><use href="#start"/></svg><span data-i18n="sample">Run a sample</span></a>
 </div>
 <figure aria-label="Cluster scaling">
 <div class="hardware"><img id="machine" fetchpriority="high" src="./site-32.webp" width="2100" height="941" alt="The main cluster and the neighboring cluster share networking and storage"><div class="site-names" aria-hidden="true"><span id="leftSite"></span><span id="rightSite"></span></div></div>
-<div class="resize"><span data-en="Main cluster size">主集群主机数</span><div class="switch" id="hosts" role="group" aria-label="Hosts in the main cluster"></div></div>
+<div class="resize"><span data-i18n="size">Main cluster size</span><div class="switch" id="hosts" role="group" aria-label="Hosts in the main cluster"></div></div>
 <figcaption id="summary" aria-live="polite"></figcaption>
 </figure>
 <noscript>Enable JavaScript to change the fleet and replay a simulation.</noscript>
 <p role="alert" id="error"></p>
 </section>
 <section class="prose" id="overview">
-<h2 data-en="Overview">研究概述</h2>
-<p data-en="An inference service is falling behind. Should the operator add GPU hosts, reroute requests or reserve bandwidth? The same alert can have different causes. A change that clears one queue can also delay a training job on the neighboring cluster.">推理请求开始积压，值班工程师该增加 GPU 主机、调整流量分配，还是为两边争用的链路预留带宽？同一条告警背后可能有不同原因。清空一边的队列，也可能让另一边的训练作业错过截止时间。</p>
-<p data-en="INFinit evaluates these decisions in AIFactoryEnv. An agent reads delayed monitoring data, investigates the bottleneck and acts while the scheduler keeps running. We replay the same starting state with and without its actions to measure the effect on service, training deadlines and resource costs.">INFinit 用 AIFactoryEnv 仿真环境研究这类决策。智能体要从延迟发布的监控数据中找出瓶颈，在调度器持续运行时采取行动。我们从同一初始状态分别重放智能体方案和系统自主运行的过程，比较按时完成的请求、训练进度和资源开销。</p>
-<a class="textlink" href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/METHODS.md"><span data-en="Read the simulation methods">了解仿真机制</span><svg><use href="#arrow"/></svg></a>
+<h2 data-i18n="overview">Overview</h2>
+<p data-i18n="scenario">An inference service is falling behind. Should the operator add GPU hosts, reroute requests or reserve bandwidth? The same alert can have different causes. A change that clears one queue can also delay a training job on the neighboring cluster.</p>
+<p data-i18n="principle">INFinit evaluates these decisions in AIFactoryEnv. An agent reads delayed monitoring data, investigates the bottleneck and acts while the scheduler keeps running. We replay the same starting state with and without its actions to measure the effect on service, training deadlines and resource costs.</p>
+<a class="textlink" href="https://github.com/HAPPYPMN/INFinit/blob/main/METHODS.md"><span data-i18n="readMethods">Read the simulation methods</span><svg><use href="#arrow"/></svg></a>
 </section>
 <section class="paper board" id="leaderboard">
-<h2 data-en="Model leaderboard">模型排行榜</h2>
-<p class="explain" data-en="Six models tackled the same 32 tasks across eight areas of AI infrastructure. Each task ran with three workload seeds, for 216 scenarios per model and 1,296 sessions in total.">六款模型接受同一套 32 组工单的测试，覆盖八类业务。每组工单在三种负载下分别评测。每款模型经历 216 个现场，合计 1,296 场会话。</p>
+<h2 data-i18n="modelRank">Model leaderboard</h2>
+<p class="explain" data-i18n="protocol">Six models tackled the same 32 tasks across eight areas of AI infrastructure. Each task ran with three workload seeds, for 216 scenarios per model and 1,296 sessions in total.</p>
 <div class="tabs" id="rankMode" role="group" aria-label="Leaderboard metric">
-<button data-key="paired" data-en="Paired pass">成对通过率</button>
-<button data-key="single" data-en="Single scenario">单场通过率</button>
-<button data-key="allThree" data-en="All three seeds">三次全过率</button>
+<button data-key="paired" data-i18n="paired">Paired pass</button>
+<button data-key="single" data-i18n="single">Single scenario</button>
+<button data-key="allThree" data-i18n="allThree">All three seeds</button>
 </div>
 <p id="metricNote" aria-live="polite"></p>
 <table class="ranking" aria-labelledby="leaderboardTitle">
-<thead><tr><th data-en="Rank">排名</th><th id="leaderboardTitle" data-en="Model and client">模型与客户端</th><th class="axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th><th data-en="Pass rate">通过率</th><th data-en="95% CI">95% 置信区间</th></tr></thead>
+<thead><tr><th data-i18n="rank">Rank</th><th id="leaderboardTitle" data-i18n="model">Model and client</th><th class="axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th><th data-i18n="pass">Pass rate</th><th data-i18n="ci">95% CI</th></tr></thead>
 <tbody id="leaders"></tbody><tbody id="reference"></tbody></table>
 <p id="boardError" role="alert"></p>
-<div class="source boardFoot"><p data-en="Each task has equal weight. Ties share a rank. The gray row shows a fixed rule that consults public tables. It uses no model.">各题组等权，得分相同的模型并列。灰色一行是对照策略，只按公开表格查找对应操作，不调用模型。</p>
-<a class="textlink" href="./leaderboard.json" download="infinit-leaderboard.json"><span data-en="Download results">下载榜单</span><svg><use href="#down"/></svg></a></div>
-<details><summary data-en="How to read the leaderboard">榜单如何计算？</summary>
-<p data-en="Operators see the same ticket across two or four scenarios with different bottlenecks. Each run must meet the service target, protect other workloads and stay within resource limits. A redundant purchase can fail a run even within budget.">一份工单对应两个或四个平行现场，各自的瓶颈不同。智能体需要完成业务目标，保障其他业务和供电安全，并满足成本要求。即使没有超预算，买了可删且无收益的带宽也会失分。</p>
-<p data-en="Dots mark the mean. Lines show 95% intervals from 4,000 bootstrap samples of whole tasks within each domain. Ranking uses point estimates. Astra ran in Codex as a follow-up on the same cases. The other five models ran in Claude Code. Differences reflect both model and client.">圆点表示平均通过率，横线表示 95% 置信区间。我们在每个业务领域内以题组为单位有放回抽样 4,000 次，按点估计排名。Astra 在相同现场上通过 Codex 追加评测，其他五款模型使用 Claude Code。名次同时受模型和客户端影响。</p>
-<p data-en="The benchmark tasks are held out. The three public examples below are separate and never affect the rankings.">正式题库暂不公开。下方三道公开样题独立于正式评测，运行样题不会改变排名。</p>
+<div class="source boardFoot"><p data-i18n="weight">Each task has equal weight. Ties share a rank. The gray row shows a fixed rule that consults public tables. It uses no model.</p>
+<a class="textlink" href="./leaderboard.json" download="infinit-leaderboard.json"><span data-i18n="downloadResults">Download results</span><svg><use href="#down"/></svg></a></div>
+<details><summary data-i18n="readBoard">How to read the leaderboard</summary>
+<p data-i18n="passRule">Operators see the same ticket across two or four scenarios with different bottlenecks. Each run must meet the service target, protect other workloads and stay within resource limits. A redundant purchase can fail a run even within budget.</p>
+<p data-i18n="uncertainty">Dots mark the mean. Lines show 95% intervals from 4,000 bootstrap samples of whole tasks within each domain. Ranking uses point estimates. Astra ran in Codex as a follow-up on the same cases. The other five models ran in Claude Code. Differences reflect both model and client.</p>
+<p data-i18n="heldout">The benchmark tasks are held out. The three public examples below are separate and never affect the rankings.</p>
 </details>
 </section>
 <section class="study" id="sim">
 <div class="paper">
-<h2 data-en="Cluster scaling">集群扩容实验</h2>
-<p class="explain" data-en="The main cluster on the left sees a burst of inference requests. The neighboring cluster on the right keeps 24 hosts and shares network and storage capacity with it. How many more requests finish on time when you add hosts?">左侧主集群迎来一波推理请求高峰，右侧相邻集群保持 24 台主机。两个集群共用网络和存储。给主集群加机器，十分钟内能多按时完成多少个请求？</p>
+<h2 data-i18n="scaling">Cluster scaling</h2>
+<p class="explain" data-i18n="burst">The main cluster on the left sees a burst of inference requests. The neighboring cluster on the right keeps 24 hosts and shares network and storage capacity with it. How many more requests finish on time when you add hosts?</p>
 <div class="params">
-<label><span data-en="Peak request rate">主集群峰值请求量</span><select id="peak"></select></label>
-<label><span data-en="Network bandwidth">共享网络带宽</span><select id="network"></select></label>
-<label><span data-en="Storage bandwidth">存储带宽</span><select id="storage"></select></label>
-<button class="textlink" id="reset" data-en="Reset">恢复默认</button>
+<label><span data-i18n="peak">Peak request rate</span><select id="peak"></select></label>
+<label><span data-i18n="network">Network bandwidth</span><select id="network"></select></label>
+<label><span data-i18n="storage">Storage bandwidth</span><select id="storage"></select></label>
+<button class="textlink" id="reset" data-i18n="reset">Reset</button>
 </div>
 <figure class="plot">
-<div class="tablehead"><span data-en="Hosts">主机数</span><span data-en="Main cluster · on time">主集群按时完成的请求数</span><span data-en="Total kWh">总用电量 · kWh</span></div>
+<div class="tablehead"><span data-i18n="hosts">Hosts</span><span data-i18n="onTime">Main cluster · on time</span><span data-i18n="energy">Total kWh</span></div>
 <div id="bars" role="group" aria-label="Compare five configurations"></div>
 <figcaption id="insight"></figcaption>
 </figure>
 <div class="trace">
 <div class="tracehead"><h3 id="runname"></h3><button id="play" aria-label="Play"><svg><use href="#start"/></svg></button></div>
-<div class="key"><span data-en="Requests in / s">每秒收到</span><strong id="offered"></strong><span data-en="On time / s">每秒按时完成</span><strong id="delivered"></strong><output id="clock"></output></div>
+<div class="key"><span data-i18n="incoming">Requests in / s</span><strong id="offered"></strong><span data-i18n="timely">On time / s</span><strong id="delivered"></strong><output id="clock"></output></div>
 <div class="chart"><svg id="curve" width="900" height="184" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="19" value="4" aria-label="Replay time"></div>
 <div class="window" id="window"></div>
-<details><summary data-en="Host allocation and backlog">主机分配与在途请求</summary>
-<table><thead><tr><th data-en="Cluster">集群</th><th data-en="Prefill">预填充</th><th data-en="Decode">解码</th><th data-en="Training">训练</th><th data-en="Pending">待处理请求</th></tr></thead><tbody id="pools"></tbody></table>
-<p data-en="Each point shows an average over 30 seconds. The table lists active hosts and unfinished requests at the end of that interval. Network and storage utilization measure the share of available bandwidth allocated during the interval.">图中每个点表示 30 秒内的平均速率。表中列出这段时间结束时，分别用于预填充、解码和训练的主机数，以及还未完成的请求数。网络和存储利用率表示这段时间内分配出去的带宽占比。</p>
+<details><summary data-i18n="allocation">Host allocation and backlog</summary>
+<table><thead><tr><th data-i18n="cluster">Cluster</th><th data-i18n="prefill">Prefill</th><th data-i18n="decode">Decode</th><th data-i18n="training">Training</th><th data-i18n="pending">Pending</th></tr></thead><tbody id="pools"></tbody></table>
+<p data-i18n="explainPlot">Each point shows an average over 30 seconds. The table lists active hosts and unfinished requests at the end of that interval. Network and storage utilization measure the share of available bandwidth allocated during the interval.</p>
 </details>
 </div>
 <div id="metrics" aria-live="polite"></div>
-<div class="source"><p data-en="Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.">这里可查看 Python 仿真器预先计算的 180 组结果。每组模拟 10 分钟的合成负载。</p><a class="textlink" id="download" download="simulation.json"><span data-en="Download run">下载回放</span><svg><use href="#down"/></svg></a></div>
+<div class="source"><p data-i18n="runs">Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.</p><a class="textlink" id="download" download="simulation.json"><span data-i18n="download">Download run</span><svg><use href="#down"/></svg></a></div>
 </div>
 </section>
 <section class="paper" id="evaluate">
-<h2 data-en="Public samples">公开样题</h2>
-<p class="explain" data-en="Try a reference solution here or connect a tool-calling model from your own computer. These examples use synthetic workloads and are separate from the leaderboard.">选择一道样题查看参考方案，或在本机接入支持工具调用的模型。样题使用合成负载，成绩不计入排行榜。</p>
-<div class="tabs" id="tabs" role="group" aria-label="Exercises"><button data-id="sizing" class="on" data-en="Capacity planning">容量规划</button><button data-id="audit" data-en="Request audit">请求核对</button><button data-id="control" data-en="Resource control">资源调整</button></div>
+<h2 data-i18n="public">Public samples</h2>
+<p class="explain" data-i18n="trySample">Try a reference solution here or connect a tool-calling model from your own computer. These examples use synthetic workloads and are separate from the leaderboard.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Exercises"><button data-id="sizing" class="on" data-i18n="capacity">Capacity planning</button><button data-id="audit" data-i18n="auditTitle">Request audit</button><button data-id="control" data-i18n="controlTitle">Resource control</button></div>
 <div class="task">
 <div><h3 id="brief"></h3><p id="scope"></p><button id="run" class="action"></button></div>
 <div id="result" role="status"></div>
 </div>
 <div class="terminal">
-<div class="termhead"><div id="modes" role="group" aria-label="Run mode"><button id="offline" data-en="Offline">本地运行</button><button id="api" data-en="Model API">API 接入</button></div><button id="copy"><svg><use href="#duplicate"/></svg><span id="copyLabel" data-en="Copy">复制</span></button></div>
+<div class="termhead"><div id="modes" role="group" aria-label="Run mode"><button id="offline" data-i18n="offline">Offline</button><button id="api" data-i18n="api">Model API</button></div><button id="copy"><svg><use href="#duplicate"/></svg><span id="copyLabel" data-i18n="copy">Copy</span></button></div>
 <pre><code id="command"></code></pre>
 </div>
 <p class="fine" id="hint"></p>
-<details><summary data-en="What is included?">公开版本包括哪些内容？</summary>
-<p data-en="The public edition includes the simulator, observation and intervention interfaces, a synthetic workload generator and three sample tasks. The full evaluation suite is withheld. The samples illustrate the mechanics and do not establish model rankings or production capacity.">公开版包含仿真器、观测与干预接口、合成负载生成器和三道样题。完整评测题库暂不公开。样题用于展示机制，不能据此推断正式排名或生产容量。</p>
-<a class="textlink" href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/releases"><span data-en="Download the release">下载发布版</span><svg><use href="#arrow"/></svg></a>
+<details><summary data-i18n="included">What is included?</summary>
+<p data-i18n="contents">The public edition includes the simulator, observation and intervention interfaces, a synthetic workload generator and three sample tasks. The full evaluation suite is withheld. The samples illustrate the mechanics and do not establish model rankings or production capacity.</p>
+<a class="textlink" href="https://github.com/HAPPYPMN/INFinit/releases"><span data-i18n="downloadRelease">Download the release</span><svg><use href="#arrow"/></svg></a>
 </details>
-<details id="citation"><summary data-en="Cite this release">引用这个版本</summary>
-<pre><code>@software{aifactoryenv_open_120,
-  author  = {{AIFactoryEnv contributors}},
-  title   = {{AIFactoryEnv Open}},
+<details id="citation"><summary data-i18n="citation">Cite this release</summary>
+<pre><code>@software{infinit_130,
+  author  = {{INFinit contributors}},
+  title   = {{INFinit}},
   year    = {2026},
-  version = {1.2.0},
-  url     = {https://github.com/HAPPYPMN/AIFactoryEnv-Open/releases/tag/open-v1.2.0}
+  version = {1.3.0},
+  url     = {https://github.com/HAPPYPMN/INFinit/releases/tag/open-v1.3.0}
 }</code></pre>
 </details>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.2.0" width="23" height="23" alt="">INFinit</a>
-<a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open">GitHub <svg><use href="#arrow"/></svg></a>
-<a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open/blob/main/README.zh.md" id="guide" data-en="Documentation">使用指南</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.3.0" width="23" height="23" alt="">INFinit</a>
+<a href="https://github.com/HAPPYPMN/INFinit">GitHub <svg><use href="#arrow"/></svg></a>
+<a href="https://github.com/HAPPYPMN/INFinit#readme" id="guide" data-i18n="guide">Documentation</a><a href="#top" data-i18n="back">Back to top ↑</a>
 </div></footer>
 </body></html>

@@ -305,3 +305,15 @@ footer svg { margin-left: 4px }
 @media(max-width:359px) {
  :lang(zh) #summary { font-size: 12px }
 }
+
+.locale { position:relative; flex:none }
+#lang::after { content:''; width:5px; height:5px; transform:translateY(-2px) rotate(45deg); border:solid currentColor; border-width:0 1px 1px 0; margin-left:2px }
+#languages { position:absolute; top:calc(100% + 4px); right:0; background:white; padding:5px; z-index:5; min-width:158px; border:1px solid #e1e4e9; border-radius:14px; box-shadow:0 10px 32px #17254116 }
+#languages button { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; width:100%; border-radius:9px; font-size:14px }
+#languages button:hover, #languages button:focus-visible { background:#f4f6fa }
+#languages button[aria-pressed=true] { color:var(--blue) }
+#languages button[aria-pressed=true]::after { content:'✓' }
+@media(max-width:820px) { nav a:first-child {display:none} .nav, nav { gap:16px } }
+@media(max-width:660px) { #language { display:none } #lang svg {display:block} nav a:last-child {display:none} }
+@media(max-width:460px) { .nav,nav { gap:10px } .tabs button { white-space:normal; line-height:1.25 } .tabs { align-items:stretch } }
+@media(max-width:390px) { nav a:nth-child(3) { display:none } }
