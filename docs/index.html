@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a two-site AI infrastructure simulation. Replay scaling decisions and evaluate a model locally with three public exercises.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>AIFactoryEnv · Simulation lab</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#top" class="brand"><img alt="" src="./icon.svg"> AIFactoryEnv</a>
+<nav><a href="#sim" data-en="Simulator">仿真器</a><a href="#evaluate" data-en="Model evaluation">模型测评</a></nav>
+<button class="lang" id="lang" lang="en">EN</button>
+<a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open" class="git" rel="noreferrer">GitHub <span>↗</span></a>
+</div></header>
+<main id="top" class="wrap">
+<section class="intro">
+<div><div class="kicker"><i></i> OPEN SIMULATOR &nbsp; / &nbsp; 01</div>
+<h1 data-en="Scale an AI factory">AI 工厂扩容实验室</h1>
+<p data-en="Resize one site. See how shared capacity changes delivery, training and energy across both sites.">调整一站的规模，观察共享资源如何影响两站的交付、训练与能耗。</p></div>
+<a class="primary" href="#evaluate"><span data-en="Evaluate a model">接入模型测评</span> <span>↓</span></a>
+</section>
+<noscript>JavaScript is required to view these simulation replays.</noscript>
+<section class="studio" id="sim">
+<div class="stage">
+<div class="stage-head"><span><i></i><span data-en="Simulation replay">仿真回放</span></span><span class="mono" id="clock">—</span></div>
+<svg id="map" viewBox="0 0 780 297" role="img" aria-label="Two compute sites sharing network and storage"></svg>
+<div class="time">
+<div class="legend"><span><b></b><span data-en="A · offered/s">A 站到达量 / 秒</span></span><span><b></b><span data-en="A · on time/s">A 站按期交付 / 秒</span></span><span class="mono" id="rates"></span></div>
+<div class="scrub"><button id="play" aria-label="Play / pause">▶</button><div class="plot"><svg id="curve" preserveAspectRatio="none" viewBox="0 0 600 48"></svg><input id="seek" type="range" min="0" max="19" value="4" aria-label="Replay time"></div></div>
+</div>
+</div>
+<aside>
+<div class="panelhead"><h2 data-en="Scale settings">规模与负载</h2><button class="link" id="reset" data-en="↺ Reset">↺ 重置</button></div>
+<div id="sliders"></div>
+<div class="note" data-en="Each rack holds 8 hosts. Site B stays at 24 hosts. Both sites share the network and storage budgets.">每柜 8 台主机，B 站固定 24 台。网络和存储带宽由两站共享。</div>
+</aside>
+</section>
+<div id="error" role="alert"></div>
+<div class="strip" id="metrics" aria-live="polite"></div>
+<div class="caption"><span id="detail"></span><a id="download" download="simulation.json" data-en="Download run ↓">下载本次回放 ↓</a></div>
+<section class="compare">
+<div class="words">
+<div class="kicker">SCALING &nbsp; / &nbsp; 02</div>
+<h2 data-en="When do more hosts stop helping?">多加机器，什么时候不再有用？</h2>
+<p id="insight"></p>
+<p class="small" data-en="Click a row to load that run. Only the number of hosts changes. The workload, shared links and random seed stay fixed.">点选右侧任一配置切换回放。对照仅改变主机数，负载、共享带宽和随机种子保持相同。</p>
+</div>
+<div class="bars"><div class="colhead"><span data-en="A hosts">A 站主机</span><span data-en="A · on time">A 站按期交付</span><span>kWh</span></div><div id="bars"></div></div>
+</section>
+<section id="evaluate">
+<div class="kicker">MODEL EVALUATION &nbsp; / &nbsp; 03</div>
+<h2 data-en="Try a public task">用公开样题测评模型</h2>
+<p data-en="Start with a reference run, then connect a tool-calling model. The public site never asks for an API key.">先用参考策略跑通样题，再接入支持工具调用的模型。公开页面不收取 API 密钥。</p>
+<div class="lab">
+<div><div class="tabs" id="tabs"><button data-id="sizing" class="on" data-en="Sizing">规划容量</button><button data-id="audit" data-en="Audit">核对交付</button><button data-id="control" data-en="Control">调整保底</button></div>
+<h3 id="brief"></h3><p class="small" id="scope"></p>
+<div class="actions"><button id="run" class="primary"></button><button id="api" class="secondary" data-en="API setup">API 接入</button></div>
+<div id="result" role="status"></div></div>
+<div class="terminal"><div class="termhead"><span id="term-title">Terminal</span><button id="copy" data-en="Copy">复制</button></div>
+<pre id="command"></pre><div id="hint"></div></div></div>
+<details><summary data-en="What do the numbers mean?">数字是怎么得到的？</summary>
+<p data-en="Each setting loads one of 180 deterministic Python runs, not an interpolated estimate. Each runs for 600 simulated seconds. The chart shows per-second averages over 30-second windows. Live P/D and training host counts are taken at the end of each window. The shared network and storage show granted bytes as a fraction of their window budgets.">每组配置对应一次真实的 Python 内核运行，共 180 组，未做插值。每组运行 600 模拟秒。曲线按 30 秒窗口计算每秒均值，预填充、解码和训练主机数取窗口末的在服数量。网络和存储展示窗口内实际分配的字节占容量的比例。</p>
+<p data-en="On-time counts use settlements during the run. Pending requests at 600 seconds are excluded. Energy covers both sites. The workloads are synthetic. These teaching samples do not establish real-world capacity or benchmark scores.">按期交付按运行期内结算成功的份数计，600 秒末仍在处理的请求不计入成功。能耗覆盖两站。样题使用合成负载，结果仅用于理解机制，不能推断生产容量或正式评测成绩。</p>
+</details>
+</section>
+<footer><span>AIFactoryEnv · Open edition</span><a href="https://github.com/HAPPYPMN/AIFactoryEnv-Open#readme" data-en="Source and methods ↗">源码与复现说明 ↗</a></footer>
+</main></body></html>

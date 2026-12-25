@@ -1,0 +1,18 @@
+{
+ "rules":{
+  "A":{"grants":{"research":32,"delivery":32},"lend":32},
+  "B":{"grants":{"research":16,"delivery":16},"lend":16}
+ },
+ "jobs":[
+  {"uid":"a1","site":"A","tenant":"research","release":0,"due":550,"priority":2,"ranks":3,"halves":16,"cores":184,"target":17100},
+  {"uid":"a2","site":"A","tenant":"delivery","release":167,"due":415,"priority":9,"ranks":2,"halves":16,"cores":192,"target":7000,"interruptible":false},
+  {"uid":"a3","site":"A","tenant":"research","release":37,"due":390,"priority":1,"ranks":2,"halves":8,"cores":96,"target":10900,"local":true},
+  {"uid":"a4","site":"A","tenant":"research","release":47,"due":380,"priority":1,"ranks":1,"halves":1,"cores":6,"target":12500},
+  {"uid":"a5","site":"A","tenant":"research","release":59,"due":399,"priority":1,"ranks":1,"halves":2,"cores":12,"target":12000},
+  {"uid":"b1","site":"B","tenant":"research","release":0,"due":550,"priority":3,"ranks":2,"halves":16,"cores":184,"target":12100},
+  {"uid":"b2","site":"B","tenant":"delivery","release":108,"due":399,"priority":8,"ranks":1,"halves":16,"cores":184,"target":6000,"interruptible":false},
+  {"uid":"b3","site":"B","tenant":"delivery","release":357,"due":575,"priority":7,"ranks":2,"halves":8,"cores":96,"target":3900,"local":true},
+  {"uid":"b4","site":"B","tenant":"research","release":212,"due":575,"priority":2,"ranks":1,"halves":2,"cores":10,"target":7300},
+  {"uid":"b5","site":"B","tenant":"research","release":214,"due":581,"priority":2,"ranks":1,"halves":1,"cores":6,"target":7300}
+ ]
+}
