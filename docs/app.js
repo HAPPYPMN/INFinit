@@ -1,174 +1,187 @@
 'use strict';
+
 const $ = id => document.getElementById(id);
-const defaults = {hosts:32, peak:11, network:1, storage:1};
-let cfg = {...defaults}, grid, current, index = 4, timer, selected = 'sizing', online = false;
-let local = null, busy = false, downloadURL;
-let en = !navigator.language.toLowerCase().startsWith('zh');
-const t = (zh,eng) => en ? eng : zh;
-const number = x => x.toLocaleString('en-US');
-const matches = (r, settings) => Object.keys(settings).every(k => r[k] === settings[k]);
-const configRows = () => grid.runs.filter(r => matches(r,{peak:cfg.peak, network:cfg.network, storage:cfg.storage}));
-const txt = (x,y,label,size=14,sub=false) => '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" class="'+(sub?'sub':'')+'">'+label+'</text>';
-const poly = (pts,fill,stroke='none') => '<polygon points="'+pts+'" fill="'+fill+'" stroke="'+stroke+'"/>';
-const rect = (x,y,w,h,color,r=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>';
-const path = (d,stroke,width=1,cls='') => '<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" class="'+cls+'"/>';
-const group = (x,y,html) => '<g transform="translate('+x+' '+y+')">'+html+'</g>';
-const blue = '#78a4ff', mint = '#51e5c4';
-function rack(x,y,color,util){
-  let s = poly('-19,-64 3,-56 3,3 -19,-5','#14284a',color) +
-          poly('3,-56 19,-64 19,-5 3,3','#09182e',color) +
-          poly('-19,-64 -3,-72 19,-64 3,-56',color,'#d6eeff');
-  for(let j=0;j<8;j++){
-    const a = -58+7*j;
-    s += path('M-16 '+a+'l15 5.4', j<util?color:'#334b70',3.4);
-    s += path('M7 '+(a+4)+'l8 -4', j<util?'#466788':'#263855',2);
+const defaults = { hosts:32, peak:11, network:1, storage:1 };
+const measures = ['hosts','peak','network','storage'];
+const repo = 'https://github.com/HAPPYPMN/AIFactoryEnv-Open';
+const t = (cn,eng) => en ? eng : cn;
+const num = x => x.toLocaleString('en-US');
+const time = s => [Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');
+let cfg={...defaults}, grid, current, index=4, timer, selected='sizing', online=false;
+let local=null, busy=false, downloadURL, en=!navigator.language.toLowerCase().startsWith('zh');
+const comparison = () => grid.runs.filter(r=>measures.slice(1).every(k=>r[k]===cfg[k]));
+
+function updateFleet(){
+  const img=$('machine'), src='./site-'+cfg.hosts+'.webp';
+  if (img.getAttribute('src')!==src) img.src=src;
+  img.alt=t('左侧 A 站有 '+cfg.hosts/8+' 柜，右侧 B 站有 3 柜。两站共享中央的网络与存储。',
+    'Site A has '+cfg.hosts/8+' racks at left and site B has three at right. The network and storage in the center serve both.');
+  const n=num(current.success.A), power=current.kwh.toFixed(2);
+  $('summary').innerHTML=t('A 站按期交付 <strong>'+n+'</strong> 份，双站用电 <strong>'+power+' kWh</strong>。',
+    'Site A delivers <strong>'+n+'</strong> units on&nbsp;time. Both sites use <strong>'+power+' kWh</strong>.');
+  for (const btn of $('hosts').children){
+    const active=+btn.value===cfg.hosts;
+    btn.setAttribute('aria-pressed',active);
+    btn.classList.toggle('on',active);
+    btn.setAttribute('aria-label',btn.value+t(' 台主机',' hosts'));
   }
-  return group(x,y,s);
 }
-function site(id,x,hosts,w,color){
-  const count=hosts/8, active=w[3]+w[4]+w[5];
-  const plane = poly('-125,0 0,-56 125,0 0,56','#102746',color) +
-                poly('-125,0 0,56 125,0 125,7 0,63 -125,7','#0a1a32','#466180');
-  let r=txt(0,22,(id==='A'?t('主站 A','SITE A'):t('对站 B','SITE B'))+'  /  '+hosts+t(' 台',' hosts'),17);
-  r+=group(0,165,plane);
-  let coords=[];
-  for(let i=0; i<count; i++) {
-    const row = count>4 ? Math.floor(i/4) : 0;
-    const col = (i%4)-(Math.min(4,count)-1)/2;
-    const offset = count>4 ? (row-.5) : 0;
-    coords.push([col*47-offset*38,165+col*17+offset*28]);
+function controls(){
+  for(const h of grid.hosts){
+    const btn=document.createElement('button');
+    btn.textContent=btn.value=h;
+    btn.onclick=()=>{cfg.hosts=h; render();};
+    $('hosts').append(btn);
   }
-  coords.sort((a,b)=>a[1]-b[1]).forEach((p,j)=>{r+=rack(...p,color,Math.min(8,Math.max(0,active-8*j)));});
-  r+=txt(0,254,'P '+w[3]+'   /   D '+w[4]+'   /   '+t('训练 ','Train ')+w[5],16);
-  r+=txt(0,279,t('待结算 ','Pending ')+number(w[2]),14,true);
-  return group(x,0,r);
-}
-function shared(y,label,rate,storage){
-  let s=rect(-81,-36,162,71,'#152d4c',10);
-  s+=rect(-69,22,138,4,'#2d4562',2)+rect(-69,22,1.38*rate,4,storage?mint:blue,2);
-  s+=txt(0,-11,label,14,true)+txt(0,12,rate.toFixed(1)+'%',19);
-  return group(390,y,s);
-}
-function renderMap(w){
-  let s='';
-  for(let i=0;i<2;i++){
-    const d=i?'M504 165H487L455 102H422M487 165L455 211H422':'M276 165H293L325 102H358M293 165L325 211H358';
-    s+=path(d,'#2b4e79',6)+path(d,i?mint:blue,2,'stream');
+  for(const k of measures.slice(1)){
+    $(k).onchange=()=>{cfg[k]=+$(k).value; render();};
   }
-  s+=shared(92,t('共享网络','NETWORK'),w.network,false)+shared(216,t('存储后端','STORAGE'),w.storage,true);
-  s+=site('A',152,cfg.hosts,w.A,blue)+site('B',628,24,w.B,mint);
-  $('map').innerHTML=s;
-  $('map').setAttribute('aria-label', t('主站与对站在服主机、共享资源占用','Live hosts and shared utilization')+' · '+$('map').textContent);
 }
-function clock(s){return [Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');}
-function renderTime(){
-  const windows=current.windows, w=windows[index];
-  $('seek').value=index;
-  $('clock').textContent=clock(w.end-30)+' – '+clock(w.end)+' / 10:00';
-  $('rates').textContent=(w.A[0]/30).toFixed(1)+' / '+(w.A[1]/30).toFixed(1);
-  const yMax = Math.max(...windows.flatMap(row=>row.A.slice(0,2)));
-  const pos = (i,j) => [i*594/19+3,44-40*windows[i].A[j]/yMax];
-  let s=path('M0 45H600 M0 24H600','#213753');
+function parameters(){
+  for(const k of measures.slice(1)){
+    const target=$(k);
+    target.replaceChildren();
+    for(const n of grid[k]){
+      const sample=grid.runs.find(x=>x[k]===n);
+      const title=k==='peak'?n*8+t(' 份/秒',' units/s'):
+        (k==='network'?sample.net_gbs:sample.store_gbs)+' GB/s';
+      target.add(new Option(title,n,false,cfg[k]===n));
+    }
+  }
+}
+function compare(){
+  const rows=comparison();
+  const max=Math.max(...rows.map(r=>r.success.A));
+  const barGroup=$('bars');
+  if(!barGroup.childElementCount){
+    for(const h of grid.hosts){
+      const btn=document.createElement('button');
+      btn.className='bar';
+      btn.onclick=()=>{cfg.hosts=h;render();};
+      barGroup.append(btn);
+    }
+  }
+  rows.forEach((r,i)=>{
+    const b=barGroup.children[i];
+    b.classList.toggle('on',r===current);
+    b.setAttribute('aria-pressed',r===current);
+    const energy=r.kwh.toFixed(2);
+    b.setAttribute('aria-label',r.hosts+t(' 台，',' hosts, ')+num(r.success.A)+t(' 份，',' on time, ')+energy+' kWh');
+    if(!b.childElementCount)b.innerHTML='<span></span><b></b><span></span><span></span>';
+    const [hosts,bar,count,power]=b.children;
+    hosts.textContent=r.hosts;
+    bar.style.width=100*r.success.A/max+'%';
+    count.textContent=num(r.success.A);
+    power.textContent=energy;
+  });
+  const winner=rows.find(r=>r.success.A===max),last=rows.at(-1);
+  const a=winner===last?rows.at(-2):winner;
+  const gain=last.success.A-a.success.A, delta=last.kwh-a.kwh;
+  const consumption=Math.abs(delta).toFixed(2)+' kWh';
+  $('insight').textContent=t(
+    '从 '+a.hosts+' 台加到 64 台，A 站'+(gain===0?'按期交付量不变':(gain>0?'多':'少')+'交付 '+num(Math.abs(gain))+' 份')+'，双站用电'+(delta>0?'增加':'减少')+' '+consumption+'。',
+    'Going from '+a.hosts+' to 64 hosts '+(gain===0?'leaves on-time delivery unchanged':(gain>0?'adds ':'loses ')+num(Math.abs(gain))+' on-time units')+' and '+(delta>0?'increases':'reduces')+' total energy use by '+consumption+'.');
+}
+function chart(){
+  if(!current)return;
+  const W=$('curve').clientWidth, H=$('curve').clientHeight;
+  const a=36, b=W-24, top=11, base=H-27, span=b-a;
+  const rows=current.windows;
+  const peak=Math.max(...rows.flatMap(w=>w.A.slice(0,2).map(n=>n/30)));
+  const step=Math.ceil(peak/(4*10))*10;
+  const x=i=>a+span*i/(rows.length-1);
+  const y=v=>base-(base-top)*v/(4*step);
+  const line=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="1"/>';
+  const text=(x,y,s,align)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+  let out='';
+  for(let j=0;j<=4;j++){
+    out+=line(a,y(step*j),b,y(step*j),'#d8dce2')+text(a-10,y(step*j)+4,step*j,'end');
+  }
+  for(let i of W<520?[0,9,19]:[0,3,7,11,15,19])out+=text(x(i),base+21,time(rows[i].end),'middle');
+  const colors=['#7e8898','#246cd6'];
   for(let j=0;j<2;j++){
-    const points=windows.map((_,i)=>pos(i,j).join(',')).join(' L');
-    s+=path('M'+points,j?mint:blue,2);
+    const points=rows.map((r,i)=>x(i)+','+y(r.A[j]/30)).join(' ');
+    out+='<polyline points="'+points+'" stroke="'+colors[j]+'" stroke-width="2.5"/>';
   }
-  const [x,y]=pos(index,1);
-  $('curve').innerHTML=s+path('M'+x+' 1V47','#fff')+'<circle cx="'+x+'" cy="'+y+'" r="3" fill="white"/>';
-  renderMap(w);
+  out+=line(x(index),top,x(index),base,'#282c32');
+  for(let j=0;j<2;j++){
+    out+='<circle cx="'+x(index)+'" cy="'+y(rows[index].A[j]/30)+'" r="5" stroke="#fff" stroke-width="2" fill="'+colors[j]+'"/>';
+  }
+  $('curve').innerHTML=out;
+}
+function renderTime(){
+  const w=current.windows[index];
+  $('seek').value=index;
+  $('runname').textContent=t('A 站 '+cfg.hosts+' 台主机的 10 分钟回放','Ten minutes at site A with '+cfg.hosts+' hosts');
+  $('clock').textContent=time(w.end-30)+' – '+time(w.end);
+  $('seek').setAttribute('aria-valuetext',$('clock').textContent);
+  $('offered').textContent=(w.A[0]/30).toFixed(1);
+  $('delivered').textContent=(w.A[1]/30).toFixed(1);
+  $('play').setAttribute('aria-label',timer?t('暂停','Pause'):t('播放','Play'));
+  $('window').textContent=t('网络占用 ','Network ')+w.network.toFixed(1)+'%   ·   '+
+    t('存储带宽占用 ','Storage ')+w.storage.toFixed(1)+'%   ·   '+t('A 站待结算 ','A pending ')+num(w.A[2])+t(' 份','');
+  $('pools').innerHTML=['A','B'].map(side=>{
+    const wv=w[side];
+    return '<tr><td>'+side+'</td>'+[3,4,5,2].map(k=>'<td>'+num(wv[k])+'</td>').join('')+'</tr>';
+  }).join('');
+  chart();
 }
 function stop(){
-  clearInterval(timer); timer=undefined;
-  $('play').textContent='▶';
+  clearInterval(timer);timer=null;
+  $('play').querySelector('use').setAttribute('href','#start');
+  $('play').setAttribute('aria-label',t('播放','Play'));
 }
 $('play').onclick=()=>{
+  if(!grid)return;
   if(timer){stop();return;}
-  if(index===19) index=0;
-  $('play').textContent='Ⅱ';
+  if(index===19)index=0;
+  $('play').querySelector('use').setAttribute('href','#pause');
+  timer=setInterval(()=>{index++;renderTime();if(index===19)stop();},1050);
   renderTime();
-  timer=setInterval(()=>{index++; renderTime(); if(index===19)stop();},850);
 };
-$('seek').oninput=e=>{stop();index=+e.target.value;renderTime();};
-function change(key,value){
-  cfg[key]=value; render();
-}
-function choices(){
-  const names={hosts:t('A 站主机','Site A hosts'),peak:t('A 站峰值负载','Peak A arrivals'),
-    network:t('共享网络','Shared network'),storage:t('存储后端','Storage backend')};
-  const val={hosts:cfg.hosts/8+t(' 柜',' racks'),peak:cfg.peak*8+t(' 份/秒',' units/s'),
-    network:current.net_gbs+' GB/s',storage:current.store_gbs+' GB/s'};
-  $('sliders').replaceChildren();
-  for(const k of Object.keys(cfg)){
-    const wrap=document.createElement('div'); wrap.className='control';
-    wrap.innerHTML='<div class="choice"><span>'+names[k]+'</span><output>'+val[k]+'</output></div>';
-    const options=document.createElement('div');options.className='options';
-    for(const v of grid[k]){
-      const b=document.createElement('button');b.type='button';
-      b.textContent=k==='hosts'?v:k==='peak'?v*8:v+'×';
-      b.setAttribute('aria-label', names[k]+' '+b.textContent);
-      b.setAttribute('aria-pressed',v===cfg[k]); if(v===cfg[k]) b.className='on';
-      b.onclick=()=>{const i=grid[k].indexOf(v);change(k,v);
-        $('sliders').children[Object.keys(cfg).indexOf(k)].lastChild.children[i].focus({preventScroll:true});};
-      options.append(b);
-    }
-    wrap.append(options);$('sliders').append(wrap);
-  }
-}
-function renderMetrics(){
-  const metrics=[[t('A 站按期交付','A · on time'),number(current.success.A),t('份','units')],
-                 [t('B 站按期交付','B · on time'),number(current.success.B),t('份','units')],
-                 [t('按期完成的训练作业','On-time training jobs'),current.on_time,t('项','jobs')],
-                 [t('两站累计耗电','Total site energy'),current.kwh.toFixed(2),'kWh']];
-  $('metrics').innerHTML=metrics.map(([label,n,unit])=>'<div class="metric"><span>'+label+'</span><strong>'+n+'</strong><small>'+unit+'</small></div>').join('');
-  $('detail').textContent=t('全程累计 · 每段 600 秒 · 180 组合成回放','Full 600 s totals · 180 synthetic replays')+'  ·  SHA256 '+current.physical.slice(0,10);
+$('seek').oninput=e=>{if(!grid)return;stop();index=+e.target.value;renderTime();};
+new ResizeObserver(chart).observe($('curve'));
+function metrics(){
+  const metrics=[
+    [t('A 站按期交付','Site A on time'),num(current.success.A),t('份','units')],
+    [t('B 站按期交付','Site B on time'),num(current.success.B),t('份','units')],
+    [t('按期完成训练作业','On-time training jobs'),current.on_time,t('项','jobs')],
+    [t('两站总用电','Total energy'),current.kwh.toFixed(2),'kWh']];
+  $('metrics').innerHTML=metrics.map(([label,n,unit])=>'<div class="metric"><span>'+label+'</span><strong>'+n+' <small>'+unit+'</small></strong></div>').join('');
   if(downloadURL)URL.revokeObjectURL(downloadURL);
   downloadURL=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
   $('download').href=downloadURL;
-}
-function compare(){
-  const rows=configRows();
-  const max=Math.max(...rows.map(r=>r.success.A));
-  $('bars').replaceChildren();
-  rows.forEach(r=>{
-    const b=document.createElement('button');b.className='bar'+(r===current?' on':'');
-    b.innerHTML='<span>'+r.hosts+'</span><b style="width:'+100*r.success.A/max+'%"></b><span>'+number(r.success.A)+'</span><span>'+r.kwh.toFixed(2)+'</span>';
-    b.setAttribute('aria-pressed',r===current);
-    b.onclick=()=>change('hosts',r.hosts);
-    $('bars').append(b);
-  });
-  const winner=rows.find(r=>r.success.A===max), last=rows[rows.length-1];
-  const a=winner===last?rows[rows.length-2]:winner;
-  const delta=last.success.A-a.success.A, diff=(last.kwh-a.kwh).toFixed(2);
-  $('insight').textContent=t(
-    '在当前负载下，A 站配 '+winner.hosts+' 台时首次达到最高交付量 '+number(max)+' 份。从 '+a.hosts+' 台加到 64 台，交付'+(delta===0?'没有增加':(delta>0?'增加 ':'减少 ')+number(Math.abs(delta))+' 份')+'，两站总耗电'+(diff>=0?'增加 ':'减少 ')+Math.abs(diff).toFixed(2)+' kWh。',
-    'Site A first reaches its peak of '+number(max)+' on-time units at '+winner.hosts+' hosts. Moving from '+a.hosts+' to 64 changes deliveries by '+number(delta)+' units and energy by '+(diff>0?'+':'')+diff+' kWh.');
+  $('download').download='replay-'+current.physical.slice(0,12)+'.json';
 }
 
-const clone = 'git clone https://github.com/HAPPYPMN/AIFactoryEnv-Open.git\ncd AIFactoryEnv-Open\n';
-const flags = () => selected==='control'?'':' --hosts '+cfg.hosts+' --peak '+cfg.peak+' --network '+cfg.network+' --storage '+cfg.storage;
+const clone='git clone '+repo+'.git\ncd AIFactoryEnv-Open\n';
+const flags=()=>selected==='control'?'':' --hosts '+cfg.hosts+' --peak '+cfg.peak+' --network '+cfg.network+' --storage '+cfg.storage;
 function lab(){
+  if(!current)return;
   for(const b of $('tabs').children){
     b.classList.toggle('on',b.dataset.id===selected);
     b.setAttribute('aria-pressed',b.dataset.id===selected);
   }
+  for(const b of $('modes').children){
+    const on=online===(b.id==='api');
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  }
   const prompts={
-    sizing:t('找出满足业务保护条件，并达到安全方案最高交付量 98% 的最小主机数。','Find the smallest fleet reaching 98% of the best safe delivery count.'),
-    audit:t('核对前 120 秒内，A 站一共按期交付了多少份请求。','Reconcile site A’s on-time deliveries in the first 120 seconds.'),
-    control:t('调整推理主机保底，让 A 站交付提高 5%，同时保住 B 站交付与原本按期完成的训练作业。','Set an inference host floor to raise delivery by 5% without sacrificing peer delivery or any on-time job.')};
+    sizing:t('最少需要多少台主机，才能达到安全方案最高交付量的 98%？','What is the smallest fleet that reaches 98% of the best safe delivery count?'),
+    audit:t('前 120 秒内，A 站有多少份请求按期交付？','How many units were delivered on time at site A in the first 120 seconds?'),
+    control:t('推理至少保留多少台主机，才能多交付 5% 且不耽误训练？','What inference floor improves delivery by 5% without delaying training?')};
   $('brief').textContent=prompts[selected];
-  $('scope').textContent=selected==='control'?t('固定 A32 / B24，150 秒时变更，持续 270 秒。','Fixed A32 / B24. Apply at 150 s for 270 s.'):
-    'A'+cfg.hosts+' / B24 · '+cfg.peak*8+'/s · '+current.net_gbs+' + '+current.store_gbs+' GB/s. '+
-    (selected==='sizing'?t('功率不越线，B 站至少保留 99% 交付，按期训练作业数不下降。','No power violations. Retain 99% of B deliveries and the baseline on-time job count.'):t('按结算事件计。','Use settlement time.'));
+  const setting='A '+cfg.hosts+' / B 24 · '+cfg.peak*8+t(' 份/秒',' units/s')+' · '+current.net_gbs+' / '+current.store_gbs+' GB/s';
+  $('scope').textContent=selected==='control'?t('A 站 32 台，B 站 24 台。第 150 秒调整保底，持续 270 秒。B 站交付和每项原本按期完成的训练作业都要保住，供电不能越限。','A32 / B24. Apply at 150 s for 270 s. Preserve B delivery and every on-time training job. Stay within power limits.'):
+    setting+' · '+(selected==='sizing'?t('供电不越限，B 站至少保留 99% 交付，按期训练作业数不下降。','Stay within power limits. Keep 99% of B deliveries and at least the current number of on-time jobs.'):t('按结算事件计。','Count by settlement time.'));
   $('command').textContent=(local?'':clone)+'python3 factory.py '+(online?'--serve --api ':'')+'--case '+selected+flags();
-  $('term-title').textContent=online?'API · Chat Completions':'Python 3.9+ · Offline';
-  $('copy').textContent=t('复制','Copy');
+  $('copyLabel').textContent=t('复制','Copy');
   $('hint').textContent=online?(local&&local.api?
-    t('API 已就绪。点击运行模型并确认后才会向本机配置的服务发送请求。','API ready. Requests start only after you confirm Run model.'):
-    t('在终端运行命令，按提示输入接口地址、模型和密钥。本机页面会保留所选配置。确认测评后才会请求模型，默认每题最多 10 次，可能产生费用。','Run in a terminal. Enter the API base, model and key when prompted. The local page opens with your selection. Confirm before sending up to 10 requests per task. Fees may apply.')):
-    t('离线命令只运行合成样题与参考策略。可用 --case all 运行三项。','Offline reference only. Use --case all for all three.');
-  $('run').textContent=busy?t('运行中…','Running…'):local&&online&&local.api?t('运行模型','Run model'):local?t('运行参考策略','Run reference'):t('查看样题回放','View sample run');
-  $('api').textContent=online?t('离线命令','Offline CLI'):local&&local.api?t('选择 API 测评','Select API'):t('API 接入','API setup');
-  if(online&&!(local&&local.api))$('run').textContent=t('已启动？打开本机页面 ↗','Open local dashboard ↗');
+    t('已连接本机接口。确认运行后才会发送请求。','Local API enabled. Requests start after confirmation.'):
+    t('在终端运行命令，按提示输入接口地址、模型名和密钥。浏览器会打开本机测评页。确认后才开始调用，默认每题最多 10 次，可能产生费用。密钥无需输入网页。','Run in a terminal and enter the base URL, model name and key there. Confirm on the local page before sending up to 10 requests per task. Provider fees may apply. This site never asks for your key.')):
+    t('使用 Python 3.9 或以上版本。离线运行只用标准库，不会调用模型。','Requires Python 3.9 or newer. The offline reference uses the standard library and makes no model requests.');
+  $('run').disabled=busy;
+  $('run').textContent=busy?t('运行中…','Running…'):online?(local&&local.api?t('运行模型','Run model'):t('打开已启动的本机页面 ↗','Open local dashboard ↗')):local?t('运行参考策略','Run reference'):t('查看参考解','Show reference');
 }
 function show(r){
   const who = r.mode==='api'?t('模型','Model'):t('离线参考','Offline reference');
@@ -178,20 +191,21 @@ function show(r){
 }
 function preview(){
   if(selected==='sizing'){
-    const rows=configRows().filter(r=>!r.over_s && r.on_time>=current.on_time && r.success.B*100>=current.success.B*99);
+    const rows=comparison().filter(r=>!r.over_s && r.on_time>=current.on_time && r.success.B*100>=current.success.B*99);
     const peak=Math.max(...rows.map(r=>r.success.A));
     const best=rows.find(r=>r.success.A*100>=peak*98);
-    $('result').textContent=t('参考解为 ','Reference • ')+best.hosts+t(' 台。安全方案中最高交付 ',' hosts. Best safe A count ')+number(peak)+t(' 份，所选配置交付 ',' units. Chosen run ')+number(best.success.A)+t(' 份。',' units.');
+    $('result').textContent=t('参考解为 ','Reference • ')+best.hosts+t(' 台。安全方案中最高交付 ',' hosts. Best safe A count ')+num(peak)+t(' 份，所选配置交付 ',' units. Chosen run ')+num(best.success.A)+t(' 份。',' units.');
   } else if(selected==='audit'){
     const rows=current.windows.slice(0,4).map(w=>w.A[1]);
-    $('result').textContent=t('参考解 · 四个 30 秒窗口\n','Reference • Four 30 s windows\n')+rows.join(' + ')+' = '+number(rows.reduce((a,b)=>a+b,0));
+    $('result').textContent=t('参考解 · 四个 30 秒窗口\n','Reference • Four 30 s windows\n')+rows.join(' + ')+' = '+num(rows.reduce((a,b)=>a+b,0));
   } else {
     const data=grid.control;
     $('result').textContent=t('参考回放 · 保底 / A 站交付 / 按期作业','Reference • floor / A deliveries / on-time jobs')+'\n'+
-    data.map(r=>(r.floor||t('原状','Base'))+'  /  '+number(r.A)+'  /  '+r.jobs.length+(r.safe?'   ✓':'')).join('\n');
+    data.map(r=>(r.floor||t('原状','Base'))+'  /  '+num(r.A)+'  /  '+r.jobs.length+(r.safe?'   ✓':'')).join('\n');
   }
 }
 $('run').onclick=async()=>{
+  if(!current||busy)return;
   if(online&&!(local&&local.api)){
     $('result').textContent=t('请先运行本机服务命令，再打开本机页面。','Run the server command before opening the local page.');
     window.open('http://127.0.0.1:8765/#evaluate','_blank','noopener,noreferrer');return;
@@ -210,17 +224,18 @@ $('run').onclick=async()=>{
   } catch { $('result').textContent=t('本机服务已断开。','Local service disconnected.'); }
   finally {busy=false; $('run').disabled=false;lab();}
 };
-$('api').onclick=()=>{online=!online;$('result').textContent='';lab();};
+
+for(const b of $('modes').children)b.onclick=()=>{online=b.id==='api';$('result').textContent='';lab();};
 $('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('command').textContent);$('copy').textContent=t('已复制','Copied');}
-  catch{$('copy').textContent=t('请手动复制','Select text');}
+  try{await navigator.clipboard.writeText($('command').textContent);$('copyLabel').textContent=t('已复制','Copied');}
+  catch{$('copyLabel').textContent=t('请手动复制','Select text');}
 };
 for(const b of $('tabs').children)b.onclick=()=>{selected=b.dataset.id;$('result').textContent='';lab();};
 function render(){
   if(!grid)return;
-  current=grid.runs.find(r=>matches(r,cfg));
+  current=comparison().find(r=>r.hosts===cfg.hosts);
   $('result').textContent='';
-  choices(); renderTime(); renderMetrics(); compare(); lab();
+  updateFleet();compare();renderTime();metrics();lab();
 }
 function language(){
   document.documentElement.lang=en?'en':'zh-CN';
@@ -228,21 +243,33 @@ function language(){
     if(!node.dataset.zh)node.dataset.zh=node.textContent;
     node.textContent=en?node.dataset.en:node.dataset.zh;
   }
-  $('lang').textContent=en?'中文':'EN';
-  render();
+  $('guide').href=repo+(en?'#readme':'/blob/main/README.zh.md');
+  $('language').textContent=en?'中文':'EN';
+  if(grid){parameters();render();}
 }
 $('lang').onclick=()=>{en=!en;language();};
-$('reset').onclick=()=>{stop();cfg={...defaults};index=4;render();};
+$('reset').onclick=()=>{if(grid){stop();cfg={...defaults};index=4;parameters();render();}};
 async function start(){
   language();
   try{
     if(location.hostname==='127.0.0.1'){
-      try{const r=await fetch('/status');if(r.ok){local=await r.json();if(local.config){cfg=local.config;selected=local.case;online=local.api;}}}catch{}
+      try{
+        const r=await fetch('/status');
+        if(r.ok){
+          local=await r.json();
+          if(local.config){cfg=local.config;selected=local.case;online=local.api;}
+        }
+      }catch{}
     }
     const res=await fetch('./grid.json');
     if(!res.ok)throw Error();
-    grid=await res.json();render();
+    grid=await res.json();
+    controls();parameters();render();
+    if(location.hash==='#evaluate')$('evaluate').scrollIntoView({behavior:'instant'});
+    if(!navigator.connection?.saveData) for(const n of grid.hosts){
+      const next=new Image();
+      next.fetchPriority='low';next.src='./site-'+n+'.webp';
+    }
   }catch{$('error').textContent=t('无法加载回放数据。请刷新或运行 python3 factory.py --serve。','Replay data unavailable. Reload or run python3 factory.py --serve.');}
 }
 start();
-

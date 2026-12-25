@@ -45,6 +45,9 @@ def serve(port, client, turns, initial, case):
     assets = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
               "/grid.json": ("grid.json", "application/json"), "/app.js": ("app.js", "text/javascript"),
               "/style.css": ("style.css", "text/css"), "/icon.svg": ("icon.svg", "image/svg+xml")}
+    assets.update({f"/site-{n}.webp": (f"site-{n}.webp", "image/webp") for n in HOSTS})
+    for path in ("/app.js", "/style.css", "/icon.svg"):
+        assets[path + "?v=1.1.0"] = assets[path]
     address = "127.0.0.1:" + str(port)
     origin = "http://" + address
 

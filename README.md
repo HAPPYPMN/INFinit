@@ -48,6 +48,6 @@ Provider fees may apply. The sample client defaults to at most ten provider requ
 
 ## Scope and notices
 
-The interactive site uses exported Python runs. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
+The interactive site uses exported Python runs. Change the rack count at site A, then compare on-time delivery and energy at five fleet sizes. Site B stays at 24 hosts. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
 
 The optional thermal backend retains its [third-party license](aifactory_env/backends/LICENSE) and requires NumPy when enabled. It is off in the samples. This publication does not grant additional rights to other code or data.

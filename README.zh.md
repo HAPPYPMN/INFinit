@@ -32,6 +32,6 @@ python3 factory.py --serve --api
 
 也可在宿主进程环境中配置 `OPENAI_MODEL`、`OPENAI_API_KEY` 和 `OPENAI_BASE_URL`。默认根地址为 `https://api.openai.com/v1`。使用其他服务时，请先指定与密钥匹配的地址。要直接发起单次样题测评，可运行 `python3 factory.py --api --case sizing`。使用 `audit` 或 `control` 可切换另外两道样题。
 
-静态主页展示 Python 实际运行的 180 组结果，浏览时不调用模型。每个节点的亮条表示该站在服主机总数，机柜内的位置仅为示意。配置参数 `--peak` 是每批的份数，每秒有 8 批。默认 11 对应峰值每秒 88 份。完整运行过程可用 `python3 factory.py --simulate` 查看。使用 `python3 factory.py --verify` 校验版本文件。
+静态主页展示 Python 实际运行的 180 组结果，浏览时不调用模型。首页左侧为 A 站，每柜 8 台主机，右侧 B 站固定为 24 台。机柜图展示装机规模。展开回放中的“主机分配与在途请求”，可查看每 30 秒末实际在服的主机数。配置参数 `--peak` 是每批的份数，每秒有 8 批。默认 11 对应峰值每秒 88 份。完整运行过程可用 `python3 factory.py --simulate` 查看。使用 `python3 factory.py --verify` 校验版本文件。
 
 可选热模型的[第三方许可](aifactory_env/backends/LICENSE)随源码保留。该模块需另装 NumPy，样题默认关闭。此版本没有为其他代码或数据授予额外许可。
