@@ -74,6 +74,8 @@ Provider fees may apply. The sample client defaults to at most ten provider requ
 
 ## Scope and notices
 
-The interactive site uses exported Python runs. Change the main cluster size and compare on-time request completions and energy use across five configurations. The neighboring cluster keeps 24 hosts. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
+The [interactive simulator](https://happypmn.github.io/INFinit/#sim) replays 180 Python runs with synthetic demand. Pin a baseline, then change the main cluster size, peak request rate or shared network and storage bandwidth. The adjacent cluster keeps 24 hosts. Scrub the chart to compare the same 30-second window across runs. The dashed line shows on-time completions for the pinned run. The totals below compare the full ten minutes.
+
+The compute panel measures the share of installed hosts in service. The network and storage panels show shared bandwidth use. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
 
 The optional thermal backend retains its [third-party license](aifactory_env/backends/LICENSE) and requires NumPy when enabled. It is off in the samples. This publication does not grant additional rights to other code or data.

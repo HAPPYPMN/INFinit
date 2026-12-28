@@ -8,11 +8,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <link rel="canonical" href="https://happypmn.github.io/INFinit/">
 <title>INFinit · AI Infrastructure Benchmark</title>
-<link rel="icon" href="./icon.svg?v=1.3.0" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=1.3.0">
+<link rel="icon" href="./icon.svg?v=1.4.0" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=1.4.0">
 <link rel="preload" href="./site-32.webp" as="image">
-<script src="./i18n.js?v=1.3.0" defer></script>
-<script src="./app.js?v=1.3.0" defer></script>
+<script src="./i18n.js?v=1.4.0" defer></script>
+<script src="./instruments.js?v=1.4.0" defer></script>
+<script src="./app.js?v=1.4.0" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,7 +29,7 @@
 </svg>
 <header>
 <div class="wrap nav">
-<a href="#top" class="brand"><img src="./icon.svg?v=1.3.0" width="26" height="26" alt="">INFinit</a>
+<a href="#top" class="brand"><img src="./icon.svg?v=1.4.0" width="26" height="26" alt="">INFinit</a>
 <nav><a href="#overview" data-i18n="overview">Overview</a><a href="#leaderboard" data-i18n="board">Leaderboard</a><a href="#sim" data-i18n="sim">Simulator</a><a href="#evaluate" data-i18n="samples">Samples</a></nav>
 <div class="locale">
 <button id="lang" aria-controls="languages" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span id="language">English</span></button>
@@ -48,6 +49,7 @@
 <div class="resources">
 <a href="https://github.com/HAPPYPMN/INFinit" rel="noreferrer"><svg><use href="#code"/></svg><span data-i18n="code">Code</span></a>
 <a href="https://github.com/HAPPYPMN/INFinit/blob/main/METHODS.md" rel="noreferrer"><svg><use href="#book"/></svg><span data-i18n="methods">Methods</span></a>
+<a href="#sim"><svg viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg><span data-i18n="sim">Simulator</span></a>
 <a href="#evaluate"><svg><use href="#start"/></svg><span data-i18n="sample">Run a sample</span></a>
 </div>
 <figure aria-label="Cluster scaling">
@@ -85,33 +87,85 @@
 <p data-i18n="heldout">The benchmark tasks are held out. The three public examples below are separate and never affect the rankings.</p>
 </details>
 </section>
-<section class="study" id="sim">
-<div class="paper">
-<h2 data-i18n="scaling">Cluster scaling</h2>
-<p class="explain" data-i18n="burst">The main cluster on the left sees a burst of inference requests. The neighboring cluster on the right keeps 24 hosts and shares network and storage capacity with it. How many more requests finish on time when you add hosts?</p>
-<div class="params">
-<label><span data-i18n="peak">Peak request rate</span><select id="peak"></select></label>
-<label><span data-i18n="network">Network bandwidth</span><select id="network"></select></label>
-<label><span data-i18n="storage">Storage bandwidth</span><select id="storage"></select></label>
-<button class="textlink" id="reset" data-i18n="reset">Reset</button>
+<section class="study" id="sim" aria-labelledby="simTitle">
+<div class="wrap">
+<div class="sim-intro">
+<h2 id="simTitle" data-i18n="scaling">Cluster simulator</h2>
+<p class="explain" data-i18n="burst">Adjust the main cluster and its shared links. Replay the same ten minutes to see where requests queue up.</p>
 </div>
+<div class="console">
+<div class="sim-tools">
+<label><span data-i18n="peak">Peak request rate</span><select id="peak"></select></label>
+<button id="pin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v6l-4 6h14l-4-6V3M12 15v6"/></svg><span data-i18n="pin">Pin baseline</span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span data-i18n="reset">Reset</span></button>
+</div>
+<div id="pinnedConfig" hidden></div>
+<div class="instruments">
+<div class="fabric" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="instrument" data-signal="compute">
+<button class="inspect" data-plot="allocation">
+<span class="device" id="computeDevice" aria-hidden="true"></span>
+<span class="device-data"><span class="caption"><i></i><span data-i18n="computeTitle">Compute</span><svg><use href="#arrow"/></svg></span>
+<span class="telemetry"><span class="reading"><strong id="computeRead"></strong><small id="computeUnit"></small></span>
+<svg class="spark" id="computeSpark" viewBox="0 0 160 54" preserveAspectRatio="none" aria-hidden="true"></svg></span></span>
+</button>
+<div class="tune"><span id="computeLabel" data-i18n="sideSize"></span>
+<div id="compute" role="group" aria-labelledby="computeLabel"></div></div>
+</div>
+<div class="instrument" data-signal="network">
+<button class="inspect" data-plot="bandwidth">
+<span class="device" id="networkDevice" aria-hidden="true"></span>
+<span class="device-data"><span class="caption"><i></i><span data-i18n="networkTitle">Network</span><svg><use href="#arrow"/></svg></span>
+<span class="telemetry"><span class="reading"><strong id="networkRead"></strong><small id="networkUnit"></small></span>
+<svg class="spark" id="networkSpark" viewBox="0 0 160 54" preserveAspectRatio="none" aria-hidden="true"></svg></span></span>
+</button>
+<div class="tune"><span id="networkLabel" data-i18n="linkCap"></span>
+<div id="network" role="group" aria-labelledby="networkLabel"></div></div>
+</div>
+<div class="instrument" data-signal="storage">
+<button class="inspect" data-plot="bandwidth">
+<span class="device" id="storageDevice" aria-hidden="true"></span>
+<span class="device-data"><span class="caption"><i></i><span data-i18n="storageTitle">Storage</span><svg><use href="#arrow"/></svg></span>
+<span class="telemetry"><span class="reading"><strong id="storageRead"></strong><small id="storageUnit"></small></span>
+<svg class="spark" id="storageSpark" viewBox="0 0 160 54" preserveAspectRatio="none" aria-hidden="true"></svg></span></span>
+</button>
+<div class="tune"><span id="storageLabel" data-i18n="diskCap"></span>
+<div id="storage" role="group" aria-labelledby="storageLabel"></div></div>
+</div>
+</div>
+<div class="monitor">
+<div class="tracehead">
+<div id="plotMode" role="group">
+<button data-key="traffic" data-i18n="traffic">Requests</button>
+<button data-key="allocation" data-i18n="computeTitle">Compute</button>
+<button data-key="bandwidth" data-i18n="bandwidth">Bandwidth</button>
+<button data-key="backlog" data-i18n="backlog">Backlog</button>
+</div>
+<div class="transport">
+<button id="play" aria-label="Play"><svg><use href="#start"/></svg></button>
+<output id="clock"></output>
+<button id="speed">1×</button>
+</div>
+</div>
+<div class="key" id="legend"></div>
+<div class="chart"><svg id="curve" width="900" height="184" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="19" value="4" aria-label="Replay time"></div>
+<div class="window" id="window"></div>
+</div>
+</div>
+<div id="metrics" aria-live="polite"></div>
+<details class="scales">
+<summary data-i18n="compare">Compare five configurations</summary>
 <figure class="plot">
 <div class="tablehead"><span data-i18n="hosts">Hosts</span><span data-i18n="onTime">Main cluster · on time</span><span data-i18n="energy">Total kWh</span></div>
 <div id="bars" role="group" aria-label="Compare five configurations"></div>
 <figcaption id="insight"></figcaption>
 </figure>
-<div class="trace">
-<div class="tracehead"><h3 id="runname"></h3><button id="play" aria-label="Play"><svg><use href="#start"/></svg></button></div>
-<div class="key"><span data-i18n="incoming">Requests in / s</span><strong id="offered"></strong><span data-i18n="timely">On time / s</span><strong id="delivered"></strong><output id="clock"></output></div>
-<div class="chart"><svg id="curve" width="900" height="184" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="19" value="4" aria-label="Replay time"></div>
-<div class="window" id="window"></div>
-<details><summary data-i18n="allocation">Host allocation and backlog</summary>
-<table><thead><tr><th data-i18n="cluster">Cluster</th><th data-i18n="prefill">Prefill</th><th data-i18n="decode">Decode</th><th data-i18n="training">Training</th><th data-i18n="pending">Pending</th></tr></thead><tbody id="pools"></tbody></table>
-<p data-i18n="explainPlot">Each point shows an average over 30 seconds. The table lists active hosts and unfinished requests at the end of that interval. Network and storage utilization measure the share of available bandwidth allocated during the interval.</p>
 </details>
-</div>
-<div id="metrics" aria-live="polite"></div>
-<div class="source"><p data-i18n="runs">Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.</p><a class="textlink" id="download" download="simulation.json"><span data-i18n="download">Download run</span><svg><use href="#down"/></svg></a></div>
+<details class="allocations"><summary data-i18n="allocation">Host allocation and backlog</summary>
+<table><thead><tr><th data-i18n="cluster">Cluster</th><th data-i18n="prefill">Prefill</th><th data-i18n="decode">Decode</th><th data-i18n="training">Training</th><th data-i18n="pending">Pending</th></tr></thead><tbody id="pools"></tbody></table>
+<p data-i18n="explainPlot"></p>
+</details>
+<div class="source"><p data-i18n="runs"></p><a class="textlink" id="download" download="simulation.json"><span data-i18n="download">Download run</span><svg><use href="#down"/></svg></a></div>
 </div>
 </section>
 <section class="paper" id="evaluate">
@@ -142,7 +196,7 @@
 </details>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.3.0" width="23" height="23" alt="">INFinit</a>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="./icon.svg?v=1.4.0" width="23" height="23" alt="">INFinit</a>
 <a href="https://github.com/HAPPYPMN/INFinit">GitHub <svg><use href="#arrow"/></svg></a>
 <a href="https://github.com/HAPPYPMN/INFinit#readme" id="guide" data-i18n="guide">Documentation</a><a href="#top" data-i18n="back">Back to top ↑</a>
 </div></footer>

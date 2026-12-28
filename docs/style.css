@@ -62,11 +62,7 @@ h3 { font-weight: 540; font-size: 23px; line-height: 1.45; letter-spacing: -.025
 .study,#evaluate { padding-block: 89px }
 .study { background: var(--tint); scroll-margin-top: -22px }
 .explain { max-width: 720px; text-wrap: pretty }
-.params { display: flex; align-items: end; justify-content: space-between; gap: 3%; margin: 38px 0 48px }
-.params label { flex: 1; min-width: 0 }
-.params label span,.tablehead,.fine,.source p,details p,#scope { font-size: 15px; line-height: 1.6; color: var(--muted) }
-.params select { display: block; width: 100%; padding: 7px 0; font-size: 18px; border-bottom: 1px solid #c7c9cd; border-radius: 0; font-weight: 500 }
-.params button { font-size: 14px; padding-block: 9px }
+.tablehead,.fine,.source p,details p,#scope { font-size:15px; line-height:1.6; color:var(--muted) }
 .tablehead,.bar { display: grid; grid-template-columns: 108px minmax(32px,1fr) 85px 161px; align-items: center; gap: 12px; width: 100%; text-align: right }
 .tablehead { font-size: 14px; margin-bottom: 11px }
 .tablehead span:nth-child(2) { grid-column: 2/4; text-align: left }
@@ -78,25 +74,6 @@ h3 { font-weight: 540; font-size: 23px; line-height: 1.45; letter-spacing: -.025
 .bar:hover:not(.on) b { background: #94aaca }
 .bar.on span:first-child:after { content: ' ✓'; font-size: 13px; margin-left: 4px }
 #insight { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 14px; font-size: 16px; color: #43474c; line-height: 1.65 }
-.trace { margin-top: 60px }
-.tracehead { gap: 14px }
-#play { width: 34px; height: 34px; border-radius: 50%; color: white; background: var(--ink); display: grid; place-items: center }
-#play svg { width: 16px; height: 16px }
-#play:hover,.action:hover { background: var(--blue) }
-.key { font-size: 14px; color: var(--muted); gap: 8px; margin-top: 22px; flex-wrap: wrap }
-.key strong { font-weight: 550; color: var(--ink); min-width: 47px }
-.key span:before { display: inline-block; content: ''; width: 17px; height: 3px; border-radius: 5px; background: #7e8898; margin-right: 7px; vertical-align: middle }
-.key span+strong+span:before { background: #246cd6 }
-#clock { margin-left: auto; color: var(--ink) }
-.chart { height: 205px; position: relative; margin-top: 16px }
-#curve,#seek { position: absolute; display: block; inset: 0; width: 100%; height: 100%; margin: 0 }
-#curve { overflow: visible; font-family: inherit }
-#curve text { fill: #62666c; stroke: none; font-size: 12px }
-#seek { opacity: 0; cursor: ew-resize; width: calc(100% - 60px); margin-left: 36px; appearance: none; touch-action: pan-y }
-#seek::-webkit-slider-thumb { appearance: none; height: 100%; width: 1px }
-#seek::-moz-range-thumb { width: 1px; border: 0 }
-.chart:focus-within { outline: 2px solid #7fb1f4 }
-#window { color: var(--muted); font-size: 15px; padding-top: 10px }
 details { padding: 20px 0 0; font-size: 15px }
 summary { width: fit-content; color: var(--blue) }
 details p { margin: 16px 0; max-width: 700px }
@@ -181,22 +158,12 @@ footer svg { margin-left: 4px }
  .prose p,.explain { font-size: 17px }
  h2 { font-size: 32px; margin-bottom: 19px }
  h3 { font-size: 20px }
- .params { margin: 25px 0 34px; flex-wrap: wrap; gap: 20px 6%; align-items: flex-end }
- .params label { flex: 0 1 47% }
- .params label span,.tablehead { font-size: 13px }
- .params select { font-size: 16px }
- .params button { margin: 0 0 1px auto }
  .tablehead,.bar { grid-template-columns: 53px 1fr 51px 92px; gap: 6px }
  .tablehead span:nth-child(2) { text-align: right }
  .tablehead { line-height: 1.3 }
  .bar { font-size: 14px; padding-block: 12px }
  .bar b { height: 10px }
- .trace { margin-top: 40px }
- .key { gap: 6px; font-size: 13px }
- .key strong { min-width: 38px }
- #clock { margin-left: 0; width: 100%; margin-top: 4px }
- .chart { height: 166px }
- #window,table,details,details p,#hint,#scope { font-size: 14px }
+ table,details,details p,#hint,#scope { font-size: 14px }
  #metrics { grid-template-columns: repeat(2,1fr) }
  .tabs { gap: 20px; margin-top: 25px }
  .tabs button { font-size: 14px }
@@ -317,3 +284,157 @@ footer svg { margin-left: 4px }
 @media(max-width:660px) { #language { display:none } #lang svg {display:block} nav a:last-child {display:none} }
 @media(max-width:460px) { .nav,nav { gap:10px } .tabs button { white-space:normal; line-height:1.25 } .tabs { align-items:stretch } }
 @media(max-width:390px) { nav a:nth-child(3) { display:none } }
+
+/* Ten-minute simulator */
+.study { padding-block: 74px; background: #f6f8fb; scroll-margin-top: -22px }
+.sim-intro { display:flex; align-items:center; gap:5%; justify-content:space-between; margin-bottom:30px }
+.sim-intro h2 { margin:0; font-size:clamp(32px,3.1vw,43px); text-wrap:balance }
+.sim-intro .explain { margin:0; max-width:590px; flex:1; color:#525865; font-size:16px; line-height:1.6 }
+.console { background:#fff; border:1px solid #dfe4eb; border-radius:24px; box-shadow:0 12px 42px -24px #183a702e; overflow:clip }
+.sim-tools,.sim-tools label,.sim-tools button,.transport,#plotMode,.caption { display:flex; align-items:center }
+.sim-tools { gap:22px; padding:15px 30px; border-bottom:1px solid #e8ecf1; font-size:14px }
+.sim-tools label { gap:12px; margin-right:auto; font-weight:500 }
+.sim-tools select { background:#f0f3f8; border-radius:9px; padding:7px 10px; font-size:14px; font-weight:550 }
+.sim-tools button { gap:6px; padding-block:6px; color:#4f5865 }
+.sim-tools button:hover,.sim-tools button[aria-pressed=true] { color:var(--blue) }
+#pinnedConfig { padding:10px 30px; font-size:13px; line-height:1.6; background:#fff8ea; color:#86521a }
+.instruments { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); isolation:isolate }
+.instrument { padding:14px clamp(20px,2.35vw,36px) 23px; min-width:0 }
+.instrument[data-signal=compute] { --accent:#1868d5; --lamp:#67d0ff }
+.instrument[data-signal=network] { --accent:#7553c7; --lamp:#c2afff }
+.instrument[data-signal=storage] { --accent:#007d6b; --lamp:#5ce5bc }
+.instrument+.instrument { position:relative }
+.instrument+.instrument::before { content:""; position:absolute; left:0; bottom:28px; top:51%; border-left:1px solid #e7eaf0 }
+.fabric { position:absolute; pointer-events:none; z-index:-1; inset:0 0 auto; height:127px; background:radial-gradient(circle,#b3c2d864 .85px,transparent 1px) center/15px 15px; mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent 100%) }
+.fabric i { display:block; position:relative; top:54%; margin:0 16.6% 5px; height:2px; background:linear-gradient(90deg,#d7e7ff,#e1d9fc,#c3ece5) }
+.fabric i:before,.fabric i:after { position:absolute; content:''; inset:0 50% 0 0; background:linear-gradient(90deg,transparent,#659aff,transparent) 0 0/64px 100% no-repeat }
+.fabric i:after { inset:0 0 0 50%; background:linear-gradient(90deg,transparent,#42bfae,transparent) 0 0/64px 100% no-repeat }
+.fabric.idle i:after { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .playing .fabric i:before,.playing .fabric i:after { animation:packets var(--flow) linear infinite }
+  .playing .fabric i:after { animation-duration:var(--io) }
+  .playing .fabric i:nth-child(2):before,.playing .fabric i:nth-child(2):after { animation-direction:reverse; animation-delay:-.6s }
+  .playing .fabric i:nth-child(3):before,.playing .fabric i:nth-child(3):after { animation-delay:-1.05s }
+  .device svg { transition:transform .24s ease }
+  .inspect:hover .device svg { transform:translateY(-3px) }
+}
+@keyframes packets { from { background-position:-64px } to { background-position:calc(100% + 64px) } }
+.inspect,.device,.device-data,.reading { display:block; width:100%; text-align:left }
+.device svg { display:block; width:100%; height:102px; stroke:none }
+.diode { fill:#65778a }
+.diode.lit { fill:var(--lamp) }
+.caption { gap:8px; font-size:16px; font-weight:550; line-height:1.25; letter-spacing:-.015em }
+.caption i { width:8px; height:8px; flex:none; background:var(--accent); border-radius:50% }
+.caption svg { width:13px; height:13px; color:#97a1af; opacity:0 }
+.inspect:hover .caption svg,.inspect:focus-visible .caption svg { opacity:1 }
+.inspect:hover .caption,.inspect:hover .caption svg { color:var(--accent) }
+.telemetry { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px }
+.reading { width:auto; flex-shrink:0 }
+.reading strong { font-size:clamp(26px,2.4vw,34px); font-weight:540; display:block; line-height:1.15; letter-spacing:-.035em }
+.reading small { display:none }
+.spark { width:50%; min-width:0; height:41px; flex-shrink:1; overflow:visible }
+.tune { margin-top:11px; color:#545d6c; font-size:13px }
+.tune>div { display:flex; margin-top:5px; padding:3px; border-radius:11px; background:#f0f3f7 }
+.tune button { flex:1; min-width:0; font-size:14px; font-weight:500; line-height:31px; border-radius:8px; color:#4a5465 }
+.tune button:hover { color:var(--accent) }
+.tune button.on { background:white; color:var(--accent); font-weight:630; box-shadow:0 1px 4px #1a294724 }
+.monitor { border-top:1px solid #e5eaf0; padding:20px 30px 18px }
+.tracehead { justify-content:space-between; gap:14px }
+#plotMode { gap:23px; flex-wrap:wrap; row-gap:3px }
+#plotMode button { font-size:15px; padding:7px 0; color:#5c6472; border-bottom:2px solid transparent }
+#plotMode button:hover { color:var(--blue) }
+#plotMode button[aria-pressed=true] { color:var(--ink); border-color:var(--ink); font-weight:600 }
+.transport { gap:12px; flex-shrink:0 }
+#play { width:33px; height:33px; border-radius:50%; color:white; background:var(--ink); display:grid; place-items:center }
+#play svg { width:16px; height:16px }
+#play:hover,.action:hover { background:var(--blue) }
+#speed { background:#f2f4f7; border-radius:8px; font-size:13px; padding:5px 0; width:35px; font-weight:550 }
+#clock { font-size:14px; font-weight:500; white-space:nowrap }
+.key { font-size:13px; color:var(--muted); gap:6px 24px; margin-top:19px; flex-wrap:wrap }
+.key strong { font-size:15px; font-weight:580; color:var(--ink); margin-left:7px }
+.key span:before { display:inline-block; content:''; width:15px; border-top:3px solid var(--trace); margin-right:7px; vertical-align:middle }
+.key .overlay:before { border-top-style:dashed }
+.chart { height:180px; position:relative; margin-top:10px }
+#curve,#seek { position:absolute; display:block; inset:0; width:100%; height:100%; margin:0 }
+#curve { overflow:visible; font-family:inherit }
+#curve text { fill:#646c79; stroke:none; font-size:12px }
+#seek { opacity:0; cursor:ew-resize; appearance:none; touch-action:pan-y }
+#seek::-webkit-slider-thumb { appearance:none; height:100%; width:1px }
+#seek::-moz-range-thumb { width:1px; height:100%; border:0 }
+.chart:focus-within { outline:2px solid #7fb1f4; border-radius:6px }
+#window { color:#606975; font-size:13px; padding-top:10px; text-align:center }
+#sim #metrics { margin:0; padding:28px 20px; border-top:0 }
+.metric small.delta { color:var(--blue); font-size:13px; font-weight:500 }
+#sim details { border-bottom:1px solid #e2e6ed; padding:0 20px 15px; margin:14px 0 }
+#sim details summary { width:100%; font-weight:500 }
+#sim .plot { margin:20px 0 6px }
+#sim .source { padding:8px 20px 0 }
+@media(max-width:985px) {
+ .sim-intro { display:block }
+ .sim-intro .explain { max-width:740px; margin-top:12px }
+ .instrument { padding-inline:17px }
+ .telemetry { gap:5px }
+ .tune button { font-size:13px }
+ #plotMode { gap:4px 16px }
+ .monitor,.sim-tools { padding-inline:22px }
+ #plotMode button { font-size:14px }
+ .tracehead { flex-wrap:wrap }
+ #sim #metrics { grid-template-columns:repeat(2,1fr) }
+}
+@media(max-width:760px) {
+ #sim { padding-block:46px }
+ #sim .wrap { width:calc(100% - 32px) }
+ .sim-intro { margin:0 5px 22px }
+ .sim-intro .explain { font-size:15px }
+ .console { border-radius:18px }
+ .sim-tools { padding:11px 16px; gap:10px 18px; flex-wrap:wrap; justify-content:space-between }
+ .sim-tools button { font-size:13px }
+ .sim-tools label { width:100%; justify-content:space-between; font-size:14px; margin:0 }
+ .sim-tools select { max-width:55%; padding:6px }
+ #pinnedConfig { padding:10px 16px }
+ .fabric,.instrument+.instrument::before { display:none }
+ .instruments { display:block }
+ .instrument { padding:12px 16px 15px }
+ .instrument+.instrument { border-top:1px solid #e7eaf0 }
+ .inspect { display:flex; gap:12px; align-items:center }
+ .device { flex-shrink:0; width:29% }
+ .device svg { height:auto; max-height:82px }
+ .caption { font-size:14px; gap:6px }
+ .telemetry { margin:3px 0 0; gap:8px }
+ .reading strong { font-size:23px }
+ .spark { height:35px; width:55% }
+ .tune { display:flex; align-items:center; gap:10px; margin-top:7px; font-size:12px; line-height:1.2 }
+ .tune>span { width:29%; text-wrap:balance }
+ .tune>div { flex:1; margin:0 }
+ .monitor { padding:14px 16px 17px }
+ .tracehead { flex-direction:column-reverse; gap:12px; align-items:stretch }
+ #plotMode { justify-content:space-between; gap:5px }
+ #plotMode button { font-size:13px; line-height:1.3; padding-block:8px }
+ .transport { justify-content:space-between }
+ .key { margin-top:13px; gap:6px 13px; font-size:12px }
+ .key strong { font-size:13px; margin-left:4px }
+ .chart { height:162px }
+ #curve text { font-size:11px }
+ #window { font-size:12px }
+ #sim #metrics { padding:20px 5px; gap:20px 10px }
+ #sim .metric strong { font-size:25px }
+ #sim .metric small { font-size:12px }
+ #sim .metric span { font-size:13px }
+ #sim details { padding-inline:5px; font-size:14px }
+ #sim .source { padding-inline:5px }
+ #sim th,#sim td { font-size:12px; overflow-wrap:anywhere }
+ #sim table { table-layout:fixed }
+}
+@media(max-width:520px) {
+ .resources { flex-wrap:wrap; gap:4px 16px; padding-inline:4px }
+ .resources a { font-size:14px }
+ .resources svg { display:none }
+}
+@media(max-width:370px) {
+ .sim-tools,.monitor,.instrument { padding-inline:11px }
+ .sim-tools select { font-size:12px }
+ .caption { font-size:13px }
+ .tune button { font-size:12px }
+ .resources { gap:4px 11px }
+ .resources a { font-size:13px }
+}
