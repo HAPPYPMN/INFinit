@@ -52,8 +52,8 @@ def serve(port, client, turns, initial, case):
             assets[page + "?lang=" + lang] = assets[page]
     assets["/i18n.js"] = ("i18n.js", "text/javascript")
     assets["/instruments.js"] = ("instruments.js", "text/javascript")
-    for path in ("/app.js", "/instruments.js", "/i18n.js", "/style.css", "/icon.svg"):
-        assets[path + "?v=1.4.0"] = assets[path]
+    for path in ("/app.js", "/instruments.js", "/i18n.js", "/style.css", "/icon.svg", "/leaderboard.json"):
+        assets[path + "?v=1.4.1"] = assets[path]
     address = "127.0.0.1:" + str(port)
     origin = "http://" + address
 

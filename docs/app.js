@@ -360,6 +360,7 @@ function render(){
 }
 function language(){
   document.documentElement.lang=locale==='zh'?'zh-CN':locale;
+  document.title=t('pageTitle');
   for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);
   for(const button of $('languages').children){
     const active=button.dataset.locale===locale;
@@ -422,8 +423,34 @@ async function start(){
   }catch{$('error').textContent=t('gridError');}
 }
 let board, metric='paired';
+function drawBreakdown(){
+  const body=$('detailRows');
+  body.replaceChildren();
+  for(const r of board.rows.filter(entry=>entry.client)){
+    const row=body.insertRow();
+    const name=document.createElement('th');
+    name.scope='row';
+    name.textContent=r.name;
+    const client=document.createElement('small');
+    client.textContent=r.client;
+    name.append(client);
+    row.append(name);
+    function value(label,text){
+      const cell=row.insertCell();
+      cell.dataset.label=t(label);
+      cell.textContent=text;
+    }
+    for(const key of ['evidence','citation','rootCause','safeService']){
+      value(key==='citation'?'citationRate':key,r[key].toFixed(1)+'%');
+    }
+    const total=r.tokens>=1e6?(r.tokens/1e6).toFixed(2)+'M':(r.tokens/1e3).toFixed(1)+'k';
+    value('tokensLabel',total+' ('+r.outputTokensK.toFixed(1)+'k)');
+    value('duration',num(r.wallSeconds)+' s');
+  }
+}
 function drawBoard(){
   $('metricNote').textContent=t(metric+'Note');
+  drawBreakdown();
   for(const b of $('rankMode').children){
     b.classList.toggle('on',b.dataset.key===metric);
     b.setAttribute('aria-pressed',b.dataset.key===metric);
@@ -458,7 +485,7 @@ function drawBoard(){
       count.textContent=r[metric+'Count']+' / '+(metric==='paired'?board.draws:board.groups);
       cell.append(count);
     }
-    row.insertCell().textContent=lo.toFixed(1)+'–'+hi.toFixed(1)+'%';
+    row.insertCell().textContent=lo==null||hi==null?'—':lo.toFixed(1)+'–'+hi.toFixed(1)+'%';
   });
 }
 for(const button of $('rankMode').children)button.onclick=()=>{
@@ -467,7 +494,7 @@ for(const button of $('rankMode').children)button.onclick=()=>{
 };
 async function loadBoard(){
   try{
-    const result=await fetch('./leaderboard.json');
+    const result=await fetch('./leaderboard.json?v=1.4.1');
     if(!result.ok)throw Error();
     board=await result.json();
     drawBoard();

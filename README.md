@@ -2,15 +2,16 @@
 
 [English](https://happypmn.github.io/INFinit/) · [简体中文](https://happypmn.github.io/INFinit/?lang=zh) · [日本語](https://happypmn.github.io/INFinit/?lang=ja) · [Español](https://happypmn.github.io/INFinit/?lang=es) · [Français](https://happypmn.github.io/INFinit/?lang=fr)
 
-**Can LLM Agents Operate and Provision AI Infrastructure?**
+**Can LLM Agents Manage AI Infrastructure?**<br>
+A Simulation Environment and Benchmark for Closed-Loop Operations
 
 [Interactive simulator](https://happypmn.github.io/INFinit/#sim) · [Leaderboard](https://happypmn.github.io/INFinit/#leaderboard) · [Public samples](https://happypmn.github.io/INFinit/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
 
 [![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/INFinit/)
 
-When inference requests start to queue, should an operator add GPU hosts, change the routing policy or reserve more bandwidth? INFinit tests whether agents can tell these causes apart and act without delaying training or wasting capacity.
+A growing inference queue can call for a routing change in one cluster and a bandwidth reservation in another. Even with the right diagnosis, the timing and duration of a reservation affect both inference and training. INFinit gives agents the same ticket in parallel worlds with different bottlenecks. We replay each shift with and without intervention to measure service gains, effects on other workloads and resource use.
 
-This repository contains **AIFactoryEnv**, the simulation environment used in INFinit, with a synthetic workload generator, observation and intervention interfaces, and three public exercises. The full evaluation suite and trajectories remain private.
+The repository includes the simulator, observation and intervention interfaces, a synthetic workload generator and three public samples. The evaluation tickets and individual trajectories remain private.
 
 ## Run in a fresh checkout
 
@@ -34,23 +35,25 @@ The default command simulates five fleet sizes, selects the reference configurat
 | `python3 factory.py --verify` | Check release files against SHA256SUMS |
 | `python3 -m unittest discover -s tests -v` | Run offline tests, including a loopback mock provider |
 
-## Model leaderboard
+## Closed-loop evaluation
 
-The six models tackled the same 32 tasks across eight domains. Each task has three workload seeds and two or four scenarios per seed. That gives 96 tests and 216 individual scenarios per model, or 1,296 verified sessions overall.
+Eight models each completed 216 shifts across eight domains. Three workload seeds for each of 32 task groups define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,728 shifts.
 
-| Rank | Model | Client | Paired pass · 95% CI | Single scenario | All three seeds |
+| Rank | Model | Client | Paired pass · 95% CI | Single pass | All three seeds |
 |---:|:---|:---|---:|---:|---:|
 | 1 | GPT-6.3-Astra | Codex | 41.7% [30.2, 53.1] | 65.1% | 21.9% |
-| 2 | DeepSeek V4.1 Flash | Claude Code | 11.5% [4.2, 18.8] | 28.1% | 6.2% |
-| 3 | GLM 5.4 | Claude Code | 8.3% [2.1, 15.6] | 25.5% | 6.2% |
-| 4 | DeepSeek Flash Economy | Claude Code | 7.3% [1.0, 13.5] | 21.1% | 6.2% |
-| 4 | Seed 2.1 Turbo | Claude Code | 7.3% [1.0, 13.5] | 14.3% | 6.2% |
-| 6 | Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
-| Ref. | Public lookup rule | — | 38.5% [25.0, 52.1] | 66.1% | 31.2% |
+| 2 | GPT-6.2-Sol | Codex | 16.7% [8.3, 25.0] | 43.0% | 9.4% |
+| 3 | Kimi K3.1 Pro | Claude Code | 15.6% [8.3, 22.9] | 26.8% | 6.2% |
+| 4 | DeepSeek V4.1-1214 | Claude Code | 11.5% [4.2, 18.8] | 28.1% | 6.2% |
+| 5 | GLM 5.4 | Claude Code | 8.3% [2.1, 15.6] | 25.5% | 6.2% |
+| 6 | DeepSeek V4.1-1017 | Claude Code | 7.3% [1.0, 13.5] | 21.1% | 6.2% |
+| 6 | Qwen4-35B-A3B | Claude Code | 7.3% [1.0, 13.5] | 21.9% | 6.2% |
+| 8 | Doubao Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
+| — | Best blind policy (of 7) | — | 0.0% | 28.1% | 0.0% |
 
-A **paired pass** requires every scenario of the same task and seed to pass. **Single scenario** averages scenario scores within each task before averaging the 32 tasks. **All three seeds** requires a paired pass on all three workloads. Rank uses the paired point estimate. Ties share a rank.
+A **paired pass** requires success in every world of a scenario. Single pass averages the worlds within each scenario, then weights seeds and task groups equally. All three seeds requires a paired pass on all three workloads. Rank follows paired pass, with ties sharing a rank. The seven blind policies operate without telemetry.
 
-Astra was evaluated in Codex as a follow-up on the same cases. The five other models used Claude Code. Results reflect the model and its client together. The public lookup rule is a fixed reference policy, excluded from ranking. The three exercises in this repository do not contribute to the scores.
+GPT-6.3-Astra identified the root cause in 93.8% of shifts and passed 41.7% of paired scenarios. GPT-6.2-Sol led Kimi K3.1 Pro by 16.2 percentage points on individual worlds, yet the two models differed by just one paired pass (16 vs. 15 out of 96). Scores reflect both model and client. Qwen4 used a local deployment with extended context.
 
 [Compare metrics](https://happypmn.github.io/INFinit/#leaderboard) · [Scoring and uncertainty](METHODS.md#leaderboard) · [Aggregate data](docs/leaderboard.json)
 

@@ -1,4 +1,4 @@
-"""AIFactoryEnv research distribution. Only exchange JSON requests/replies with a client."""
+"""INFinit research distribution. Only exchange JSON requests/replies with a client."""
 import copy
 from .sources import presets
 from .world import create

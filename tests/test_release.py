@@ -13,6 +13,26 @@ from scenario import scenario, summarize
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_leaderboard(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        board = json.loads((docs / "leaderboard.json").read_text())
+        models = [r for r in board["rows"] if r["client"]]
+        self.assertEqual(board["scenarios"], board["groups"] * board["seeds"])
+        self.assertEqual(board["modelSessions"], len(models) * board["worlds"])
+        self.assertEqual(len(models), len({r["name"] for r in models}))
+        for r in models:
+            for metric in ("paired", "single", "allThree"):
+                value, lower, upper = r[metric]
+                self.assertTrue(0 <= lower <= value <= upper <= 100)
+            for metric, total in (("paired", "scenarios"), ("allThree", "groups")):
+                self.assertEqual(r[metric][0], round(100 * r[metric + "Count"] / board[total], 1))
+            self.assertLessEqual(r["single"][0], r["safeService"])
+            self.assertGreater(r["tokens"], 1000 * r["outputTokensK"])
+        blind, = [r for r in board["rows"] if not r["client"]]
+        self.assertEqual(blind["pairedCount"], 0)
+        self.assertEqual(blind["policies"], 7)
+        self.assertNotIn(board["supplementary"][0], board["rows"])
+
     def test_grid(self):
         g = json.loads((Path(__file__).resolve().parents[1] / "docs/grid.json").read_text())
         rows = g["runs"]

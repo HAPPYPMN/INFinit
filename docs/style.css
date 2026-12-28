@@ -221,6 +221,24 @@ footer svg { margin-left: 4px }
 .interval:after { width: 10px; height: 10px; border-radius: 50%; left: var(--score); transform: translate(-50%,-50%) }
 #reference tr>* { color: #585e66; background: #f7f8fa }
 #reference .interval { color: #656a72 }
+#reference .interval:before { display: none }
+.scroll-table { overflow-x: auto; overscroll-behavior-x: contain }
+.breakdown table { min-width: 804px; font-size: 14px; margin: 0; font-variant-numeric: tabular-nums }
+.breakdown thead th { color: var(--muted); vertical-align: bottom }
+.breakdown th,.breakdown td { padding: 10px 7px; line-height: 1.35 }
+.breakdown td { white-space: nowrap }
+.breakdown tr>:first-child { position: sticky; left: 0; background: white; padding-left: 0; width: 22% }
+.breakdown small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px }
+.breakdown tbody tr:hover,.breakdown tbody tr:hover th { background: #f8f9fb }
+@media(max-width:900px){
+ .breakdown table,.breakdown tbody { display: block; min-width: 0 }
+ .breakdown thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+ .breakdown tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 15px 0; gap: 10px 12px; border-bottom: 1px solid var(--line) }
+ .breakdown tbody tr>:first-child { grid-column: 1 / -1; position: static; width: auto; font-size: 15px }
+ .breakdown th,.breakdown td { text-align: left; border: 0; padding: 0 }
+ .breakdown small { display: inline; margin-left: 8px }
+ .breakdown td:before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); white-space: normal }
+}
 .boardFoot { align-items: flex-start }
 .boardFoot p { max-width: 685px }
 .board details { padding-top: 13px }

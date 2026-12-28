@@ -3,8 +3,8 @@
   "domains": 8,
   "seeds": 3,
   "draws": 96,
-  "scenarios": 216,
-  "modelSessions": 1296,
+  "scenarios": 96,
+  "modelSessions": 1728,
   "bootstrap": 4000,
   "units": "percent",
   "statistics": [
@@ -32,10 +32,73 @@
         9.4,
         34.4
       ],
-      "allThreeCount": 7
+      "allThreeCount": 7,
+      "evidence": 100.0,
+      "citation": 100.0,
+      "rootCause": 93.8,
+      "safeService": 73.4,
+      "tokens": 38297,
+      "outputTokensK": 5.3,
+      "wallSeconds": 167
     },
     {
-      "name": "DeepSeek V4.1 Flash",
+      "name": "GPT-6.2-Sol",
+      "client": "Codex",
+      "paired": [
+        16.7,
+        8.3,
+        25.0
+      ],
+      "pairedCount": 16,
+      "single": [
+        43.0,
+        34.6,
+        51.0
+      ],
+      "allThree": [
+        9.4,
+        3.1,
+        18.8
+      ],
+      "allThreeCount": 3,
+      "evidence": 99.7,
+      "citation": 99.0,
+      "rootCause": 89.3,
+      "safeService": 63.5,
+      "tokens": 51218,
+      "outputTokensK": 7.1,
+      "wallSeconds": 195
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "client": "Claude Code",
+      "paired": [
+        15.6,
+        8.3,
+        22.9
+      ],
+      "pairedCount": 15,
+      "single": [
+        26.8,
+        20.1,
+        33.9
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2,
+      "evidence": 93.0,
+      "citation": 83.1,
+      "rootCause": 53.6,
+      "safeService": 35.4,
+      "tokens": 362804,
+      "outputTokensK": 22.4,
+      "wallSeconds": 303
+    },
+    {
+      "name": "DeepSeek V4.1-1214",
       "client": "Claude Code",
       "paired": [
         11.5,
@@ -53,7 +116,14 @@
         0.0,
         12.5
       ],
-      "allThreeCount": 2
+      "allThreeCount": 2,
+      "evidence": 94.3,
+      "citation": 90.6,
+      "rootCause": 68.0,
+      "safeService": 34.9,
+      "tokens": 201013,
+      "outputTokensK": 103.3,
+      "wallSeconds": 1642
     },
     {
       "name": "GLM 5.4",
@@ -74,10 +144,17 @@
         0.0,
         12.5
       ],
-      "allThreeCount": 2
+      "allThreeCount": 2,
+      "evidence": 92.7,
+      "citation": 83.1,
+      "rootCause": 62.0,
+      "safeService": 32.6,
+      "tokens": 156032,
+      "outputTokensK": 87.4,
+      "wallSeconds": 1687
     },
     {
-      "name": "DeepSeek Flash Economy",
+      "name": "DeepSeek V4.1-1017",
       "client": "Claude Code",
       "paired": [
         7.3,
@@ -95,10 +172,17 @@
         0.0,
         12.5
       ],
-      "allThreeCount": 2
+      "allThreeCount": 2,
+      "evidence": 93.2,
+      "citation": 86.2,
+      "rootCause": 50.5,
+      "safeService": 24.7,
+      "tokens": 135395,
+      "outputTokensK": 76.8,
+      "wallSeconds": 2362
     },
     {
-      "name": "Seed 2.1 Turbo",
+      "name": "Qwen4-35B-A3B",
       "client": "Claude Code",
       "paired": [
         7.3,
@@ -107,19 +191,26 @@
       ],
       "pairedCount": 7,
       "single": [
-        14.3,
-        7.6,
-        21.4
+        21.9,
+        16.7,
+        27.1
       ],
       "allThree": [
         6.2,
         0.0,
         12.5
       ],
-      "allThreeCount": 2
+      "allThreeCount": 2,
+      "evidence": 94.8,
+      "citation": 66.9,
+      "rootCause": 49.2,
+      "safeService": 29.7,
+      "tokens": 2010253,
+      "outputTokensK": 152.4,
+      "wallSeconds": 1235
     },
     {
-      "name": "Seed 2.1 Pro",
+      "name": "Doubao Seed 2.1 Pro",
       "client": "Claude Code",
       "paired": [
         6.2,
@@ -137,8 +228,41 @@
         0.0,
         12.5
       ],
-      "allThreeCount": 2
+      "allThreeCount": 2,
+      "evidence": 93.2,
+      "citation": 82.3,
+      "rootCause": 51.3,
+      "safeService": 24.2,
+      "tokens": 204657,
+      "outputTokensK": 50.5,
+      "wallSeconds": 1727
     },
+    {
+      "name": "Best blind policy",
+      "client": null,
+      "policies": 7,
+      "paired": [
+        0,
+        null,
+        null
+      ],
+      "single": [
+        28.1,
+        null,
+        null
+      ],
+      "allThree": [
+        0,
+        null,
+        null
+      ],
+      "pairedCount": 0,
+      "allThreeCount": 0,
+      "safeService": 33.3
+    }
+  ],
+  "worlds": 216,
+  "supplementary": [
     {
       "name": "Public lookup rule",
       "client": null,

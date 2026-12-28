@@ -39,16 +39,19 @@ The factory in [scenario.py](scenario.py) returns a workbench at t=150. It suppo
 
 ## Leaderboard
 
-The [published results](docs/leaderboard.json) summarize 1,296 model sessions on the held-out operating tasks. Three synthetic samples illustrate the environment independently. Running them does not reconstruct the evaluation or submit a score.
+The [main results](docs/leaderboard.json) cover eight models, 32 task groups and 1,728 independently verified shifts. Three public samples use separate synthetic workloads. The ten-minute simulator on the website illustrates capacity changes. Each benchmark shift lasts 540 simulated seconds.
 
-Each of eight domains contributes four tasks. They cover traffic and compute placement, networking, storage, post-training, scheduling, model serving, power and cooling, and cross-layer incident diagnosis. For each task and seed the same ticket has different underlying causes across two or four scenarios. Each starts independently. A session passes when the submitted plan reaches its target, respects protection and resource limits, and passes the cost checks. Each score was checked against an independent physical replay and resource bill.
+Each of eight domains contributes four task groups. The domains cover traffic and capacity, networking, storage, post-training, scheduling, model serving, power and cooling, and cross-layer diagnosis. Each group runs with three workload seeds. These 96 scenarios contain 216 parallel worlds. Within a scenario the same ticket and initial reports conceal different bottlenecks. We replay each trajectory and check its resource bill. Success requires meeting the service target, protecting other workloads and staying within quota. A reservation with no marginal benefit can also invalidate the shift.
 
-| Field | Unit of analysis | Calculation |
+| Field | Unit | Calculation |
 | --- | --- | --- |
-| `paired` | 96 task and seed combinations | Every scenario in the combination must pass. |
-| `single` | 216 scenarios | Average the binary passes within each task and seed, then average the three seeds per task and the 32 tasks equally. |
-| `allThree` | 32 tasks | All scenarios must pass for each of the three seeds. |
+| `paired` | 96 scenarios | Every world in the scenario must pass. |
+| `single` | 216 worlds | Average binary outcomes within each scenario, then weight all seeds and task groups equally. |
+| `allThree` | 32 task groups | All worlds must pass under all three seeds. |
+| `evidence`, `citation` | Percent of shifts, task-weighted | Did the agent receive distinguishing evidence before the first accepted change? Did it cite such evidence at handover? Only earlier response packets count. With no accepted change, the cutoff is handover. |
+| `rootCause`, `safeService` | Percent of shifts, task-weighted | Score the submitted diagnosis and safe service delivery independently. Safe service excludes the final resource checks. |
+| `tokens`, `outputTokensK`, `wallSeconds` | Mean per shift, task-weighted | Total reported tokens, output in thousands of tokens, and elapsed wall time. Wall time includes model inference and is distinct from the simulation clock. |
 
-Entries contain the mean and lower and upper 95% confidence limits in percent, rounded to one decimal place. Counts are available for paired and all-three scores. The single-scenario metric weights each task equally, so it can differ from a raw count divided by 216. We use 4,000 bootstrap replicates, drawing four whole tasks with replacement within each domain and retaining all seeds and scenarios. Intervals describe task sampling uncertainty. Differences in ranks alone do not establish statistical significance.
+The three pass metrics report the mean and 95% confidence limits in percent, rounded to one decimal place. We use 4,000 bootstrap replicates, drawing four whole task groups with replacement within each domain and retaining all seeds and worlds. The reference row gives the highest score among seven blind policies for each metric. All seven failed every paired scenario. Missing bounds indicate that no interval is reported. The earlier public lookup rule uses telemetry and appears separately in `supplementary` for comparison. Neither reference enters the ranking.
 
-Five models ran through Claude Code, each with one session per scenario. Astra used Codex in a subsequent run on the same cases. The results measure the model and its client together. The unranked lookup policy selects operations from observable tables without a language model.
+Astra and Sol ran in Codex. The six other models ran in Claude Code, including a local long-context deployment of Qwen4. Each model ran one session per world. Comparisons across clients measure the combined model and client. Rank differences alone do not establish statistical significance.
