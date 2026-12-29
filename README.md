@@ -37,7 +37,7 @@ The default command simulates five fleet sizes, selects the reference configurat
 
 ## Closed-loop evaluation
 
-Eight models each completed 216 shifts across eight domains. Three workload seeds for each of 32 task groups define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,728 shifts.
+Nine models each completed 216 shifts across eight domains. Three workload seeds for each of 32 task groups define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,944 shifts.
 
 | Rank | Model | Client | Paired pass · 95% CI | Single pass | All three seeds |
 |---:|:---|:---|---:|---:|---:|
@@ -45,10 +45,11 @@ Eight models each completed 216 shifts across eight domains. Three workload seed
 | 2 | GPT-6.2-Sol | Codex | 16.7% [8.3, 25.0] | 43.0% | 9.4% |
 | 3 | Kimi K3.1 Pro | Claude Code | 15.6% [8.3, 22.9] | 26.8% | 6.2% |
 | 4 | DeepSeek V4.1-1214 | Claude Code | 11.5% [4.2, 18.8] | 28.1% | 6.2% |
-| 5 | GLM 5.4 | Claude Code | 8.3% [2.1, 15.6] | 25.5% | 6.2% |
-| 6 | DeepSeek V4.1-1017 | Claude Code | 7.3% [1.0, 13.5] | 21.1% | 6.2% |
-| 6 | Qwen4-35B-A3B | Claude Code | 7.3% [1.0, 13.5] | 21.9% | 6.2% |
-| 8 | Doubao Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
+| 5 | Coze 2.2 Turbo | Claude Code | 9.4% [3.1, 15.6] | 23.2% | 6.2% |
+| 6 | GLM 5.4 | Claude Code | 8.3% [2.1, 15.6] | 25.5% | 6.2% |
+| 7 | DeepSeek V4.1-1017 | Claude Code | 7.3% [1.0, 13.5] | 21.1% | 6.2% |
+| 7 | Qwen4-35B-A3B | Claude Code | 7.3% [1.0, 13.5] | 21.9% | 6.2% |
+| 9 | Doubao Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
 | — | Best blind policy (of 7) | — | 0.0% | 28.1% | 0.0% |
 
 A **paired pass** requires success in every world of a scenario. Single pass averages the worlds within each scenario, then weights seeds and task groups equally. All three seeds requires a paired pass on all three workloads. Rank follows paired pass, with ties sharing a rank. The seven blind policies operate without telemetry.

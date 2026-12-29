@@ -15,7 +15,7 @@ const MESSAGES={
     "principle": "We give the agent the same ticket in parallel worlds with different bottlenecks. A growing inference queue may call for rerouting traffic in one world and reserving bandwidth in another. We replay each shift with and without intervention to measure the gain in service, the impact on other workloads and the resources consumed.",
     "readMethods": "Read the simulation methods",
     "modelRank": "Closed-loop evaluation",
-    "protocol": "Eight models each completed 216 shifts across eight domains. The 32 task groups and three workload seeds define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,728 shifts.",
+    "protocol": "Nine models each completed 216 shifts across eight domains. The 32 task groups and three workload seeds define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,944 shifts.",
     "paired": "Paired pass",
     "single": "Single pass",
     "allThree": "All three seeds",
@@ -160,7 +160,7 @@ const MESSAGES={
     "safeService": "Safe + SLA",
     "tokensLabel": "Tokens (out)",
     "duration": "Time",
-    "localModel": "Qwen4 ran locally with extended context. The two GPT models used Codex. The other six used Claude Code."
+    "localModel": "Qwen4 ran locally with extended context. The two GPT models used Codex. The other seven used Claude Code."
   },
   "zh": {
     "overview": "研究概述",
@@ -177,7 +177,7 @@ const MESSAGES={
     "principle": "我们把同一份工单交给处于不同现场的智能体。面对同样的推理请求积压，一个现场需要调整路由，另一个现场可能需要临时预留带宽。我们从相同初态分别重放智能体介入和系统自主运行的过程，衡量干预带来的交付增量、对其他业务的影响和资源开销。",
     "readMethods": "了解仿真机制",
     "modelRank": "闭环评测结果",
-    "protocol": "评测覆盖八个业务领域。32 个题组各使用三个独立的负载种子，形成 96 个工况。每个工况包含两个或四个平行现场。八款模型各完成 216 场值班，合计 1,728 场，均已通过独立重放核验。",
+    "protocol": "评测覆盖八个业务领域。32 个题组各使用三个独立的负载种子，形成 96 个工况。每个工况包含两个或四个平行现场。九款模型各完成 216 场值班，合计 1,944 场，均已通过独立重放核验。",
     "paired": "联合通过率",
     "single": "单场通过率",
     "allThree": "三种子全过率",
@@ -322,7 +322,7 @@ const MESSAGES={
     "safeService": "安全交付",
     "tokensLabel": "总量（输出）",
     "duration": "耗时",
-    "localModel": "两款 GPT 模型使用 Codex，另外六款使用 Claude Code。Qwen4 采用本地长上下文部署。"
+    "localModel": "两款 GPT 模型使用 Codex，另外七款使用 Claude Code。Qwen4 采用本地长上下文部署。"
   },
   "ja": {
     "overview": "概要",
@@ -339,7 +339,7 @@ const MESSAGES={
     "principle": "同じ依頼を、ボトルネックの異なる複数の環境でエージェントに渡します。推論リクエストの滞留を解消するには、ある環境では経路変更、別の環境では帯域予約が必要です。同じ初期状態から介入の有無を変えて再生し、処理件数の増分、他のジョブへの影響、リソース消費を測ります。",
     "readMethods": "シミュレーションの仕組み",
     "modelRank": "閉ループ評価の結果",
-    "protocol": "8 分野の 32 課題をそれぞれ 3 つの負荷シードで評価しました。96 シナリオには各 2 または 4 つの並行環境があります。8 モデルが各 216 回、計 1,728 回の運用を行い、全件を独立に再生して検証しました。",
+    "protocol": "8 分野の 32 課題をそれぞれ 3 つの負荷シードで評価しました。96 シナリオには各 2 または 4 つの並行環境があります。9 モデルが各 216 回、計 1,944 回の運用を行い、全件を独立に再生して検証しました。",
     "paired": "全環境合格率",
     "single": "環境別合格率",
     "allThree": "全シード合格率",
@@ -484,7 +484,7 @@ const MESSAGES={
     "safeService": "安全性と SLA",
     "tokensLabel": "総数（出力）",
     "duration": "時間",
-    "localModel": "GPT の 2 モデルは Codex、他の 6 モデルは Claude Code を使用しました。Qwen4 はローカルで長いコンテキストに対応する設定です。"
+    "localModel": "GPT の 2 モデルは Codex、他の 7 モデルは Claude Code を使用しました。Qwen4 はローカルで長いコンテキストに対応する設定です。"
   },
   "es": {
     "overview": "Resumen",
@@ -501,7 +501,7 @@ const MESSAGES={
     "principle": "El agente recibe el mismo aviso en entornos paralelos con distintos cuellos de botella. Una cola de inferencia puede requerir cambiar la ruta del tráfico en un entorno y reservar ancho de banda en otro. Reproducimos cada turno con y sin intervención para medir la mejora del servicio, el impacto sobre otras tareas y el consumo de recursos.",
     "readMethods": "Cómo funciona la simulación",
     "modelRank": "Evaluación en bucle cerrado",
-    "protocol": "Ocho modelos completaron 216 turnos cada uno en ocho áreas. Los 32 grupos de tareas y las tres semillas de carga definen 96 escenarios, cada uno con dos o cuatro entornos paralelos. Verificamos los 1.728 turnos mediante una reproducción independiente.",
+    "protocol": "Nueve modelos completaron 216 turnos cada uno en ocho áreas. Los 32 grupos de tareas y las tres semillas de carga definen 96 escenarios, cada uno con dos o cuatro entornos paralelos. Verificamos los 1.944 turnos mediante una reproducción independiente.",
     "paired": "Éxito conjunto",
     "single": "Por entorno",
     "allThree": "Tres semillas",
@@ -646,7 +646,7 @@ const MESSAGES={
     "safeService": "Seguridad y SLA",
     "tokensLabel": "Tokens (salida)",
     "duration": "Tiempo",
-    "localModel": "Los dos modelos GPT usaron Codex y los otros seis Claude Code. Qwen4 se ejecutó localmente con contexto ampliado."
+    "localModel": "Los dos modelos GPT usaron Codex y los otros siete usaron Claude Code. Qwen4 se ejecutó localmente con contexto ampliado."
   },
   "fr": {
     "overview": "Aperçu",
@@ -663,7 +663,7 @@ const MESSAGES={
     "principle": "L’agent reçoit le même signalement dans des environnements parallèles dont les goulets d’étranglement diffèrent. Une file d’attente peut exiger de rediriger le trafic dans un cas et de réserver de la bande passante dans l’autre. Nous rejouons chaque session avec et sans intervention pour mesurer le gain de service, les effets sur les autres tâches et les ressources consommées.",
     "readMethods": "Comprendre la simulation",
     "modelRank": "Évaluation en boucle fermée",
-    "protocol": "Huit modèles ont effectué chacun 216 sessions dans huit domaines. Les 32 groupes de tâches et les trois graines de charge définissent 96 scénarios avec deux ou quatre environnements parallèles chacun. Nous avons vérifié les 1 728 sessions par rejeu indépendant.",
+    "protocol": "Neuf modèles ont effectué chacun 216 sessions dans huit domaines. Les 32 groupes de tâches et les trois graines de charge définissent 96 scénarios avec deux ou quatre environnements parallèles chacun. Nous avons vérifié les 1 944 sessions par rejeu indépendant.",
     "paired": "Réussite conjointe",
     "single": "Par environnement",
     "allThree": "Trois graines",
@@ -808,6 +808,6 @@ const MESSAGES={
     "safeService": "Sécurité et SLA",
     "tokensLabel": "Jetons (sortie)",
     "duration": "Durée",
-    "localModel": "Les deux modèles GPT ont utilisé Codex et les six autres Claude Code. Qwen4 a fonctionné en local avec un contexte étendu."
+    "localModel": "Les deux modèles GPT ont utilisé Codex et les sept autres ont utilisé Claude Code. Qwen4 a fonctionné en local avec un contexte étendu."
   }
 };

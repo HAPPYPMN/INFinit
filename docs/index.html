@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="INFinit is a simulation environment and benchmark for closed-loop AI infrastructure operations. Compare eight models across 1,728 shifts and explore a two-cluster simulation.">
+<meta name="description" content="INFinit is a simulation environment and benchmark for closed-loop AI infrastructure operations. Compare nine models across 1,944 shifts and explore a two-cluster simulation.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <link rel="canonical" href="https://happypmn.github.io/INFinit/">
@@ -11,9 +11,9 @@
 <link rel="icon" href="./icon.svg?v=1.4.1" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css?v=1.4.1">
 <link rel="preload" href="./site-32.webp" as="image">
-<script src="./i18n.js?v=1.4.1" defer></script>
+<script src="./i18n.js?v=1.4.2" defer></script>
 <script src="./instruments.js?v=1.4.1" defer></script>
-<script src="./app.js?v=1.4.1" defer></script>
+<script src="./app.js?v=1.4.2" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -68,7 +68,7 @@
 </section>
 <section class="paper board" id="leaderboard">
 <h2 data-i18n="modelRank">Closed-loop evaluation</h2>
-<p class="explain" data-i18n="protocol">Eight models each completed 216 shifts across eight domains. The 32 task groups and three workload seeds define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,728 shifts.</p>
+<p class="explain" data-i18n="protocol">Nine models each completed 216 shifts across eight domains. The 32 task groups and three workload seeds define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,944 shifts.</p>
 <div class="tabs" id="rankMode" role="group" aria-label="Leaderboard metric">
 <button data-key="paired" data-i18n="paired">Paired pass</button>
 <button data-key="single" data-i18n="single">Single pass</button>
@@ -80,7 +80,7 @@
 <tbody id="leaders"></tbody><tbody id="reference"></tbody></table>
 <p id="boardError" role="alert"></p>
 <div class="source boardFoot"><p data-i18n="weight">Ties share a rank. The reference row reports the best score among seven policies that act without telemetry.</p>
-<a class="textlink" href="./leaderboard.json?v=1.4.1" download="infinit-leaderboard.json"><span data-i18n="downloadResults">Download results</span><svg><use href="#down"/></svg></a></div>
+<a class="textlink" href="./leaderboard.json?v=1.4.2" download="infinit-leaderboard.json"><span data-i18n="downloadResults">Download results</span><svg><use href="#down"/></svg></a></div>
 <details class="breakdown">
 <summary id="detailTitle" data-i18n="detailTitle">Diagnosis and resource use</summary>
 <p data-i18n="detailNote">We measure whether agents obtained distinguishing evidence before acting, cited it at handover, identified the root cause and met service and safety requirements. Columns are scored independently. Token counts include output, shown in parentheses. Wall time is measured per shift.</p>
@@ -88,7 +88,7 @@
 <table aria-labelledby="detailTitle">
 <thead><tr><th scope="col" data-i18n="model">Model and client</th><th scope="col" data-i18n="evidence">Evidence</th><th scope="col" data-i18n="citationRate">Cited</th><th scope="col" data-i18n="rootCause">Root cause</th><th scope="col" data-i18n="safeService">Safe + SLA</th><th scope="col" data-i18n="tokensLabel">Tokens (out)</th><th scope="col" data-i18n="duration">Time</th></tr></thead>
 <tbody id="detailRows"></tbody></table></div>
-<p data-i18n="localModel">Qwen4 ran locally with extended context. The two GPT models used Codex. The other six used Claude Code.</p>
+<p data-i18n="localModel">Qwen4 ran locally with extended context. The two GPT models used Codex. The other seven used Claude Code.</p>
 </details>
 <details><summary data-i18n="readBoard">How to read the leaderboard</summary>
 <p data-i18n="passRule">A shift lasts 540 simulated seconds. The agent must meet the service target, protect other workloads and respect the resource quota. A reservation with no marginal benefit can fail the shift even within quota.</p>

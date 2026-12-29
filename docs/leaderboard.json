@@ -4,7 +4,7 @@
   "seeds": 3,
   "draws": 96,
   "scenarios": 96,
-  "modelSessions": 1728,
+  "modelSessions": 1944,
   "bootstrap": 4000,
   "units": "percent",
   "statistics": [
@@ -124,6 +124,34 @@
       "tokens": 201013,
       "outputTokensK": 103.3,
       "wallSeconds": 1642
+    },
+    {
+      "name": "Coze 2.2 Turbo",
+      "client": "Claude Code",
+      "paired": [
+        9.4,
+        3.1,
+        15.6
+      ],
+      "pairedCount": 9,
+      "single": [
+        23.2,
+        16.1,
+        30.2
+      ],
+      "allThree": [
+        6.2,
+        0.0,
+        12.5
+      ],
+      "allThreeCount": 2,
+      "evidence": 94.8,
+      "citation": 92.4,
+      "rootCause": 58.6,
+      "safeService": 31.0,
+      "tokens": 278098,
+      "outputTokensK": 49.6,
+      "wallSeconds": 882
     },
     {
       "name": "GLM 5.4",

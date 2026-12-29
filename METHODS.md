@@ -39,7 +39,7 @@ The factory in [scenario.py](scenario.py) returns a workbench at t=150. It suppo
 
 ## Leaderboard
 
-The [main results](docs/leaderboard.json) cover eight models, 32 task groups and 1,728 independently verified shifts. Three public samples use separate synthetic workloads. The ten-minute simulator on the website illustrates capacity changes. Each benchmark shift lasts 540 simulated seconds.
+The [main results](docs/leaderboard.json) cover nine models, 32 task groups and 1,944 independently verified shifts. Three public samples use separate synthetic workloads. The ten-minute simulator on the website illustrates capacity changes. Each benchmark shift lasts 540 simulated seconds.
 
 Each of eight domains contributes four task groups. The domains cover traffic and capacity, networking, storage, post-training, scheduling, model serving, power and cooling, and cross-layer diagnosis. Each group runs with three workload seeds. These 96 scenarios contain 216 parallel worlds. Within a scenario the same ticket and initial reports conceal different bottlenecks. We replay each trajectory and check its resource bill. Success requires meeting the service target, protecting other workloads and staying within quota. A reservation with no marginal benefit can also invalidate the shift.
 
@@ -54,4 +54,4 @@ Each of eight domains contributes four task groups. The domains cover traffic an
 
 The three pass metrics report the mean and 95% confidence limits in percent, rounded to one decimal place. We use 4,000 bootstrap replicates, drawing four whole task groups with replacement within each domain and retaining all seeds and worlds. The reference row gives the highest score among seven blind policies for each metric. All seven failed every paired scenario. Missing bounds indicate that no interval is reported. The earlier public lookup rule uses telemetry and appears separately in `supplementary` for comparison. Neither reference enters the ranking.
 
-Astra and Sol ran in Codex. The six other models ran in Claude Code, including a local long-context deployment of Qwen4. Each model ran one session per world. Comparisons across clients measure the combined model and client. Rank differences alone do not establish statistical significance.
+Astra and Sol ran in Codex. The seven other models ran in Claude Code, including a local long-context deployment of Qwen4. Each model ran one session per world. Comparisons across clients measure the combined model and client. Rank differences alone do not establish statistical significance.

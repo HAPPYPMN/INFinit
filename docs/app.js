@@ -494,7 +494,7 @@ for(const button of $('rankMode').children)button.onclick=()=>{
 };
 async function loadBoard(){
   try{
-    const result=await fetch('./leaderboard.json?v=1.4.1');
+    const result=await fetch('./leaderboard.json?v=1.4.2');
     if(!result.ok)throw Error();
     board=await result.json();
     drawBoard();
