@@ -440,7 +440,7 @@ function drawBreakdown(){
       cell.dataset.label=t(label);
       cell.textContent=text;
     }
-    for(const key of ['evidence','citation','rootCause','safeService']){
+    for(const key of ['evidence','citation','rootCause','scenarioDiagnosis','safeService']){
       value(key==='citation'?'citationRate':key,r[key].toFixed(1)+'%');
     }
     const total=r.tokens>=1e6?(r.tokens/1e6).toFixed(2)+'M':(r.tokens/1e3).toFixed(1)+'k';
@@ -494,7 +494,7 @@ for(const button of $('rankMode').children)button.onclick=()=>{
 };
 async function loadBoard(){
   try{
-    const result=await fetch('./leaderboard.json?v=1.4.2');
+    const result=await fetch('./leaderboard.json?v=1.5.0');
     if(!result.ok)throw Error();
     board=await result.json();
     drawBoard();

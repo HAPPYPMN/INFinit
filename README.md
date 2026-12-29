@@ -3,15 +3,17 @@
 [English](https://happypmn.github.io/INFinit/) · [简体中文](https://happypmn.github.io/INFinit/?lang=zh) · [日本語](https://happypmn.github.io/INFinit/?lang=ja) · [Español](https://happypmn.github.io/INFinit/?lang=es) · [Français](https://happypmn.github.io/INFinit/?lang=fr)
 
 **Can LLM Agents Manage AI Infrastructure?**<br>
-A Simulation Environment and Benchmark for Closed-Loop Operations
+A simulator and benchmark for closed-loop control in AI infrastructure management
 
 [Interactive simulator](https://happypmn.github.io/INFinit/#sim) · [Leaderboard](https://happypmn.github.io/INFinit/#leaderboard) · [Public samples](https://happypmn.github.io/INFinit/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
 
 [![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/INFinit/)
 
-A growing inference queue can call for a routing change in one cluster and a bandwidth reservation in another. Even with the right diagnosis, the timing and duration of a reservation affect both inference and training. INFinit gives agents the same ticket in parallel worlds with different bottlenecks. We replay each shift with and without intervention to measure service gains, effects on other workloads and resource use.
+A queue of inference requests is growing. Should the agent reroute traffic or reserve shared bandwidth? The answer depends on the bottleneck. Even a good choice can delay a training checkpoint if the timing, duration, or scale is wrong.
 
-The repository includes the simulator, observation and intervention interfaces, a synthetic workload generator and three public samples. The evaluation tickets and individual trajectories remain private.
+INFinit gives an LLM agent the same task description and initial summary in parallel worlds with different bottlenecks. In each world, we compare the agent’s intervention with a no-intervention baseline from the same initial state. Built-in controllers remain active in both. The comparison measures changes in workload performance and resource usage.
+
+This release includes the simulator, monitoring and control interfaces, a synthetic workload generator and three public samples. The benchmark task descriptions and individual trajectories remain private.
 
 ## Run in a fresh checkout
 
@@ -37,9 +39,9 @@ The default command simulates five fleet sizes, selects the reference configurat
 
 ## Closed-loop evaluation
 
-Nine models each completed 216 shifts across eight domains. Three workload seeds for each of 32 task groups define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,944 shifts.
+The leaderboard compares nine agents across eight domains. Each of 32 task groups uses three workload seeds, giving 96 scenarios. The scenarios contain two or four parallel worlds each, for a total of 216 worlds. We independently replayed all 1,944 runs.
 
-| Rank | Model | Client | Paired pass · 95% CI | Single pass | All three seeds |
+| Rank | Model | Agent harness | Scenario Success Rate · 95% CI | World Success Rate | Cross-seed consistency |
 |---:|:---|:---|---:|---:|---:|
 | 1 | GPT-6.3-Astra | Codex | 41.7% [30.2, 53.1] | 65.1% | 21.9% |
 | 2 | GPT-6.2-Sol | Codex | 16.7% [8.3, 25.0] | 43.0% | 9.4% |
@@ -52,9 +54,9 @@ Nine models each completed 216 shifts across eight domains. Three workload seeds
 | 9 | Doubao Seed 2.1 Pro | Claude Code | 6.2% [0.0, 12.5] | 15.9% | 6.2% |
 | — | Best blind policy (of 7) | — | 0.0% | 28.1% | 0.0% |
 
-A **paired pass** requires success in every world of a scenario. Single pass averages the worlds within each scenario, then weights seeds and task groups equally. All three seeds requires a paired pass on all three workloads. Rank follows paired pass, with ties sharing a rank. The seven blind policies operate without telemetry.
+**Scenario Success Rate** counts a scenario as successful only if the agent succeeds in every parallel world. **World Success Rate** averages world outcomes within each scenario and gives all 96 scenarios the same weight. **Cross-seed consistency** is the share of the 32 task groups in which the agent succeeds in all worlds under all three seeds. Ties share a rank. The seven blind policies do not query monitoring data.
 
-GPT-6.3-Astra identified the root cause in 93.8% of shifts and passed 41.7% of paired scenarios. GPT-6.2-Sol led Kimi K3.1 Pro by 16.2 percentage points on individual worlds, yet the two models differed by just one paired pass (16 vs. 15 out of 96). Scores reflect both model and client. Qwen4 used a local deployment with extended context.
+GPT-6.3-Astra with Codex achieved 93.8% World Diagnosis Accuracy and 89.6% Scenario Diagnosis Accuracy (86/96). Its Scenario Success Rate was 41.7% (40/96). GPT-6.2-Sol and Kimi K3.1 Pro differed by 16.2 percentage points in World Success Rate but by just one successful scenario (16 vs. 15). These comparisons reflect each model and its agent harness together. Qwen4 ran locally with an extended context window.
 
 [Compare metrics](https://happypmn.github.io/INFinit/#leaderboard) · [Scoring and uncertainty](METHODS.md#leaderboard) · [Aggregate data](docs/leaderboard.json)
 
@@ -74,11 +76,11 @@ For unattended runs, provide `OPENAI_MODEL`, `OPENAI_API_KEY` and optionally `OP
 python3 factory.py --api --case sizing --hosts 32 --peak 11 --network 1 --storage 1
 ```
 
-Provider fees may apply. The sample client defaults to at most ten provider requests per case. Change this with `--turns`. A transport failure or an unfinished session exits without a score. The provider receives the public brief and tool replies. The client runs no model-authored code and gives the model no local file or network tools. The result includes request count, time and the total tokens reported by the endpoint, or null if unavailable. No raw model text or credentials are logged by this client.
+Provider fees may apply. The sample client defaults to at most ten provider requests per case. Change this with `--turns`. A transport failure or an unfinished session exits without a score. The provider receives the public brief and tool replies. The client runs no model-authored code and gives the model no local file or network tools. The result includes request count, wall-clock time and the total tokens reported by the endpoint, or null if unavailable. No raw model text or credentials are logged by this client.
 
 ## Scope and notices
 
-The [interactive simulator](https://happypmn.github.io/INFinit/#sim) replays 180 Python runs with synthetic demand. Pin a baseline, then change the main cluster size, peak request rate or shared network and storage bandwidth. The adjacent cluster keeps 24 hosts. Scrub the chart to compare the same 30-second window across runs. The dashed line shows on-time completions for the pinned run. The totals below compare the full ten minutes.
+The [interactive simulator](https://happypmn.github.io/INFinit/#sim) replays 180 simulated configurations under the same synthetic demand. Pin a baseline, then change the main cluster size, peak request rate or shared network and storage bandwidth. The adjacent cluster keeps 24 hosts. Scrub the chart to compare the same 30-second reporting window across configurations. The dashed line shows on-time completions for the pinned configuration. The totals below compare the full ten minutes.
 
 The compute panel measures the share of installed hosts in service. The network and storage panels show shared bandwidth use. Use the CLI to recompute a configuration, or `python3 build_grid.py` to regenerate the full grid. See [the reproduction notes](METHODS.md) for units, scoring, simulation boundaries and extension points.
 

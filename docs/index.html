@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="INFinit is a simulation environment and benchmark for closed-loop AI infrastructure operations. Compare nine models across 1,944 shifts and explore a two-cluster simulation.">
+<meta name="description" content="INFinit is a simulator and benchmark for AI infrastructure management. Compare nine LLM agents across 96 scenarios and explore a two-cluster simulation.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <link rel="canonical" href="https://happypmn.github.io/INFinit/">
 <title>INFinit · Can LLM Agents Manage AI Infrastructure?</title>
 <link rel="icon" href="./icon.svg?v=1.4.1" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=1.4.1">
+<link rel="stylesheet" href="./style.css?v=1.5.0">
 <link rel="preload" href="./site-32.webp" as="image">
-<script src="./i18n.js?v=1.4.2" defer></script>
+<script src="./i18n.js?v=1.5.0" defer></script>
 <script src="./instruments.js?v=1.4.1" defer></script>
-<script src="./app.js?v=1.4.2" defer></script>
+<script src="./app.js?v=1.5.0" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -62,38 +62,40 @@
 </section>
 <section class="prose" id="overview">
 <h2 data-i18n="overview">Overview</h2>
-<p data-i18n="scenario">INFinit is a simulation environment and benchmark for closed-loop operations on shared AI clusters. Inference, training and checkpoint writes compete for the same resources. Monitoring reports arrive late, and the scheduler keeps acting while an agent investigates.</p>
-<p data-i18n="principle">We give the agent the same ticket in parallel worlds with different bottlenecks. A growing inference queue may call for rerouting traffic in one world and reserving bandwidth in another. We replay each shift with and without intervention to measure the gain in service, the impact on other workloads and the resources consumed.</p>
+<p data-i18n="scenario">INFinit is a simulator and benchmark for AI infrastructure management. LLM inference and training compete for shared resources. Built-in controllers adjust capacity, and monitoring data arrive with a delay. Can an LLM agent diagnose a performance bottleneck, forecast what an intervention will do and use feedback for closed-loop control?</p>
+<p data-i18n="principle">Two parallel worlds can share the same task description and initial summary. Clearing a queue may take a routing change in one world and extra bandwidth in the other. In each world, we replay the agent’s actions and a no-intervention baseline from the same initial state to compare workload performance and resource usage.</p>
 <a class="textlink" href="https://github.com/HAPPYPMN/INFinit/blob/main/METHODS.md"><span data-i18n="readMethods">Read the simulation methods</span><svg><use href="#arrow"/></svg></a>
 </section>
 <section class="paper board" id="leaderboard">
-<h2 data-i18n="modelRank">Closed-loop evaluation</h2>
-<p class="explain" data-i18n="protocol">Nine models each completed 216 shifts across eight domains. The 32 task groups and three workload seeds define 96 scenarios, each with two or four parallel worlds. We independently replayed all 1,944 shifts.</p>
+<h2 data-i18n="modelRank">Agent leaderboard</h2>
+<p class="explain" data-i18n="protocol">Eight domains, 32 task groups and three workload seeds give 96 scenarios. Each contains two or four parallel worlds. We evaluated nine agents in all 216 worlds and independently replayed all 1,944 runs.</p>
 <div class="tabs" id="rankMode" role="group" aria-label="Leaderboard metric">
-<button data-key="paired" data-i18n="paired">Paired pass</button>
-<button data-key="single" data-i18n="single">Single pass</button>
-<button data-key="allThree" data-i18n="allThree">All three seeds</button>
+<button data-key="paired" data-i18n="paired">Scenario Success Rate</button>
+<button data-key="single" data-i18n="single">World Success Rate</button>
+<button data-key="allThree" data-i18n="allThree">Cross-seed consistency</button>
 </div>
 <p id="metricNote" aria-live="polite"></p>
 <table class="ranking" aria-labelledby="leaderboardTitle">
-<thead><tr><th data-i18n="rank">Rank</th><th id="leaderboardTitle" data-i18n="model">Model and client</th><th class="axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th><th data-i18n="pass">Pass rate</th><th data-i18n="ci">95% CI</th></tr></thead>
+<thead><tr><th data-i18n="rank">Rank</th><th id="leaderboardTitle" data-i18n="model">Model and agent harness</th><th class="axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th><th data-i18n="pass">Score</th><th data-i18n="ci">95% CI</th></tr></thead>
 <tbody id="leaders"></tbody><tbody id="reference"></tbody></table>
 <p id="boardError" role="alert"></p>
-<div class="source boardFoot"><p data-i18n="weight">Ties share a rank. The reference row reports the best score among seven policies that act without telemetry.</p>
-<a class="textlink" href="./leaderboard.json?v=1.4.2" download="infinit-leaderboard.json"><span data-i18n="downloadResults">Download results</span><svg><use href="#down"/></svg></a></div>
+<div class="source boardFoot"><p data-i18n="weight">Ties share a rank. The reference shows the best score among seven blind policies that use no monitoring data.</p>
+<a class="textlink" href="./leaderboard.json?v=1.5.0" download="infinit-leaderboard.json"><span data-i18n="downloadResults">Download results</span><svg><use href="#down"/></svg></a></div>
 <details class="breakdown">
-<summary id="detailTitle" data-i18n="detailTitle">Diagnosis and resource use</summary>
-<p data-i18n="detailNote">We measure whether agents obtained distinguishing evidence before acting, cited it at handover, identified the root cause and met service and safety requirements. Columns are scored independently. Token counts include output, shown in parentheses. Wall time is measured per shift.</p>
+<summary id="detailTitle" data-i18n="detailTitle">Diagnosis, safety and resource usage</summary>
+<p data-i18n="detailNote">We check whether the agent received a distinguishing observation before its first accepted action and cited a reading that differed across worlds. An observation can come from a monitoring table or a simulation preview.</p>
 <div class="scroll-table" role="region" tabindex="0" aria-labelledby="detailTitle">
 <table aria-labelledby="detailTitle">
-<thead><tr><th scope="col" data-i18n="model">Model and client</th><th scope="col" data-i18n="evidence">Evidence</th><th scope="col" data-i18n="citationRate">Cited</th><th scope="col" data-i18n="rootCause">Root cause</th><th scope="col" data-i18n="safeService">Safe + SLA</th><th scope="col" data-i18n="tokensLabel">Tokens (out)</th><th scope="col" data-i18n="duration">Time</th></tr></thead>
+<thead><tr><th scope="col" data-i18n="model">Model and agent harness</th><th scope="col" data-i18n="evidence">Distinct observations</th><th scope="col" data-i18n="citationRate">Evidence Citation Rate</th><th scope="col" data-i18n="rootCause">World Diagnosis Accuracy</th><th scope="col" data-i18n="scenarioDiagnosis">Scenario Diagnosis Accuracy</th><th scope="col" data-i18n="safeService">Safety and Delivery</th><th scope="col" data-i18n="tokensLabel">Tokens (output)</th><th scope="col" data-i18n="duration">Wall-clock time</th></tr></thead>
 <tbody id="detailRows"></tbody></table></div>
-<p data-i18n="localModel">Qwen4 ran locally with extended context. The two GPT models used Codex. The other seven used Claude Code.</p>
+<p data-i18n="diagnosisNote">World metrics average within scenarios first. Scenario Diagnosis Accuracy requires a correct diagnosis in every world. Safety and Delivery excludes final quota checks. Tokens and wall-clock time are means per run. Output tokens appear in parentheses.</p>
+<p data-i18n="localModel">The two GPT models used Codex. The other seven used Claude Code. Qwen4 ran locally with an extended context window.</p>
 </details>
 <details><summary data-i18n="readBoard">How to read the leaderboard</summary>
-<p data-i18n="passRule">A shift lasts 540 simulated seconds. The agent must meet the service target, protect other workloads and respect the resource quota. A reservation with no marginal benefit can fail the shift even within quota.</p>
-<p data-i18n="uncertainty">Each dot marks a task-weighted mean. Lines show 95% confidence intervals from 4,000 bootstrap samples of whole task groups within each domain. The reference row reports point estimates only. Scores reflect the model and its client together.</p>
-<p data-i18n="heldout">The benchmark tasks are held out. The three public examples below are separate and never affect the rankings.</p>
+<p data-i18n="passRule">Each episode lasts nine minutes of simulated time. The agent must meet the workload target, satisfy safety constraints and keep quota cost within the resource quota. A reservation that adds no benefit can still cause failure.</p>
+<p data-i18n="uncertainty">Dots show the selected metric. Lines show 95% confidence intervals from 4,000 bootstrap samples of whole task groups within each domain. Only point estimates are available for the reference. Scores reflect the model and its agent harness together.</p>
+<p data-i18n="heldout">The benchmark tasks remain private. The ten-minute demo and the three public samples use separate synthetic workloads and do not affect the ranking.</p>
+<a class="textlink" href="https://github.com/HAPPYPMN/INFinit/blob/main/METHODS.md#leaderboard"><span data-i18n="metricGuide">Metric definitions</span><svg><use href="#arrow"/></svg></a>
 </details>
 </section>
 <section class="study" id="sim" aria-labelledby="simTitle">
@@ -170,11 +172,11 @@
 <figcaption id="insight"></figcaption>
 </figure>
 </details>
-<details class="allocations"><summary data-i18n="allocation">Host allocation and backlog</summary>
-<table><thead><tr><th data-i18n="cluster">Cluster</th><th data-i18n="prefill">Prefill</th><th data-i18n="decode">Decode</th><th data-i18n="training">Training</th><th data-i18n="pending">Pending</th></tr></thead><tbody id="pools"></tbody></table>
-<p data-i18n="explainPlot">The main cluster shares its network and storage with a second cluster of 24 hosts. Compute shows active hosts as a fraction of installed hosts, not GPU chip utilization. Host counts and queues are sampled at the end of each 30-second window. Request rates and shared bandwidth utilization are window averages. Changing capacity loads a full run at the same time position.</p>
+<details class="allocations"><summary data-i18n="allocation">Host allocation and request backlog</summary>
+<table><thead><tr><th data-i18n="cluster">Cluster</th><th data-i18n="prefill">Prefill</th><th data-i18n="decode">Decode</th><th data-i18n="training">Training</th><th data-i18n="pending">Unfinished</th></tr></thead><tbody id="pools"></tbody></table>
+<p data-i18n="explainPlot">The main cluster and a neighboring cluster of 24 hosts share network and storage capacity. Compute shows the fraction of installed hosts in service. Host counts and unfinished requests are measured at the end of each 30-second reporting window. Unfinished requests include those already being processed. Request rates and shared bandwidth usage are window averages. Changing capacity loads another simulation at the same point in simulated time.</p>
 </details>
-<div class="source"><p data-i18n="runs">Each selection loads one of 180 deterministic runs from the Python simulator. Each run spans 600 seconds with synthetic demand.</p><a class="textlink" id="download" download="simulation.json"><span data-i18n="download">Download run</span><svg><use href="#down"/></svg></a></div>
+<div class="source"><p data-i18n="runs">The Python simulator generated 180 configurations using the same ten minutes of synthetic demand.</p><a class="textlink" id="download" download="simulation.json"><span data-i18n="download">Download run</span><svg><use href="#down"/></svg></a></div>
 </div>
 </section>
 <section class="paper" id="evaluate">
@@ -191,7 +193,7 @@
 </div>
 <p class="fine" id="hint"></p>
 <details><summary data-i18n="included">What is included?</summary>
-<p data-i18n="contents">The public edition includes the simulator, observation and intervention interfaces, a synthetic workload generator and three sample tasks. The full evaluation suite is withheld. The samples illustrate the mechanics and do not establish model rankings or production capacity.</p>
+<p data-i18n="contents">The public release includes the simulator, monitoring and control interfaces, a synthetic workload generator and three sample tasks. The samples illustrate the mechanisms. They cannot establish performance on the private benchmark or predict production capacity.</p>
 <a class="textlink" href="https://github.com/HAPPYPMN/INFinit/archive/refs/heads/main.zip"><span data-i18n="downloadRelease">Download source</span><svg><use href="#arrow"/></svg></a>
 </details>
 <details id="citation"><summary data-i18n="citation">Cite INFinit</summary>

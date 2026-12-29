@@ -26,12 +26,33 @@ class ReleaseTests(unittest.TestCase):
                 self.assertTrue(0 <= lower <= value <= upper <= 100)
             for metric, total in (("paired", "scenarios"), ("allThree", "groups")):
                 self.assertEqual(r[metric][0], round(100 * r[metric + "Count"] / board[total], 1))
+            self.assertEqual(r["scenarioDiagnosis"], round(100 * r["scenarioDiagnosisCount"] / board["scenarios"], 1))
+            self.assertLessEqual(r["scenarioDiagnosis"], r["rootCause"])
             self.assertLessEqual(r["single"][0], r["safeService"])
             self.assertGreater(r["tokens"], 1000 * r["outputTokensK"])
         blind, = [r for r in board["rows"] if not r["client"]]
         self.assertEqual(blind["pairedCount"], 0)
         self.assertEqual(blind["policies"], 7)
         self.assertNotIn(board["supplementary"][0], board["rows"])
+
+    def test_metric_labels(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        locales = json.loads((docs / "i18n.js").read_text().split("MESSAGES=", 1)[1].strip().removesuffix(";"))
+        keys = ("paired", "single", "allThree", "rootCause", "scenarioDiagnosis", "citationRate", "safeService")
+        self.assertEqual([locales["en"][k] for k in keys], [
+            "Scenario Success Rate", "World Success Rate", "Cross-seed consistency",
+            "World Diagnosis Accuracy", "Scenario Diagnosis Accuracy", "Evidence Citation Rate", "Safety and Delivery"
+        ])
+        for lang, labels in locales.items():
+            self.assertEqual(labels.keys(), locales["en"].keys(), lang)
+            self.assertEqual(len({labels[k] for k in keys}), len(keys), lang)
+            self.assertNotEqual(labels["evidence"], labels["citationRate"], lang)
+            self.assertIn("96", labels["pairedNote"])
+            self.assertIn("96", labels["singleNote"])
+            self.assertIn("32", labels["allThreeNote"])
+        fallback = (docs / "index.html").read_text()
+        for k in keys:
+            self.assertIn('data-i18n="' + k + '">' + locales["en"][k] + '<', fallback)
 
     def test_grid(self):
         g = json.loads((Path(__file__).resolve().parents[1] / "docs/grid.json").read_text())

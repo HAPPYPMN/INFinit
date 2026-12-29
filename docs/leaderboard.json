@@ -39,7 +39,9 @@
       "safeService": 73.4,
       "tokens": 38297,
       "outputTokensK": 5.3,
-      "wallSeconds": 167
+      "wallSeconds": 167,
+      "scenarioDiagnosis": 89.6,
+      "scenarioDiagnosisCount": 86
     },
     {
       "name": "GPT-6.2-Sol",
@@ -67,7 +69,9 @@
       "safeService": 63.5,
       "tokens": 51218,
       "outputTokensK": 7.1,
-      "wallSeconds": 195
+      "wallSeconds": 195,
+      "scenarioDiagnosis": 80.2,
+      "scenarioDiagnosisCount": 77
     },
     {
       "name": "Kimi K3.1 Pro",
@@ -95,7 +99,9 @@
       "safeService": 35.4,
       "tokens": 362804,
       "outputTokensK": 22.4,
-      "wallSeconds": 303
+      "wallSeconds": 303,
+      "scenarioDiagnosis": 35.4,
+      "scenarioDiagnosisCount": 34
     },
     {
       "name": "DeepSeek V4.1-1214",
@@ -123,7 +129,9 @@
       "safeService": 34.9,
       "tokens": 201013,
       "outputTokensK": 103.3,
-      "wallSeconds": 1642
+      "wallSeconds": 1642,
+      "scenarioDiagnosis": 52.1,
+      "scenarioDiagnosisCount": 50
     },
     {
       "name": "Coze 2.2 Turbo",
@@ -151,7 +159,9 @@
       "safeService": 31.0,
       "tokens": 278098,
       "outputTokensK": 49.6,
-      "wallSeconds": 882
+      "wallSeconds": 882,
+      "scenarioDiagnosis": 38.5,
+      "scenarioDiagnosisCount": 37
     },
     {
       "name": "GLM 5.4",
@@ -179,7 +189,9 @@
       "safeService": 32.6,
       "tokens": 156032,
       "outputTokensK": 87.4,
-      "wallSeconds": 1687
+      "wallSeconds": 1687,
+      "scenarioDiagnosis": 43.8,
+      "scenarioDiagnosisCount": 42
     },
     {
       "name": "DeepSeek V4.1-1017",
@@ -207,7 +219,9 @@
       "safeService": 24.7,
       "tokens": 135395,
       "outputTokensK": 76.8,
-      "wallSeconds": 2362
+      "wallSeconds": 2362,
+      "scenarioDiagnosis": 27.1,
+      "scenarioDiagnosisCount": 26
     },
     {
       "name": "Qwen4-35B-A3B",
@@ -235,7 +249,9 @@
       "safeService": 29.7,
       "tokens": 2010253,
       "outputTokensK": 152.4,
-      "wallSeconds": 1235
+      "wallSeconds": 1235,
+      "scenarioDiagnosis": 25.0,
+      "scenarioDiagnosisCount": 24
     },
     {
       "name": "Doubao Seed 2.1 Pro",
@@ -263,7 +279,9 @@
       "safeService": 24.2,
       "tokens": 204657,
       "outputTokensK": 50.5,
-      "wallSeconds": 1727
+      "wallSeconds": 1727,
+      "scenarioDiagnosis": 30.2,
+      "scenarioDiagnosisCount": 29
     },
     {
       "name": "Best blind policy",
