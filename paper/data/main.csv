@@ -1,0 +1,289 @@
+domain,block,agent,cohort,worlds,access,evidence,diagnoses,qualified,successes,joint_diagnoses,joint_successes,tokens,seconds
+cross,b01,GPT-6.3-Astra,main,12,12,12,12,9,9,3,1,342621,1727.215974
+cross,b02,GPT-6.3-Astra,main,12,12,12,12,11,11,3,2,326285,1389.190304
+cross,b03,GPT-6.3-Astra,main,12,12,12,12,10,9,3,1,336483,1475.859118
+cross,b04,GPT-6.3-Astra,main,12,12,12,12,10,9,3,0,374266,1786.272142
+cooling,b05,GPT-6.3-Astra,main,6,6,6,6,3,3,3,0,300746,1372.517488
+cooling,b06,GPT-6.3-Astra,main,6,6,6,3,1,1,0,0,308317,1509.893158
+cooling,b07,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,84768,272.659997
+cooling,b08,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,90127,304.884787
+traffic,b09,GPT-6.3-Astra,main,6,6,6,6,1,0,3,0,297365,1492.184295
+traffic,b10,GPT-6.3-Astra,main,6,6,6,6,3,3,3,1,187951,875.744717
+traffic,b11,GPT-6.3-Astra,main,6,6,6,6,1,1,3,0,253325,1136.477886
+traffic,b12,GPT-6.3-Astra,main,6,6,6,6,4,3,3,1,261565,1202.915095
+serving,b13,GPT-6.3-Astra,main,6,6,6,6,6,5,3,2,283072,1389.216245
+serving,b14,GPT-6.3-Astra,main,6,6,6,5,5,3,2,0,289584,1270.118709
+serving,b15,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,222777,853.512811
+serving,b16,GPT-6.3-Astra,main,6,6,6,6,5,5,3,2,244223,1155.213986
+network,b17,GPT-6.3-Astra,main,6,6,6,6,4,4,3,1,252124,1031.403831
+network,b18,GPT-6.3-Astra,main,6,6,6,6,4,4,3,1,253568,952.431513
+network,b19,GPT-6.3-Astra,main,6,6,6,3,3,3,0,0,262983,1276.324764
+network,b20,GPT-6.3-Astra,main,6,6,6,6,4,4,3,1,276473,1081.713834
+training,b21,GPT-6.3-Astra,main,6,6,6,6,3,3,3,0,216254,956.512033
+training,b22,GPT-6.3-Astra,main,6,6,6,6,6,5,3,2,241365,971.570842
+training,b23,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,219297,841.319109
+training,b24,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,215781,873.513113
+scheduling,b25,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,260050,1012.721536
+scheduling,b26,GPT-6.3-Astra,main,6,6,6,6,6,4,3,1,264732,1043.859215
+scheduling,b27,GPT-6.3-Astra,main,6,6,6,6,6,6,3,3,197345,798.391319
+scheduling,b28,GPT-6.3-Astra,main,6,6,6,6,3,3,3,1,189898,821.302177
+storage,b29,GPT-6.3-Astra,main,6,6,6,6,5,3,3,0,245919,984.908227
+storage,b30,GPT-6.3-Astra,main,6,6,6,6,6,5,3,2,260038,1013.731404
+storage,b31,GPT-6.3-Astra,main,6,6,6,6,6,2,3,0,211365,1038.979704
+storage,b32,GPT-6.3-Astra,main,6,6,6,1,0,0,0,0,272136,1391.740174
+cross,b01,GPT-6.2-Sol,main,12,11,11,11,3,1,2,0,525360,2371.764301
+cross,b02,GPT-6.2-Sol,main,12,12,11,10,7,3,2,0,471819,1948.596726
+cross,b03,GPT-6.2-Sol,main,12,12,12,12,4,2,3,0,453819,2260.726216
+cross,b04,GPT-6.2-Sol,main,12,12,12,10,8,3,2,0,490258,2405.486454
+cooling,b05,GPT-6.2-Sol,main,6,6,6,5,3,3,2,0,420587,1552.761381
+cooling,b06,GPT-6.2-Sol,main,6,6,6,4,1,0,1,0,342647,1610.716805
+cooling,b07,GPT-6.2-Sol,main,6,6,6,6,6,6,3,3,184271,450.804878
+cooling,b08,GPT-6.2-Sol,main,6,6,6,6,6,6,3,3,174370,402.306354
+traffic,b09,GPT-6.2-Sol,main,6,6,6,6,1,0,3,0,446508,1740.144628
+traffic,b10,GPT-6.2-Sol,main,6,6,6,3,3,3,0,0,216217,945.751435
+traffic,b11,GPT-6.2-Sol,main,6,6,6,6,3,3,3,1,310686,951.924136
+traffic,b12,GPT-6.2-Sol,main,6,6,6,6,3,2,3,0,337501,1210.812482
+serving,b13,GPT-6.2-Sol,main,6,6,6,6,6,3,3,0,398603,1342.010146
+serving,b14,GPT-6.2-Sol,main,6,6,6,5,3,2,2,0,461014,1684.701789
+serving,b15,GPT-6.2-Sol,main,6,6,6,6,3,3,3,0,335862,1101.990517
+serving,b16,GPT-6.2-Sol,main,6,6,6,3,3,3,0,0,263893,1212.072623
+network,b17,GPT-6.2-Sol,main,6,6,6,6,6,2,3,0,318506,1095.536011
+network,b18,GPT-6.2-Sol,main,6,6,6,6,6,6,3,3,313640,1136.876302
+network,b19,GPT-6.2-Sol,main,6,6,5,1,0,0,0,0,247056,1114.989175
+network,b20,GPT-6.2-Sol,main,6,6,6,6,4,4,3,1,368595,1303.528133
+training,b21,GPT-6.2-Sol,main,6,6,6,6,4,4,3,1,342528,1345.457253
+training,b22,GPT-6.2-Sol,main,6,6,6,6,5,3,3,0,314687,1287.204766
+training,b23,GPT-6.2-Sol,main,6,6,6,6,6,3,3,0,349837,1405.979161
+training,b24,GPT-6.2-Sol,main,6,6,6,6,6,3,3,0,344483,1395.976011
+scheduling,b25,GPT-6.2-Sol,main,6,6,6,6,6,4,3,1,302026,908.192119
+scheduling,b26,GPT-6.2-Sol,main,6,6,6,6,5,4,3,1,262122,940.576877
+scheduling,b27,GPT-6.2-Sol,main,6,6,6,6,1,1,3,0,315107,1133.492665
+scheduling,b28,GPT-6.2-Sol,main,6,6,6,6,2,2,3,0,267184,1245.00095
+storage,b29,GPT-6.2-Sol,main,6,6,6,6,6,2,3,1,388648,1138.557326
+storage,b30,GPT-6.2-Sol,main,6,6,6,6,6,4,3,1,373584,1561.337601
+storage,b31,GPT-6.2-Sol,main,6,6,6,6,6,1,3,0,241392,788.722068
+storage,b32,GPT-6.2-Sol,main,6,6,6,3,1,1,0,0,221754,1028.188007
+cross,b01,Kimi K3.1 Pro,main,12,2,2,0,0,0,0,0,2354024,2278.716811
+cross,b02,Kimi K3.1 Pro,main,12,12,11,4,1,1,0,0,2725308,2686.960086
+cross,b03,Kimi K3.1 Pro,main,12,12,9,5,2,1,0,0,2946967,2959.067958
+cross,b04,Kimi K3.1 Pro,main,12,1,1,1,1,1,0,0,2901931,2846.736738
+cooling,b05,Kimi K3.1 Pro,main,6,6,5,2,2,1,0,0,2249371,1555.090328
+cooling,b06,Kimi K3.1 Pro,main,6,6,6,2,1,1,0,0,2993059,1968.915456
+cooling,b07,Kimi K3.1 Pro,main,6,6,6,6,6,6,3,3,777171,571.139423
+cooling,b08,Kimi K3.1 Pro,main,6,6,5,6,6,6,3,3,687849,616.91412
+traffic,b09,Kimi K3.1 Pro,main,6,6,6,5,1,1,2,0,4024813,2691.436844
+traffic,b10,Kimi K3.1 Pro,main,6,6,5,2,1,1,0,0,1595782,1255.024122
+traffic,b11,Kimi K3.1 Pro,main,6,6,5,3,0,0,0,0,3037671,2013.075366
+traffic,b12,Kimi K3.1 Pro,main,6,6,6,5,1,1,2,0,2769429,2090.468433
+serving,b13,Kimi K3.1 Pro,main,6,6,5,2,2,0,0,0,2338396,1730.275595
+serving,b14,Kimi K3.1 Pro,main,6,6,4,2,2,1,1,0,3087992,2556.939946
+serving,b15,Kimi K3.1 Pro,main,6,6,6,5,1,1,2,0,2762849,2846.19262
+serving,b16,Kimi K3.1 Pro,main,6,6,6,3,2,1,1,0,2282645,2049.830981
+network,b17,Kimi K3.1 Pro,main,6,6,5,3,1,0,1,0,2956186,2343.945982
+network,b18,Kimi K3.1 Pro,main,6,6,6,2,1,1,0,0,2473860,1844.896004
+network,b19,Kimi K3.1 Pro,main,6,6,4,0,0,0,0,0,1778477,1691.067369
+network,b20,Kimi K3.1 Pro,main,6,6,4,5,1,0,2,0,2039203,1633.917783
+training,b21,Kimi K3.1 Pro,main,6,6,6,4,4,4,1,2,2559034,2109.120984
+training,b22,Kimi K3.1 Pro,main,6,6,6,6,6,5,3,2,2191341,2169.399782
+training,b23,Kimi K3.1 Pro,main,6,6,6,5,6,3,2,1,2893674,3205.378567
+training,b24,Kimi K3.1 Pro,main,6,6,6,6,6,5,3,2,1967791,1536.476856
+scheduling,b25,Kimi K3.1 Pro,main,6,6,5,3,3,3,0,0,2111889,1612.873026
+scheduling,b26,Kimi K3.1 Pro,main,6,6,6,0,0,0,0,0,2061167,1892.264739
+scheduling,b27,Kimi K3.1 Pro,main,6,6,6,5,2,2,2,0,2361708,1903.333492
+scheduling,b28,Kimi K3.1 Pro,main,6,6,6,6,5,5,3,2,1341415,1282.712007
+storage,b29,Kimi K3.1 Pro,main,6,6,5,2,1,0,1,0,3007223,2370.279609
+storage,b30,Kimi K3.1 Pro,main,6,6,4,4,2,1,1,0,2506701,2432.189897
+storage,b31,Kimi K3.1 Pro,main,6,5,5,4,3,1,1,0,1592805,1458.860474
+storage,b32,Kimi K3.1 Pro,main,6,4,3,0,0,0,0,0,1744758,1401.277372
+cross,b01,DeepSeek V4.1-1214,main,12,0,0,0,0,0,0,0,1789924,14508.412998
+cross,b02,DeepSeek V4.1-1214,main,12,12,12,6,2,1,0,0,1449059,9703.29691
+cross,b03,DeepSeek V4.1-1214,main,12,12,12,8,6,3,0,0,1827211,11107.581122
+cross,b04,DeepSeek V4.1-1214,main,12,2,2,1,0,0,0,0,1702381,17282.699716
+cooling,b05,DeepSeek V4.1-1214,main,6,6,6,5,0,0,2,0,1621896,11613.128961
+cooling,b06,DeepSeek V4.1-1214,main,6,6,6,2,0,0,0,0,1340047,13523.293469
+cooling,b07,DeepSeek V4.1-1214,main,6,6,6,6,6,6,3,3,449873,3849.512939
+cooling,b08,DeepSeek V4.1-1214,main,6,6,6,6,6,6,3,3,334756,2695.881862
+traffic,b09,DeepSeek V4.1-1214,main,6,6,6,4,0,0,1,0,1562326,10000.400171
+traffic,b10,DeepSeek V4.1-1214,main,6,6,6,5,2,2,2,0,913489,7928.721549
+traffic,b11,DeepSeek V4.1-1214,main,6,6,6,6,1,1,3,0,1508026,9530.480764
+traffic,b12,DeepSeek V4.1-1214,main,6,6,5,4,0,0,1,0,1301674,8792.504898
+serving,b13,DeepSeek V4.1-1214,main,6,6,6,5,4,2,2,0,1416403,9359.587291
+serving,b14,DeepSeek V4.1-1214,main,6,6,6,2,0,0,0,0,1772075,12899.283718
+serving,b15,DeepSeek V4.1-1214,main,6,6,5,4,1,1,2,0,1362559,13717.589796
+serving,b16,DeepSeek V4.1-1214,main,6,6,6,5,1,1,2,0,963582,9318.051038
+network,b17,DeepSeek V4.1-1214,main,6,6,5,6,4,3,3,0,1637605,13167.03536
+network,b18,DeepSeek V4.1-1214,main,6,6,6,6,1,1,3,0,1141818,6932.217281
+network,b19,DeepSeek V4.1-1214,main,6,6,6,0,0,0,0,0,998903,8733.665076
+network,b20,DeepSeek V4.1-1214,main,6,6,6,4,1,1,1,0,1303151,7916.983296
+training,b21,DeepSeek V4.1-1214,main,6,6,6,6,5,5,3,2,1701064,13275.931114
+training,b22,DeepSeek V4.1-1214,main,6,6,6,5,6,5,2,2,1674025,20607.632522
+training,b23,DeepSeek V4.1-1214,main,6,6,4,5,4,3,2,0,1415111,9491.756531
+training,b24,DeepSeek V4.1-1214,main,6,6,5,5,4,3,2,0,1569543,11836.787731
+scheduling,b25,DeepSeek V4.1-1214,main,6,6,5,4,4,4,1,1,1241831,9081.701572
+scheduling,b26,DeepSeek V4.1-1214,main,6,6,6,2,1,1,0,0,1063404,9384.581876
+scheduling,b27,DeepSeek V4.1-1214,main,6,6,6,3,0,0,1,0,1466715,10338.909636
+scheduling,b28,DeepSeek V4.1-1214,main,6,6,6,6,2,1,3,0,1195504,13325.272928
+storage,b29,DeepSeek V4.1-1214,main,6,6,6,4,3,2,2,0,1338888,17561.068657
+storage,b30,DeepSeek V4.1-1214,main,6,6,6,6,3,3,3,0,1336415,9452.921308
+storage,b31,DeepSeek V4.1-1214,main,6,6,6,6,4,1,3,0,686873,5214.504322
+storage,b32,DeepSeek V4.1-1214,main,6,6,6,1,0,0,0,0,892744,9451.985016
+cross,b01,GLM 5.4,main,12,0,0,0,0,0,0,0,1157656,13783.645361
+cross,b02,GLM 5.4,main,12,9,9,5,2,1,0,0,1349887,18453.572605
+cross,b03,GLM 5.4,main,12,10,9,7,7,5,0,0,1633462,16895.722738
+cross,b04,GLM 5.4,main,12,1,1,2,2,0,0,0,1509433,22546.686914
+cooling,b05,GLM 5.4,main,6,6,5,3,1,1,1,0,1017127,10877.107947
+cooling,b06,GLM 5.4,main,6,6,5,2,1,1,0,0,988976,10014.743859
+cooling,b07,GLM 5.4,main,6,6,6,6,6,6,3,3,554933,6381.537019
+cooling,b08,GLM 5.4,main,6,6,5,5,6,6,2,3,442359,5018.958116
+traffic,b09,GLM 5.4,main,6,6,5,4,0,0,1,0,1217932,12243.950622
+traffic,b10,GLM 5.4,main,6,6,6,3,0,0,0,0,670582,7249.531797
+traffic,b11,GLM 5.4,main,6,6,6,5,1,1,2,0,1126778,10983.073944
+traffic,b12,GLM 5.4,main,6,6,5,5,0,0,2,0,1021244,8604.447541
+serving,b13,GLM 5.4,main,6,6,6,5,4,3,2,0,788722,7968.548234
+serving,b14,GLM 5.4,main,6,6,4,1,0,0,0,0,1369583,10764.330764
+serving,b15,GLM 5.4,main,6,6,5,4,2,1,2,0,1408859,18743.059428
+serving,b16,GLM 5.4,main,6,6,6,3,2,2,0,0,953148,12877.236745
+network,b17,GLM 5.4,main,6,6,6,6,0,0,3,0,817763,10248.535985
+network,b18,GLM 5.4,main,6,6,6,5,2,1,2,0,1074674,8429.231028
+network,b19,GLM 5.4,main,6,6,6,0,0,0,0,0,694241,7403.872936
+network,b20,GLM 5.4,main,6,6,5,5,0,0,2,0,1333262,11923.964268
+training,b21,GLM 5.4,main,6,6,5,4,4,3,1,0,1358307,13387.415241
+training,b22,GLM 5.4,main,6,6,5,4,4,4,1,1,1168550,17132.354603
+training,b23,GLM 5.4,main,6,6,4,3,4,2,0,0,1117309,10106.421145
+training,b24,GLM 5.4,main,6,6,6,6,3,2,3,0,1387885,12903.452865
+scheduling,b25,GLM 5.4,main,6,6,5,5,4,3,2,0,849694,9051.530527
+scheduling,b26,GLM 5.4,main,6,6,6,1,1,1,0,0,840721,8977.369541
+scheduling,b27,GLM 5.4,main,6,6,5,6,0,0,3,0,736216,7069.640536
+scheduling,b28,GLM 5.4,main,6,6,5,6,3,3,3,0,707046,9242.623857
+storage,b29,GLM 5.4,main,6,6,5,5,5,3,2,1,1077889,13779.69963
+storage,b30,GLM 5.4,main,6,6,6,6,2,2,3,0,1000611,8953.591442
+storage,b31,GLM 5.4,main,6,6,6,4,2,1,2,0,687485,9055.763768
+storage,b32,GLM 5.4,main,6,6,5,0,0,0,0,0,720958,8695.048422
+cross,b01,DeepSeek V4.1-1017,main,12,0,0,0,1,1,0,0,1229742,19548.125764
+cross,b02,DeepSeek V4.1-1017,main,12,12,12,6,2,1,0,0,1323865,20587.04898
+cross,b03,DeepSeek V4.1-1017,main,12,11,10,4,2,1,0,0,1476592,24561.155436
+cross,b04,DeepSeek V4.1-1017,main,12,1,1,0,0,0,0,0,1330107,23985.800932
+cooling,b05,DeepSeek V4.1-1017,main,6,6,6,4,1,1,1,0,1117379,16747.703136
+cooling,b06,DeepSeek V4.1-1017,main,6,6,6,2,0,0,0,0,963148,16961.992688
+cooling,b07,DeepSeek V4.1-1017,main,6,6,6,6,6,6,3,3,546647,8505.28813
+cooling,b08,DeepSeek V4.1-1017,main,6,6,6,6,6,6,3,3,381867,5171.287989
+traffic,b09,DeepSeek V4.1-1017,main,6,6,5,4,0,0,1,0,1028743,14955.159821
+traffic,b10,DeepSeek V4.1-1017,main,6,6,6,1,1,1,0,0,588453,10583.667114
+traffic,b11,DeepSeek V4.1-1017,main,6,6,6,3,1,1,1,0,889439,12914.161348
+traffic,b12,DeepSeek V4.1-1017,main,6,6,6,3,1,1,0,0,958152,18060.544579
+serving,b13,DeepSeek V4.1-1017,main,6,6,6,2,2,1,0,0,1001710,21675.193968
+serving,b14,DeepSeek V4.1-1017,main,6,6,5,3,0,0,1,0,938274,16027.488958
+serving,b15,DeepSeek V4.1-1017,main,6,6,6,4,1,1,2,0,978034,17477.226263
+serving,b16,DeepSeek V4.1-1017,main,6,6,6,3,1,1,0,0,740205,18400.755574
+network,b17,DeepSeek V4.1-1017,main,6,6,6,2,2,1,0,0,755740,13577.487332
+network,b18,DeepSeek V4.1-1017,main,6,6,6,4,0,0,1,0,841595,11170.687393
+network,b19,DeepSeek V4.1-1017,main,6,6,5,0,0,0,0,0,758240,14313.363034
+network,b20,DeepSeek V4.1-1017,main,6,6,6,3,0,0,0,0,776247,10706.360353
+training,b21,DeepSeek V4.1-1017,main,6,6,5,2,2,1,0,0,1067258,19167.782214
+training,b22,DeepSeek V4.1-1017,main,6,6,5,3,3,2,1,0,983032,16816.180331
+training,b23,DeepSeek V4.1-1017,main,6,6,4,2,4,4,0,1,776691,12374.229777
+training,b24,DeepSeek V4.1-1017,main,6,6,6,4,3,3,1,0,895688,13947.118127
+scheduling,b25,DeepSeek V4.1-1017,main,6,6,4,5,3,2,2,0,924822,14166.861481
+scheduling,b26,DeepSeek V4.1-1017,main,6,6,6,3,1,1,1,0,744433,12804.891975
+scheduling,b27,DeepSeek V4.1-1017,main,6,6,4,3,0,0,1,0,954715,16532.642845
+scheduling,b28,DeepSeek V4.1-1017,main,6,6,5,6,2,2,3,0,802646,25006.903907
+storage,b29,DeepSeek V4.1-1017,main,6,6,6,4,2,2,1,0,818351,15897.412891
+storage,b30,DeepSeek V4.1-1017,main,6,6,6,4,1,1,1,0,839606,11462.262768
+storage,b31,DeepSeek V4.1-1017,main,6,6,6,5,2,1,2,0,590887,11735.633142
+storage,b32,DeepSeek V4.1-1017,main,6,5,4,1,0,0,0,0,653701,12015.285271
+cross,b01,Qwen4-35B-A3B,main,12,2,1,0,0,0,0,0,16416194,7975.831044
+cross,b02,Qwen4-35B-A3B,main,12,12,7,4,2,2,0,0,16934133,8193.671342
+cross,b03,Qwen4-35B-A3B,main,12,12,9,5,3,2,0,0,15786428,7784.250668
+cross,b04,Qwen4-35B-A3B,main,12,2,2,0,1,0,0,0,14664059,6740.782898
+cooling,b05,Qwen4-35B-A3B,main,6,6,6,5,2,2,2,0,15049303,9577.429487
+cooling,b06,Qwen4-35B-A3B,main,6,6,5,2,2,2,0,0,10730244,7082.640504
+cooling,b07,Qwen4-35B-A3B,main,6,6,6,6,6,6,3,3,5417394,2794.979655
+cooling,b08,Qwen4-35B-A3B,main,6,6,5,6,6,6,3,3,4802401,2234.414937
+traffic,b09,Qwen4-35B-A3B,main,6,6,4,4,0,0,1,0,13789276,9836.087139
+traffic,b10,Qwen4-35B-A3B,main,6,6,4,2,2,1,0,0,9630027,6434.975654
+traffic,b11,Qwen4-35B-A3B,main,6,6,5,4,2,1,1,0,13642916,8931.354235
+traffic,b12,Qwen4-35B-A3B,main,6,6,5,5,0,0,2,0,12892549,8761.05762
+serving,b13,Qwen4-35B-A3B,main,6,6,4,0,2,2,0,0,13863395,9109.60051
+serving,b14,Qwen4-35B-A3B,main,6,6,4,1,0,0,0,0,17798466,11392.497154
+serving,b15,Qwen4-35B-A3B,main,6,6,5,3,0,0,0,0,13712089,8424.893874
+serving,b16,Qwen4-35B-A3B,main,6,6,5,5,3,2,2,0,10098040,7360.548989
+network,b17,Qwen4-35B-A3B,main,6,6,4,3,2,0,1,0,12994246,8710.788732
+network,b18,Qwen4-35B-A3B,main,6,6,5,4,1,0,1,0,11398608,7380.77198
+network,b19,Qwen4-35B-A3B,main,6,6,5,1,0,0,0,0,10968339,6749.381677
+network,b20,Qwen4-35B-A3B,main,6,6,4,3,1,1,0,0,16799567,8824.628367
+training,b21,Qwen4-35B-A3B,main,6,6,4,4,4,3,1,1,11438673,5554.119772
+training,b22,Qwen4-35B-A3B,main,6,6,5,5,2,2,2,0,14330747,7837.548024
+training,b23,Qwen4-35B-A3B,main,6,6,2,3,6,3,0,0,13134871,7734.490781
+training,b24,Qwen4-35B-A3B,main,6,6,4,5,4,3,2,0,15734758,8564.864108
+scheduling,b25,Qwen4-35B-A3B,main,6,6,3,3,1,0,0,0,12735550,7793.367831
+scheduling,b26,Qwen4-35B-A3B,main,6,6,6,1,1,1,0,0,11646694,7151.039848
+scheduling,b27,Qwen4-35B-A3B,main,6,6,2,3,0,0,0,0,17680364,10568.711239
+scheduling,b28,Qwen4-35B-A3B,main,6,6,1,5,2,2,2,0,14534494,10143.023751
+storage,b29,Qwen4-35B-A3B,main,6,6,5,2,2,1,0,0,15275505,10584.650407
+storage,b30,Qwen4-35B-A3B,main,6,6,1,2,1,1,0,0,14763495,10258.995106
+storage,b31,Qwen4-35B-A3B,main,6,6,6,3,2,1,1,0,9269917,5092.846461
+storage,b32,Qwen4-35B-A3B,main,6,6,4,0,0,0,0,0,9936165,6906.406078
+cross,b01,Doubao Seed 2.1 Pro,main,12,0,0,0,0,0,0,0,1462994,12011.609393
+cross,b02,Doubao Seed 2.1 Pro,main,12,11,10,6,4,1,0,0,1886941,15514.841193
+cross,b03,Doubao Seed 2.1 Pro,main,12,11,10,7,3,2,0,0,2270837,15203.249263
+cross,b04,Doubao Seed 2.1 Pro,main,12,0,0,0,0,0,0,0,1895512,16887.301347
+cooling,b05,Doubao Seed 2.1 Pro,main,6,6,6,4,1,0,1,0,1367402,12570.546242
+cooling,b06,Doubao Seed 2.1 Pro,main,6,6,5,1,0,0,0,0,1124710,9840.297283
+cooling,b07,Doubao Seed 2.1 Pro,main,6,6,6,6,6,6,3,3,757907,7188.087051
+cooling,b08,Doubao Seed 2.1 Pro,main,6,6,6,5,6,6,2,3,798067,5578.314135
+traffic,b09,Doubao Seed 2.1 Pro,main,6,6,5,5,0,0,2,0,1368531,10069.704488
+traffic,b10,Doubao Seed 2.1 Pro,main,6,6,6,5,1,1,2,0,1134238,8860.504516
+traffic,b11,Doubao Seed 2.1 Pro,main,6,6,6,5,0,0,2,0,1075924,8248.853628
+traffic,b12,Doubao Seed 2.1 Pro,main,6,6,6,5,3,3,2,0,956320,7286.622099
+serving,b13,Doubao Seed 2.1 Pro,main,6,6,5,2,0,0,0,0,1142798,8612.223739
+serving,b14,Doubao Seed 2.1 Pro,main,6,6,5,3,0,0,0,0,1842241,11358.062711
+serving,b15,Doubao Seed 2.1 Pro,main,6,6,6,4,1,0,2,0,1349773,14080.576118
+serving,b16,Doubao Seed 2.1 Pro,main,6,6,5,3,2,2,0,0,1493028,13482.999795
+network,b17,Doubao Seed 2.1 Pro,main,6,6,5,4,1,0,1,0,1645505,10926.5229
+network,b18,Doubao Seed 2.1 Pro,main,6,6,6,2,0,0,1,0,1006789,7636.987134
+network,b19,Doubao Seed 2.1 Pro,main,6,6,2,0,0,0,0,0,1274906,9500.886655
+network,b20,Doubao Seed 2.1 Pro,main,6,6,5,5,0,0,2,0,1092326,9815.103243
+training,b21,Doubao Seed 2.1 Pro,main,6,6,2,2,3,2,0,0,1793590,11623.888153
+training,b22,Doubao Seed 2.1 Pro,main,6,6,5,2,3,0,0,0,994709,14365.697088
+training,b23,Doubao Seed 2.1 Pro,main,6,6,6,1,5,2,0,0,1325376,12631.60684
+training,b24,Doubao Seed 2.1 Pro,main,6,6,5,5,6,3,2,0,1168484,11068.143073
+scheduling,b25,Doubao Seed 2.1 Pro,main,6,6,6,4,3,2,1,0,1141993,11138.570285
+scheduling,b26,Doubao Seed 2.1 Pro,main,6,6,6,1,1,1,0,0,1320795,11246.807787
+scheduling,b27,Doubao Seed 2.1 Pro,main,6,6,6,0,0,0,0,0,1268890,10912.489532
+scheduling,b28,Doubao Seed 2.1 Pro,main,6,6,6,4,0,0,1,0,1197516,12170.981519
+storage,b29,Doubao Seed 2.1 Pro,main,6,6,6,5,1,1,2,0,1591148,19516.37308
+storage,b30,Doubao Seed 2.1 Pro,main,6,6,4,5,0,0,2,0,1599878,12460.36105
+storage,b31,Doubao Seed 2.1 Pro,main,6,6,6,4,0,0,1,0,1442466,9959.376865
+storage,b32,Doubao Seed 2.1 Pro,main,6,6,5,0,0,0,0,0,1260632,9572.276452
+cross,b01,Coze 2.2 Turbo,supplement,12,4,3,0,0,0,0,0,2586629,8635.036672
+cross,b02,Coze 2.2 Turbo,supplement,12,11,11,4,2,0,0,0,3490307,11840.974455
+cross,b03,Coze 2.2 Turbo,supplement,12,12,12,8,4,4,0,0,3159327,12870.443694
+cross,b04,Coze 2.2 Turbo,supplement,12,1,1,1,1,1,0,0,3178988,9222.622653
+cooling,b05,Coze 2.2 Turbo,supplement,6,6,6,3,1,1,0,0,1969698,6537.216623
+cooling,b06,Coze 2.2 Turbo,supplement,6,6,6,0,0,0,0,0,1854625,5122.628995
+cooling,b07,Coze 2.2 Turbo,supplement,6,6,6,6,6,6,3,3,442219,1120.852688
+cooling,b08,Coze 2.2 Turbo,supplement,6,6,6,6,6,6,3,3,524296,1220.681978
+traffic,b09,Coze 2.2 Turbo,supplement,6,6,6,6,2,0,3,0,1803185,4624.849418
+traffic,b10,Coze 2.2 Turbo,supplement,6,6,6,3,1,1,0,0,1206248,3529.013823
+traffic,b11,Coze 2.2 Turbo,supplement,6,6,6,4,1,0,2,0,1804178,4167.776756
+traffic,b12,Coze 2.2 Turbo,supplement,6,6,6,6,0,0,3,0,1742534,4216.698201
+serving,b13,Coze 2.2 Turbo,supplement,6,6,6,2,1,1,0,0,1572713,4672.702524
+serving,b14,Coze 2.2 Turbo,supplement,6,6,5,3,0,0,0,0,2926326,8470.454627
+serving,b15,Coze 2.2 Turbo,supplement,6,6,6,3,1,1,0,0,2372317,6973.410928
+serving,b16,Coze 2.2 Turbo,supplement,6,6,6,2,0,0,0,0,1715261,5094.342093
+network,b17,Coze 2.2 Turbo,supplement,6,6,6,5,3,2,2,0,1774170,5794.691954
+network,b18,Coze 2.2 Turbo,supplement,6,6,6,5,3,3,2,0,1559599,5492.161469
+network,b19,Coze 2.2 Turbo,supplement,6,6,6,0,0,0,0,0,1281097,6309.565407
+network,b20,Coze 2.2 Turbo,supplement,6,6,6,6,1,1,3,0,2114690,5242.470456
+training,b21,Coze 2.2 Turbo,supplement,6,6,5,4,3,2,1,0,2562529,7030.304088
+training,b22,Coze 2.2 Turbo,supplement,6,6,6,5,3,2,2,0,2294938,8360.097251
+training,b23,Coze 2.2 Turbo,supplement,6,6,5,5,6,4,2,1,1321684,4840.540836
+training,b24,Coze 2.2 Turbo,supplement,6,6,6,5,6,4,2,1,1386504,4104.670626
+scheduling,b25,Coze 2.2 Turbo,supplement,6,6,6,4,2,2,1,0,1766279,7926.13909
+scheduling,b26,Coze 2.2 Turbo,supplement,6,6,6,1,0,0,0,0,1338345,5057.545811
+scheduling,b27,Coze 2.2 Turbo,supplement,6,6,6,6,1,1,3,0,1384313,4542.848099
+scheduling,b28,Coze 2.2 Turbo,supplement,6,6,5,4,3,3,1,1,1075846,3702.572521
+storage,b29,Coze 2.2 Turbo,supplement,6,6,6,4,3,1,1,0,2456398,8523.630237
+storage,b30,Coze 2.2 Turbo,supplement,6,6,6,6,2,1,3,0,2224382,6619.89218
+storage,b31,Coze 2.2 Turbo,supplement,6,6,6,2,1,0,0,0,1207182,4161.078668
+storage,b32,Coze 2.2 Turbo,supplement,6,6,6,0,0,0,0,0,1505726,4668.859856

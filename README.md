@@ -5,7 +5,7 @@
 **Can LLM Agents Manage AI Infrastructure?**<br>
 A simulator and benchmark for closed-loop control in AI infrastructure management
 
-[Interactive simulator](https://happypmn.github.io/INFinit/#sim) · [Leaderboard](https://happypmn.github.io/INFinit/#leaderboard) · [Public samples](https://happypmn.github.io/INFinit/#evaluate) · [Methods](METHODS.md) · [中文](README.zh.md)
+[Interactive simulator](https://happypmn.github.io/INFinit/#sim) · [Leaderboard](https://happypmn.github.io/INFinit/#leaderboard) · [Public samples](https://happypmn.github.io/INFinit/#evaluate) · [Methods](METHODS.md) · [Reproduce scores](paper/README.md) · [中文](README.zh.md)
 
 [![Main cluster and neighboring cluster sharing networking and storage](docs/site-32.webp)](https://happypmn.github.io/INFinit/)
 
@@ -34,6 +34,7 @@ The default command simulates five fleet sizes, selects the reference configurat
 | `python3 factory.py --case audit` | Reconcile delayed delivery records against the event ledger |
 | `python3 factory.py --case control` | Change the inference floor while protecting training deadlines |
 | `python3 factory.py --simulate --hosts 48 --peak 11 --network 0.5 --storage 1` | Export a single 600-second replay as JSON |
+| `python3 paper/reproduce.py` | Recompute the nine-agent comparison from anonymous group counts |
 | `python3 factory.py --verify` | Check release files against SHA256SUMS |
 | `python3 -m unittest discover -s tests -v` | Run offline tests, including a loopback mock provider |
 

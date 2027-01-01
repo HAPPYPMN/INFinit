@@ -5,7 +5,7 @@
 **大语言模型智能体能否管理 AI 基础设施？**<br>
 面向 AI 基础设施管理的闭环控制仿真环境与评测基准
 
-[交互仿真](https://happypmn.github.io/INFinit/?lang=zh#sim) · [智能体排行榜](https://happypmn.github.io/INFinit/?lang=zh#leaderboard) · [公开样题](https://happypmn.github.io/INFinit/?lang=zh#evaluate) · [复现方法](METHODS.md) · [English](README.md)
+[交互仿真](https://happypmn.github.io/INFinit/?lang=zh#sim) · [智能体排行榜](https://happypmn.github.io/INFinit/?lang=zh#leaderboard) · [公开样题](https://happypmn.github.io/INFinit/?lang=zh#evaluate) · [仿真与评分](METHODS.md) · [复算排行榜](paper/README.md) · [English](README.md)
 
 [![左侧主集群和右侧相邻集群共享网络与存储](docs/site-32.webp)](https://happypmn.github.io/INFinit/?lang=zh)
 
@@ -32,6 +32,8 @@ python3 factory.py --case all
 - **保底调整** 主集群固定为 32 台，相邻集群固定为 24 台。第 150 秒调整推理保底，持续 270 秒。主集群按时完成的请求数至少增加 5%，相邻集群不能少完成请求，原来能按时完成的训练作业不能延误，供电也不能越限。
 
 ## 闭环评测结果
+
+运行 `python3 paper/reproduce.py` 可从匿名题组统计复算九个智能体的结果。加上 `--json` 可查看置信区间、三种负载下的一致性与资源消耗。论文主表包含八个智能体，官网另列 Coze 2.2 Turbo。
 
 8 个业务领域共 32 个任务组。每个任务组采用 3 个负载种子，形成 96 个场景。每个场景有 2 或 4 个平行世界，共 216 个世界。9 个智能体各在每个世界中运行一次，全部 1,944 次评测运行均经独立重放核验。
 

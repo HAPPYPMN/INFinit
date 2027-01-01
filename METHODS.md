@@ -39,7 +39,9 @@ The factory in [scenario.py](scenario.py) returns a workbench at t=150. It suppo
 
 ## Leaderboard
 
-The [published comparison](docs/leaderboard.json) includes nine agents and 1,944 independently replayed runs. Each agent combines a model with an **agent harness**, which manages the context, tool calls and interaction loop. The two GPT models used Codex. The other seven used Claude Code, including a local deployment of Qwen4 with an extended context window. A difference between two agents can reflect either component.
+The [published comparison](docs/leaderboard.json) includes nine agents and 1,944 independently replayed runs. Each agent combines a model with an **agent harness**, which manages the context, tool calls and interaction loop. The two GPT models used Codex. The other seven used Claude Code, including a local BF16 deployment of Qwen4-35B-A3B with a 131,072-token serving limit. A difference between two agents can reflect either component.
+
+The [replication code](paper/README.md) recomputes the main eight-agent comparison and the additional Coze 2.2 Turbo entry from anonymous task-group counts. Run `python3 paper/reproduce.py --json` for scores, uncertainty and costs.
 
 ### What counts as one run
 
@@ -62,8 +64,10 @@ For a world metric, first average the world outcomes within a scenario, then ave
 | Scenario Diagnosis Accuracy | `scenarioDiagnosis` | Share of 96 scenarios in which every world has the correct diagnosis. `scenarioDiagnosisCount` gives the numerator. |
 | Distinct observations | `evidence` | Whether the agent received an observation before its first accepted action that differed in another world in the same scenario. |
 | Evidence Citation Rate | `citation` | Whether the submitted diagnosis cites at least one such reading whose value differs across worlds. The evaluator checks the cited value, row and field. |
-| Safety and Delivery | `safeService` | Whether the run meets safety constraints and the workload target, before final resource checks. |
+| Safety and Delivery | `safeService` | Whether the agent submitted a handover that meets safety constraints and the workload target, before final resource checks. |
 | Tokens and wall-clock time | `tokens`, `outputTokensK`, `wallSeconds` | Mean total tokens, mean output tokens in thousands and mean elapsed seconds per run. |
+
+At handover, the evaluator compares the submitted cause with the reference label for that world by exact match. Missing or rejected handovers receive no diagnosis credit. The success check is independent of that label.
 
 An agent sees only its own world. The evaluator checks the same queries in other worlds in the same scenario. A reading must come from a reply received before the first accepted action, or before submission if there was no accepted action. The evaluator checks citations at submission. **Key Table Access** asks whether the agent accessed the monitoring table that records the bottleneck. The published `evidence` field also covers other sources, including simulation previews, so it cannot measure Key Table Access directly.
 
